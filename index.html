@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nebenkostenabrechnung</title>
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" media="(max-width:760px)" content="#F2F2F7">
 <meta name="theme-color" content="#1F3A5F">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nebenkosten">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root{--navy:#1F3A5F;--light:#EEF2F7;--hil:#DCE6F2;--grid:#C9D3E0;--txt:#1d2430;--mut:#5b6575;--pos:#1E7B34;--neg:#B3261E;--bg:#F6F8FB}
   *{box-sizing:border-box}
@@ -98,23 +99,78 @@
     .hdl{font-size:22px;padding:6px 10px 6px 2px}
     #cbx .op{padding:10px 16px}
   }
+  .ml,.tabbar,#bMore,#moreMenu,#lTitle{display:none}
   @media (max-width:760px){
-    header{padding-left:12px;padding-right:12px}
-    header h1{font-size:17px}
-    .bar{gap:6px}
-    .bar select{min-width:0;flex:1 1 100%}
-    #yearSel{flex:1 1 auto}
-    .bar .lbl{margin-left:0;flex:0 0 100%}
-    .bar button{padding:6px 9px;font-size:12.5px}
-    .tabs button{padding:8px 10px;font-size:12.5px;white-space:nowrap}
-    .full{padding:12px 10px}
-    .panel{padding:10px}
-    .kpis{grid-template-columns:1fr 1fr;gap:8px}
-    .kpi .v{font-size:16px;white-space:normal}
-    #lU,#lUnits,#tIn,#tDist,#tDet,#tVj{min-width:760px}
-    .form{grid-template-columns:1fr}
-    .gh input.gcb{width:220px}
-    #lU input.cb:not(.gcb){width:210px!important}
+    :root{--sep:rgba(60,60,67,.22);--sec:#6C6C70;--fill:rgba(118,118,128,.12)}
+    body{background:#F2F2F7;font-size:17px}
+    header{position:sticky;top:0;z-index:40;background:rgba(242,242,247,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#000;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:.5px solid var(--sep)}
+    header h1,.tabs,.bar .lbl{display:none}
+    .bar{margin:0;flex-wrap:nowrap;gap:8px}
+    .bar>button:not(#bMore){display:none}
+    .bar select{-webkit-appearance:none;appearance:none;border:0;border-radius:10px;height:40px;font-size:17px;font-weight:600;color:var(--navy);background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='14'><path d='M1 5l4-4 4 4M1 9l4 4 4-4' fill='none' stroke='%231F3A5F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 11px center;padding:0 30px 0 12px}
+    #objSel{flex:1 1 auto;min-width:0}
+    #yearSel{flex:0 0 96px;min-width:0!important;width:96px}
+    #bMore{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;border-radius:20px;border:0;background:var(--fill);color:var(--navy);padding:0}
+    #lTitle{display:block;font-size:30px;font-weight:700;letter-spacing:.2px;margin:16px 20px 0;color:#000}
+    .full{padding:4px 16px calc(100px + env(safe-area-inset-bottom))}
+    .panel{background:transparent;border:0;padding:0;margin:0 0 26px;overflow:visible}
+    .panel>h2{font-size:20px;font-weight:700;color:#000;margin:16px 4px 8px}
+    .note{font-size:13px;color:var(--sec);margin:8px 4px 0}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+    .kpi{border:0;border-radius:12px;padding:12px 14px}
+    .kpi .l,.kpi .s{font-size:13px;color:var(--sec)}
+    .kpi .v{font-size:18px;white-space:normal}
+    .form{display:block;background:#fff;border-radius:12px;padding:0 16px}
+    .form label{font-size:13px;color:var(--sec);padding:10px 0 6px;border-bottom:.5px solid var(--sep);gap:2px}
+    .form label:last-child{border-bottom:0}
+    .form input{border:0;padding:0;height:30px;font-size:17px;background:transparent}
+    .full .panel table{display:block;min-width:0!important;width:100%;border:0;table-layout:auto}
+    .full .panel thead{display:none}
+    .full .panel tbody{display:block}
+    .full .panel tbody tr{display:flex;flex-direction:column;background:#fff!important;border-radius:12px;margin:0 0 12px;overflow:hidden}
+    .full .panel td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:auto!important;border:0;border-bottom:.5px solid var(--sep);padding:6px 16px;min-height:44px;text-align:right;font-size:17px}
+    .full .panel td:last-child{border-bottom:0}
+    .full .panel td:empty{display:none}
+    .ml{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:15px;color:#1C1C1E;line-height:1.25;flex:0 1 auto}
+    .ml{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:6px}
+    .ml small{font-size:13px;color:var(--sec)}
+    .full .panel td:not(.ttl):not(:has(input,select,button)){min-height:38px;padding-top:4px;padding-bottom:4px}
+    #tab-objekt .panel:first-child>h2,#tab-angaben .panel>h2{display:none}
+    .full .panel td.ttl{order:-1;justify-content:flex-start;text-align:left;font-weight:600;padding-top:10px;padding-bottom:10px}
+    .full .panel tr.b td.ttl,.full .panel tr.h td.ttl{color:var(--navy)}
+    .full td input[type=number]{width:118px!important;height:36px;border:0;border-radius:8px;background:var(--fill);text-align:right;padding:0 10px;font-size:17px}
+    .full td input[type=text]:not(.cb){width:58%!important;height:36px;border:0;border-radius:8px;background:var(--fill);text-align:right;padding:0 10px;font-size:17px}
+    .full td select{-webkit-appearance:none;appearance:none;width:auto!important;max-width:62%;height:36px;border:0;background:transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='14'><path d='M1 5l4-4 4 4M1 9l4 4 4-4' fill='none' stroke='%231F3A5F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 2px center;padding:0 22px 0 4px;color:var(--navy);font-size:17px;text-align:right;text-align-last:right}
+    .full td.ttl select{max-width:none;text-align:left;text-align-last:left;color:#000;font-weight:600;padding-left:0}
+    .full td .calc{border:0;background:none;padding:0;min-width:0;font-size:17px}
+    .full td input[type=checkbox]{width:22px;height:22px;accent-color:var(--navy)}
+    td.ttl .cbw{flex:1;min-width:0}
+    .full td.ttl input.cb{flex:1;width:100%!important;min-width:0;border:0;background-color:transparent;font-weight:600;font-size:17px;padding-left:0;height:36px}
+    .full td:has(>.del){justify-content:center}
+    .full .del{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
+    .full .del::after{content:"Entfernen";font-size:17px;margin-left:6px}
+    #lU tbody tr.grp{background:transparent!important;margin:24px 0 8px;border-radius:0;overflow:visible}
+    #lU tr.grp td{background:transparent!important;border:0;padding:0 4px;min-height:0}
+    .gh{gap:4px}
+    .gh input.gcb{flex:1;width:auto!important;min-width:0;border:0;background-color:transparent;font-size:20px;font-weight:700;color:#000;padding-left:0;height:38px}
+    .gsum{font-size:15px;font-weight:600;color:var(--sec)}
+    .full .row{flex-direction:column;align-items:stretch;gap:10px}
+    .full .row button{height:50px;border-radius:12px;font-size:17px;font-weight:600;border:0;background:#fff;color:var(--navy)}
+    .full .row button.prim{background:var(--navy);color:#fff}
+    #sumU{margin:4px 4px 0!important;text-align:right}
+    .full .row label{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:6px 16px;font-size:17px!important}
+    .panel h2 select{display:block;width:100%;margin:8px 0 0!important;-webkit-appearance:none;appearance:none;border:0;border-radius:10px;height:44px;font-size:17px;font-weight:600;color:var(--navy);background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='14'><path d='M1 5l4-4 4 4M1 9l4 4 4-4' fill='none' stroke='%231F3A5F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 14px center;padding:0 34px 0 14px}
+    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(249,249,249,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 4px calc(4px + env(safe-area-inset-bottom))}
+    .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:0;color:#6C6C70;font-size:11px;font-weight:500;padding:2px 0;min-height:46px}
+    .tabbar button.on{color:var(--navy);font-weight:600}
+    .tabbar svg{width:26px;height:26px}
+    #moreMenu:not([hidden]){display:block;position:fixed;top:calc(58px + env(safe-area-inset-top));right:12px;z-index:70;width:260px;background:rgba(250,250,250,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}
+    #moreMenu .mg+.mg{border-top:7px solid rgba(60,60,67,.08)}
+    #moreMenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;border-bottom:.5px solid var(--sep);padding:0 16px;height:46px;font-size:17px;color:#000}
+    #moreMenu .mg button:last-child{border-bottom:0}
+    #moreMenu .dst{color:#D70015}
+    #cbx .op{padding:11px 16px;font-size:17px}
+    #cbx .og{font-size:13px}
   }
 </style>
 </head>
@@ -126,12 +182,20 @@
     <button id="bNeu">+ Objekt</button><button id="bRen">Umbenennen</button><button id="bDel">Löschen</button>
     <span class="lbl">Abrechnungsjahr</span><select id="yearSel" style="min-width:110px"></select><button id="bYear">+ Jahr anlegen</button><button id="bYearDel">Jahr löschen</button>
     <button id="bExp">Sichern (Download)</button><button id="bImp">Laden (Import)</button><input type="file" id="impFile" accept=".json,application/json" hidden>
+    <button id="bMore" aria-label="Weitere Aktionen" title="Weitere Aktionen"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </div>
   <nav class="tabs">
     <button data-tab="objekt" class="on">1 Objekt & Einheiten</button><button data-tab="kosten">2 Kosten</button>
     <button data-tab="angaben">3 Angaben je Einheit</button><button data-tab="abr">4 Abrechnung</button><button data-tab="ausw">5 Zusammenfassung</button>
   </nav>
 </header>
+<div id="lTitle">Objekt</div>
+<div id="moreMenu" role="menu" hidden>
+  <div class="mg"><button data-act="bNeu">Neues Objekt</button><button data-act="bRen">Objekt umbenennen</button></div>
+  <div class="mg"><button data-act="bYear">Abrechnungsjahr anlegen</button></div>
+  <div class="mg"><button data-act="bExp">Daten sichern</button><button data-act="bImp">Daten laden</button></div>
+  <div class="mg"><button data-act="bYearDel" class="dst">Abrechnungsjahr löschen</button><button data-act="bDel" class="dst">Objekt löschen</button></div>
+</div>
 
 <section class="tab on" id="tab-objekt"><div class="full">
   <div class="panel"><h2>Objekt</h2><div class="form">
@@ -177,6 +241,13 @@
   <div class="panel"><h2>Vergleich mit dem Vorjahr</h2><table id="tVj" class="fix"></table></div>
 </div></section>
 
+<nav class="tabbar" aria-label="Bereiche">
+  <button data-tab="objekt" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Objekt</span></button>
+  <button data-tab="kosten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.2" fill="currentColor"/></svg><span>Kosten</span></button>
+  <button data-tab="angaben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5"/><circle cx="16.8" cy="9" r="2.5"/><path d="M15.8 14.3c2.4.1 4.1 1.7 4.8 4.7"/></svg><span>Angaben</span></button>
+  <button data-tab="abr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h7.5l4 4v14H6.5z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/></svg><span>Abrechnung</span></button>
+  <button data-tab="ausw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 2.8a8.5 8.5 0 0 1 7.2 7.2H14z"/></svg><span>Übersicht</span></button>
+</nav>
 <div id="print"></div>
 
 <script>
@@ -381,13 +452,34 @@ function donut(items){const tot=sum(items.map(i=>i.v));if(!tot)return'<p class="
   items.forEach((it,k)=>{if(it.v<=0)return;const a1=a0+2*Math.PI*it.v/tot,L=a1-a0>Math.PI?1:0,pp=(a,rr)=>[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr],e=Math.min(a1,a0+2*Math.PI-1e-4);
     const[x0,y0]=pp(a0,R),[x1,y1]=pp(e,R),[x2,y2]=pp(e,r),[x3,y3]=pp(a0,r);g+=`<path d="M${x0},${y0} A${R},${R} 0 ${L} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${L} 0 ${x3},${y3} Z" fill="${it.c}"><title>${esc(it.n)}: ${eur(it.v)}</title></path>`;a0=a1;});
   return `<svg viewBox="0 0 220 220" width="230">${g}<text x="110" y="106" text-anchor="middle" font-size="16" font-weight="700">${fmt(tot)} €</text><text x="110" y="124" text-anchor="middle" font-size="11" fill="#5b6575">pro Jahr</text></svg>`;}
+const MOB=()=>matchMedia("(max-width:760px)").matches;
+const TAB_T={objekt:"Objekt",kosten:"Kosten",angaben:"Angaben",abr:"Abrechnung",ausw:"Übersicht"};
+function showTab(k){document.querySelectorAll(".tabs button,.tabbar button").forEach(x=>x.classList.toggle("on",x.dataset.tab===k));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+k));$("lTitle").textContent=TAB_T[k]||"";cbClose();moreMenu(false);if(MOB())scrollTo(0,0);}
+function moreMenu(on){const m=$("moreMenu");if(m)m.hidden=!on;}
+// Handy: Tabellenzellen bekommen ihre Spaltenbezeichnung (Karten-Ansicht)
+function labelCells(){document.querySelectorAll(".full .panel table").forEach(t=>{const ths=[...t.querySelectorAll("thead th")];if(!ths.length)return;
+  const L=ths.map(th=>{const u=th.querySelector(".hu");return[(u&&th.firstChild?th.firstChild.textContent:th.textContent).trim(),u?u.textContent.trim():""];}),tc=t.id==="lUnits"?1:0;
+  t.querySelectorAll("tbody tr").forEach(tr=>{let k=0;[...tr.children].forEach(td=>{const sp=td.colSpan||1;
+    if(sp===1){if(k===tc)td.classList.add("ttl");
+      else if(!td.querySelector(":scope>.ml")&&(td.textContent.trim()||td.querySelector("input,select"))&&L[k]&&L[k][0])td.insertAdjacentHTML("afterbegin",`<span class="ml">${esc(L[k][0])}${L[k][1]?`<small>${esc(L[k][1])}</small>`:""}</span>`);}
+    k+=sp;});});});}
+let lcQ=0;new MutationObserver(()=>{if(!lcQ){lcQ=1;requestAnimationFrame(()=>{lcQ=0;labelCells();});}}).observe(document.body,{childList:true,subtree:true});
 function dash(x){const U=x.res.filter(r=>r.uml&&r.b>0),gk=r=>r.it.g,GC=gcol(Y()),tot=x.umlTot||1;
   const G=Y().groups.map(gg=>({k:gg.id,n:esc(gg.n||"Ohne Namen"),c:GC[gg.id],it:U.filter(r=>gk(r)===gg.id)})).filter(g=>g.it.length).map(g=>Object.assign(g,{v:sum(g.it.map(r=>r.b))}));
   $("dA").innerHTML=`<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">${donut(G.map(g=>({n:g.n,v:g.v,c:g.c})))}<div style="font-size:12.5px;min-width:300px">${G.map(g=>`<div style="margin-bottom:8px"><b style="color:${g.c}">${g.n}: ${eur(g.v)} (${fmt(g.v/tot*100,1)} %)</b><div class="note" style="margin:0">${g.it.map(r=>esc(itName(r.it))+" "+eur(r.b)).join(" · ")}</div></div>`).join("")}</div></div>`;
-  {const rows=U.slice().sort((a,b)=>b.b-a.b),W=820,lw=230,rh=24,mx=Math.max(...rows.map(r=>r.b),1);let y=4,g="";
+  if(MOB()){const rows=U.slice().sort((a,b)=>b.b-a.b),W=360,mx=Math.max(...rows.map(r=>r.b),1);let y=2,g="";
+    rows.forEach(r=>{g+=`<text x="0" y="${y+15}" font-size="14">${esc(itName(r.it))}</text><text x="${W}" y="${y+15}" font-size="13" text-anchor="end"><tspan font-weight="700">${eur(r.b)}</tspan> · ${fmt(r.b/tot*100,1)} %</text><rect x="0" y="${y+22}" width="${Math.max(3,W*r.b/mx)}" height="9" rx="4.5" fill="${GC[gk(r)]}"/>`;y+=44;});
+    $("dB").innerHTML=`<svg viewBox="0 0 ${W} ${y}" width="100%">${g}</svg><div class="legend">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join("")}</div>`;}
+  else {const rows=U.slice().sort((a,b)=>b.b-a.b),W=820,lw=230,rh=24,mx=Math.max(...rows.map(r=>r.b),1);let y=4,g="";
    rows.forEach(r=>{const w=(W-lw-110)*r.b/mx;g+=`<text x="${lw-10}" y="${y+16}" font-size="12" text-anchor="end">${esc(itName(r.it))}</text><rect x="${lw}" y="${y+4}" width="${w}" height="${rh-8}" rx="3" fill="${GC[gk(r)]}"/><text x="${lw+w+6}" y="${y+16}" font-size="11.5"><tspan font-weight="700">${eur(r.b)}</tspan> · ${fmt(r.b/tot*100,1)} %</text>`;y+=rh;});
    $("dB").innerHTML=`<svg viewBox="0 0 ${W} ${y+4}" width="100%" style="max-width:${W}px">${g}</svg><div class="legend">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join("")}</div>`;}
-  {const P=x.P,W=820,lw=170,rh=30,mx=Math.max(...P.map(p=>Math.max(p.uml,p.vzJ)),1),Xs=v=>(W-lw-130)*v/mx;let y=4,g="";
+  if(MOB()){const P=x.P,W=360,mx=Math.max(...P.map(p=>Math.max(p.uml,p.vzJ)),1),Xs=v=>(W-4)*v/mx;let y=2,g="";
+    P.forEach(p=>{let xx=0;g+=`<text x="0" y="${y+15}" font-size="14">${esc(p.n)}</text><text x="${W}" y="${y+15}" font-size="13" text-anchor="end"><tspan font-weight="700">${eur(p.uml)}</tspan> <tspan fill="${p.saldo>=0?"#1E7B34":"#B3261E"}">${p.saldo>=0?"+":"−"}${fmt(Math.abs(p.saldo))} €</tspan></text>`;
+      G.forEach(gr=>{const v=sum(p.lines.filter(l=>l.it.g===gr.k).map(l=>l.a));if(v>0){const w=Xs(v);g+=`<rect x="${xx}" y="${y+22}" width="${w}" height="12" fill="${gr.c}"/>`;xx+=w;}});
+      const vx=Xs(p.vzJ);g+=`<line x1="${vx}" x2="${vx}" y1="${y+19}" y2="${y+37}" stroke="#D64545" stroke-width="2.5"/>`;y+=48;});
+    $("dC").innerHTML=`<svg viewBox="0 0 ${W} ${y}" width="100%">${g}</svg><div class="legend">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join("")}<span><i style="background:#D64545;width:3px"></i>Vorauszahlung</span></div>`;}
+  else {const P=x.P,W=820,lw=170,rh=30,mx=Math.max(...P.map(p=>Math.max(p.uml,p.vzJ)),1),Xs=v=>(W-lw-130)*v/mx;let y=4,g="";
    P.forEach(p=>{let xx=lw;g+=`<text x="${lw-10}" y="${y+19}" font-size="12" text-anchor="end">${esc(p.n)}</text>`;
      G.forEach(gr=>{const v=sum(p.lines.filter(l=>l.it.g===gr.k).map(l=>l.a));if(v>0){const w=Xs(v);g+=`<rect x="${xx}" y="${y+6}" width="${w}" height="${rh-12}" fill="${gr.c}"><title>${gr.n}: ${eur(v,2)}</title></rect>`;xx+=w;}});
      const vx=lw+Xs(p.vzJ);g+=`<line x1="${vx}" x2="${vx}" y1="${y+2}" y2="${y+rh-2}" stroke="#D64545" stroke-width="2.5"/><text x="${Math.max(xx,vx)+8}" y="${y+19}" font-size="11.5"><tspan font-weight="700">${eur(p.uml)}</tspan> <tspan fill="${p.saldo>=0?"#1E7B34":"#B3261E"}">${p.saldo>=0?"+":"−"}${fmt(Math.abs(p.saldo))} €</tspan></text>`;y+=rh;});
@@ -476,11 +568,13 @@ document.addEventListener("input",e=>{const el=e.target,o=O();
   if(el.dataset.yz){const u=o.units.find(x=>x.id===el.dataset.yz),d=yu(u);d.zm=d.zm||{};d.zm[el.dataset.f]=el.value===""?"":parseFloat(el.value);save();recalc();return;}
   if(el.dataset.ys){const u=o.units.find(x=>x.id===el.dataset.ys),d=yu(u);d.zs=d.zs||{};d.zs[el.dataset.f]=el.checked;save();recalc();return;}});
 document.addEventListener("change",e=>{if(e.target.id==="detSel")recalc();});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=O();
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.target.closest("#moreMenu,#bMore"))moreMenu(false);if(!b)return;const o=O();
+  if(b.id==="bMore"){moreMenu($("moreMenu").hidden);return;}
+  if(b.dataset.act){moreMenu(false);$(b.dataset.act).click();return;}
   if(b.dataset.addin||b.dataset.gdel||b.id==="bGrpAdd"){grpBtn(b);return;}
   if(b.dataset.add){const L=b.dataset.add,D=LISTS[L],nv=D.add();D.rows().push(nv);if(L!=="units")normItems();save();renderList(L);renderIn();recalc();if(L==="itemsU")focusIt(nv.id);}
   else if(b.dataset.del){const D=LISTS[b.dataset.del];D.rows().splice(+b.dataset.i,1);save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();}
-  else if(b.dataset.tab){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));}});
+  else if(b.dataset.tab)showTab(b.dataset.tab);});
 $("objSel").onchange=e=>{DB.cur=e.target.value;save();load();};
 $("yearSel").onchange=e=>{O().curYear=e.target.value;save();load();};
 $("bNeu").onclick=()=>{const n=prompt("Name des neuen Objekts:","Neues Objekt");if(!n)return;const id="o"+Date.now().toString(36);
@@ -509,7 +603,8 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
       o={name:src.name,strasse:(src.lage2&&src.lage2.strasse)||"",ort:(src.lage2&&src.lage2.stadt)||"",vermieter:"",vermAdr:"",bank:"",printDate:"",units,years:{[YNOW-1]:y},curYear:String(YNOW-1)};}
     if(!o.years||!o.units)return;DB.objs[DB.objs[id]?id+"_"+uid():id]=o;n++;});
   if(!n)throw 0;save();load();alert(n+" Objekt(e) geladen.");}catch(x){alert("Die Datei konnte nicht gelesen werden.");}e.target.value="";};rd.readAsText(f);};
-initDrag();load();
+initDrag();load();labelCells();
+matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();recalc();});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
