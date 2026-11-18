@@ -222,11 +222,12 @@ function exampleObj(){const U=(art,n,mieter,fl,pers,vz)=>({id:uid(),art,n,mieter
     units.forEach((u,k)=>y.u[u.id]={pers:u.pers,vz:u.vz,zm:u.art==="Wohnung"?{wasser:shares[k][0],gas:shares[k][1]}:{},zs:{}});return y;};
   const base=[["grundsteuer",520],["muell",540],["strassen",120],["winter",90],["abwasser",620],["wasser",560],["heizkosten",2700],["strom",180],["versicherung",650],["wartung_heiz",220],["schornstein",95],["reinigung",480],["garten",300],["sonstige",75]];
   const vj=base.map(([a,b])=>[a,a==="heizkosten"?3150:a==="versicherung"?610:a==="grundsteuer"?500:a==="instand"?2400:Math.round(b*0.96)]);
-  return{name:"Beispiel: 3 Wohnungen",strasse:"Musterstraße 12",ort:"45879 Gelsenkirchen",vermieter:"Max Mustermann",vermAdr:"Beispielweg 5, 45879 Gelsenkirchen",bank:"IBAN DE00 0000 0000 0000 0000 00 (Beispiel)",printDate:"",
+  return{name:"Beispiel: 3 Wohnungen",strasse:"Musterstraße 12",ort:"45879 Gelsenkirchen",vermieter:"Max Mustermann",vermAdr:"Beispielweg 5, 45879 Gelsenkirchen",bank:"IBAN DE00 0000 0000 0000 0000 00",printDate:"",
     units,years:{[YNOW-2]:mk(vj,[[34.0,36.0],[46.5,40.0],[19.5,24.0]]),[YNOW-1]:mk(base,[[33.3,35.2],[47.9,40.7],[18.8,24.1]])},curYear:String(YNOW-1)};}
 let DB;try{DB=JSON.parse(localStorage.getItem(LS)||"null");}catch(e){}
 if(!DB||!DB.objs||!Object.keys(DB.objs).length)DB={cur:"o1",objs:{o1:exampleObj()}};
 if(!DB.bsp2){const k=Object.keys(DB.objs).find(k=>DB.objs[k].name==="Beispiel: 3 Wohnungen");DB.objs[k||"bsp"]=exampleObj();DB.cur=k||"bsp";DB.bsp2=1;try{localStorage.setItem("nk-abrechnung-v1",JSON.stringify(DB));}catch(e){}}
+Object.values(DB.objs).forEach(o=>{if(typeof o.bank==="string"&&/^IBAN DE00[0 ]+ \(Beispiel\)$/.test(o.bank))o.bank=o.bank.replace(" (Beispiel)","");});
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}};
 const O=()=>DB.objs[DB.cur],Y=()=>{const o=O();return o.years[o.curYear];};
 const yu=(u)=>{const y=Y();y.u[u.id]=y.u[u.id]||{pers:u.pers,vz:u.vz,zm:{},zs:{}};return y.u[u.id];};
