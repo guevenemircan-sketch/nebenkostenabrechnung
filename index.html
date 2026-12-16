@@ -212,19 +212,20 @@
   <div class="panel"><h2>Einheiten</h2><table id="lUnits"></table>
     <div class="row"><button data-add="units">+ Einheit</button></div>
     <datalist id="posList"></datalist>
-    <p class="note">Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
+    <p class="note" id="meaSum" style="font-weight:600"></p>
+    <p class="note">Miteigentum: Anteil laut Teilungserklärung (z. B. 380 von 1.000) – gilt für alle Jahre und wird nur gebraucht, wenn eine Kostenart im Reiter 2 nach „Miteigentumsanteil“ verteilt wird. Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-kosten"><div class="full">
   <div class="kpis" id="kKpis"></div>
   <div class="panel"><h2>Umlagefähige Kosten</h2><table id="lU"></table>
     <div class="row"><button data-add="itemsU">+ Kostenart</button><button id="bGrpAdd">+ Kostengruppe</button><span id="sumU" style="margin-left:auto;font-weight:700"></span></div>
-    <p class="note">Bei Auswahl der Kostenart wird die Verteilung nach Betriebskostenverordnung vorgeschlagen und lässt sich ändern. Bei „Verbrauch“ trägst du im Reiter 3 die Verbrauchsanteile in % ein; ohne Anteile wird Wasser nach Personen und Heizung nach Fläche verteilt. „Direkt je Einheit“ (z. B. Grundsteuer laut Einzelbescheid bei Teilungserklärung): Beträge im Reiter 3 je Einheit eintragen, die Summe ergibt sich daraus. „Miteigentumsanteil“: Anteile laut Teilungserklärung im Reiter 3 eintragen. Heizkosten nach Verbrauch werden laut Heizkostenverordnung zu 50–70 % nach Verbrauch und zum Rest nach Fläche verteilt. Mit ⠿ ziehst du Kostenarten und Gruppen an eine andere Stelle – die Reihenfolge gilt auch für die Abrechnung.</p></div>
+    <p class="note">Bei Auswahl der Kostenart wird die Verteilung nach Betriebskostenverordnung vorgeschlagen und lässt sich ändern. Bei „Verbrauch“ trägst du im Reiter 3 die Verbrauchsanteile in % ein; ohne Anteile wird Wasser nach Personen und Heizung nach Fläche verteilt. „Direkt je Einheit“ (z. B. Grundsteuer laut Einzelbescheid bei Teilungserklärung): Beträge im Reiter 3 je Einheit eintragen, die Summe ergibt sich daraus. „Miteigentumsanteil“: Anteile laut Teilungserklärung im Reiter 1 je Einheit eintragen. Heizkosten nach Verbrauch werden laut Heizkostenverordnung zu 50–70 % nach Verbrauch und zum Rest nach Fläche verteilt. Mit ⠿ ziehst du Kostenarten und Gruppen an eine andere Stelle – die Reihenfolge gilt auch für die Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-angaben"><div class="full">
   <div class="panel"><h2>Angaben je Einheit</h2><table id="tIn" class="fix"></table>
-    <p class="note">Hier stehen nur die Angaben, die die Verteilung im Reiter 2 braucht: <b>Verbrauchsanteile in %</b> für Wasser und Heizkosten nach „Verbrauch“ (laut Ablesung, z. B. ista, Techem; zusammen 100 %; Häkchen bei Heizkosten = Selbstzahler mit eigenem Vertrag), <b>Miteigentumsanteile</b> laut Teilungserklärung (z. B. 380 von 1.000 – gelten für alle Jahre) und <b>Beträge je Einheit</b> bei „Direkt je Einheit“, z. B. Grundsteuer laut Bescheid. Fläche, Personen und Vorauszahlung stehen im Reiter 1.</p></div>
+    <p class="note">Hier stehen nur die Angaben, die die Verteilung im Reiter 2 braucht: <b>Verbrauchsanteile in %</b> für Wasser und Heizkosten nach „Verbrauch“ (laut Ablesung, z. B. ista, Techem; zusammen 100 %; Häkchen bei Heizkosten = Selbstzahler mit eigenem Vertrag) und <b>Beträge je Einheit</b> bei „Direkt je Einheit“, z. B. Grundsteuer laut Bescheid. Fläche, Miteigentumsanteil, Personen und Vorauszahlung stehen im Reiter 1.</p></div>
 </div></section>
 
 <section class="tab" id="tab-abr"><div class="full">
@@ -345,7 +346,7 @@ function calc(o,y){if(!y)return null;const items=y.items;
 // ---------- Listen ----------
 const LISTS={
   units:{rows:()=>O().units,id:"lUnits",cols:[{f:"art",t:"sel",h:"Art",opts:[["Wohnung","Wohnung"],["Garage","Garage"],["Stellplatz","Stellplatz"]],w:120},{f:"n",t:"sel",h:hu("Einheit","Lage / Nr."),opts:POS_OPTS,w:160,keep:true},{f:"mieter",t:"text",h:hu("Mieter","Name"),w:170},
-    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"km",t:"num",h:hu("Kaltmiete","€ / Monat")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")}],
+    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"mea",t:"num",h:hu("Miteigentum","Anteil")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"km",t:"num",h:hu("Kaltmiete","€ / Monat")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")}],
     add:()=>({id:uid(),art:"Wohnung",n:"",mieter:"",fl:60,pers:1,km:"",vz:150,nk:true})},
   itemsU:{rows:()=>Y().items,id:"lU",filter:it=>!!cat(it.art)[2],
     cols:[{f:"art",t:"cb",h:"Kostenart",w:280},{f:"b",t:"num",h:hu("Kosten","€ / Jahr")},{f:"bm",t:"calc",h:hu("Kosten","€ / Monat"),fn:(it,x)=>eur(ib(it,x)/12,2)},
@@ -435,7 +436,6 @@ function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=
 function activeZ(k){return Y().items.some(it=>cat(it.art)[2]&&it.key==="verbr"&&GRP[it.art]===k);}
 const inCols=()=>{const U=Y().items.filter(it=>cat(it.art)[2]),t=a=>a.length?Math.min(...a.map(it=>it.ks||0)):0,C=[];
   ZS.forEach(([k,ti,sz])=>{const I=U.filter(it=>it.key==="verbr"&&GRP[it.art]===k);if(I.length)C.push({t:"z",k,ti,sz,ks:t(I)});});
-  const M=U.filter(it=>it.key==="mea");if(M.length)C.push({t:"mea",ks:t(M)});
   U.filter(it=>it.key==="dir").forEach(it=>C.push({t:"dir",it,ks:it.ks||0}));
   return C.map((c,i)=>({...c,i})).sort((a,b)=>a.ks-b.ks||a.i-b.i);};
 function renderIn(){const o=O(),C=inCols();
@@ -450,6 +450,7 @@ function renderIn(){const o=O(),C=inCols();
 // ---------- Darstellung ----------
 let X=null;
 function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
+  {const e=$("meaSum"),m=sum(o.units.map(u=>N(u.mea)));if(e)e.textContent=m>0?"Summe Miteigentumsanteile: "+fm(m):"";}
   updCalc("itemsU",x);y.items.forEach((it,i)=>{if(it.key==="dir"){const e=$(`itemsU-${i}-b`);if(e)e.textContent=eur(ib(it,x),2);}});
   y.groups.forEach(g=>{const e=$("gs-"+g.id);if(e)e.textContent=eur(sum(y.items.filter(it=>it.g===g.id).map(it=>ib(it,x))))+" / Jahr";});
   $("sumU").textContent="Summe: "+eur(x.umlTot)+" / Jahr";
