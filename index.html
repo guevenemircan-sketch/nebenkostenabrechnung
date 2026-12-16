@@ -48,7 +48,8 @@
   tbody tr:nth-child(even){background:var(--light)}
   tr.b td{font-weight:700} tr.h td{background:var(--hil)}
   tr.grp td{background:#E4EAF2!important;font-weight:700;color:var(--navy);font-size:12.5px;text-align:left}
-  .fix{table-layout:fixed} .fix td:first-child,.fix th:first-child{width:22%}
+  .fix{table-layout:fixed}
+  @media (min-width:761px){#tIn{width:auto} #tIn th,#tIn td{width:170px} #tIn th:first-child,#tIn td:first-child{width:230px}} .fix td:first-child,.fix th:first-child{width:22%}
   .calc{display:inline-block;min-width:95px;padding:5px 8px;border:1px solid var(--grid);border-radius:5px;background:var(--light);font-size:13px}
   .pos{color:var(--pos)} .neg{color:var(--neg)}
   .note{font-size:12px;color:var(--mut);margin-top:8px}
@@ -432,12 +433,19 @@ function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=
 
 // ---------- Angaben je Einheit ----------
 function activeZ(k){return Y().items.some(it=>cat(it.art)[2]&&it.key==="verbr"&&GRP[it.art]===k);}
-const inCols=()=>{const U=Y().items.filter(it=>cat(it.art)[2]);return{Z:ZS.filter(([k])=>activeZ(k)),ME:U.some(it=>it.key==="mea"),DI:U.filter(it=>it.key==="dir")};};
-function renderIn(){const o=O(),{Z,ME,DI}=inCols();
-  const head=`<thead><tr><th>Einheit</th>${Z.map(([k,t,sz])=>`<th>${hu(t,"Anteil %"+(sz?" · ☐ Selbstzahler":""))}</th>`).join("")}${ME?`<th>${hu("Miteigentum","Anteil")}</th>`:""}${DI.map(it=>`<th>${hu(esc(itName(it)),"€ / Jahr")}</th>`).join("")}</tr></thead>`;
-  const rows=o.units.filter(u=>u.nk!==false).map(u=>{const d=yu(u);return `<tr><td>${esc(u.n||"Einheit")}${u.mieter?`<span style="display:block;font-size:11px;color:var(--mut)">${esc(u.mieter)}</span>`:""}</td>
-    ${Z.map(([k,t,sz])=>{const on=u.art==="Wohnung";return `<td><span style="display:inline-flex;align-items:center;gap:6px${sz?";margin-left:20px":""}"><input type="number" data-yz="${u.id}" data-f="${k}" value="${on?((d.zm||{})[k]??""):""}" step="0.1" placeholder="–" style="width:85px"${on?"":" disabled"}>${sz?`<input type="checkbox" data-ys="${u.id}" data-f="${k}"${on&&(d.zs||{})[k]?" checked":""}${on?"":" disabled"}>`:""}</span></td>`;}).join("")}${ME?`<td><input type="number" data-um="${u.id}" value="${u.mea??""}" step="any" placeholder="–" style="width:95px"></td>`:""}${DI.map(it=>`<td><input type="number" data-yd="${u.id}" data-f="${it.id}" value="${(d.dz||{})[it.id]??""}" step="any" placeholder="–" style="width:95px"></td>`).join("")}</tr>`;}).join("");
-  $("tIn").innerHTML=head+`<tbody>${rows}${Z.length||ME||DI.length?`<tr class="b h" id="inSum"></tr>`:""}</tbody>`;}
+const inCols=()=>{const U=Y().items.filter(it=>cat(it.art)[2]),t=a=>a.length?Math.min(...a.map(it=>it.ks||0)):0,C=[];
+  ZS.forEach(([k,ti,sz])=>{const I=U.filter(it=>it.key==="verbr"&&GRP[it.art]===k);if(I.length)C.push({t:"z",k,ti,sz,ks:t(I)});});
+  const M=U.filter(it=>it.key==="mea");if(M.length)C.push({t:"mea",ks:t(M)});
+  U.filter(it=>it.key==="dir").forEach(it=>C.push({t:"dir",it,ks:it.ks||0}));
+  return C.map((c,i)=>({...c,i})).sort((a,b)=>a.ks-b.ks||a.i-b.i);};
+function renderIn(){const o=O(),C=inCols();
+  const th=c=>c.t==="z"?hu(c.ti,"Anteil %"+(c.sz?" · ☐ Selbstzahler":"")):c.t==="mea"?hu("Miteigentum","Anteil"):hu(esc(itName(c.it)),"€ / Jahr");
+  const td=(c,u,d)=>{if(c.t==="z"){const on=u.art==="Wohnung",k=c.k;return `<span style="display:inline-flex;align-items:center;gap:6px${c.sz?";margin-left:24px":""}"><input type="number" data-yz="${u.id}" data-f="${k}" value="${on?((d.zm||{})[k]??""):""}" step="0.1" placeholder="–" style="width:95px"${on?"":" disabled"}>${c.sz?`<input type="checkbox" data-ys="${u.id}" data-f="${k}"${on&&(d.zs||{})[k]?" checked":""}${on?"":" disabled"}>`:""}</span>`;}
+    if(c.t==="mea")return `<input type="number" data-um="${u.id}" value="${u.mea??""}" step="any" placeholder="–" style="width:95px">`;
+    return `<input type="number" data-yd="${u.id}" data-f="${c.it.id}" value="${(d.dz||{})[c.it.id]??""}" step="any" placeholder="–" style="width:95px">`;};
+  const head=`<thead><tr><th>Einheit</th>${C.map(c=>`<th>${th(c)}</th>`).join("")}</tr></thead>`;
+  const rows=o.units.filter(u=>u.nk!==false).map(u=>{const d=yu(u);return `<tr><td>${esc(u.n||"Einheit")}${u.mieter?`<span style="display:block;font-size:11px;color:var(--mut)">${esc(u.mieter)}</span>`:""}</td>${C.map(c=>`<td>${td(c,u,d)}</td>`).join("")}</tr>`;}).join("");
+  $("tIn").innerHTML=head+`<tbody>${rows}${C.length?`<tr class="b h" id="inSum"></tr>`:""}</tbody>`;}
 
 // ---------- Darstellung ----------
 let X=null;
@@ -451,7 +459,8 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   // Angaben-Summe
   x.P.forEach(p=>{const e=$("vzj-"+p.id);if(e)e.textContent=eur(p.vzJ,2);});
   {const z=k=>sum(x.P.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));const e=$("inSum");
-   if(e){const{Z,ME,DI}=inCols();e.innerHTML=`<td>Summe</td>${Z.map(([k])=>{const v=z(k);return `<td>${v?`<span class="${Math.abs(v-100)>0.5?"neg":"pos"}">${fmt(v,1)} %</span>${Math.abs(v-100)>0.5?'<div class="note" style="margin:0">sollte 100 % sein</div>':""}`:"–"}</td>`;}).join("")}${ME?`<td>${fm(sum(x.P.map(p=>N(p.u.mea))))}</td>`:""}${DI.map(it=>`<td>${eur(sum(x.P.map(p=>N(p.dz[it.id]))),2)}</td>`).join("")}`;}}
+   if(e)e.innerHTML=`<td>Summe</td>${inCols().map(c=>{if(c.t==="z"){const v=z(c.k);return `<td>${v?`<span class="${Math.abs(v-100)>0.5?"neg":"pos"}">${fmt(v,1)} %</span>${Math.abs(v-100)>0.5?'<div class="note" style="margin:0">sollte 100 % sein</div>':""}`:"–"}</td>`;}
+     if(c.t==="mea")return `<td>${fm(sum(x.P.map(p=>N(p.u.mea))))}</td>`;return `<td>${eur(sum(x.P.map(p=>N(p.dz[c.it.id]))),2)}</td>`;}).join("")}`;}
   // Verteilung
   tbl("tDist",["Einheit",hu("Mieter","Name"),hu("Fläche","m²"),hu("Personen","Anzahl"),hu("Umlagefähig","€ / Jahr"),hu("Vorauszahlung","€ / Jahr"),hu("Ergebnis","Guthaben + / Nachzahlung −"),hu("Neue Vorauszahlung","€ / Monat")],
     x.P.map(p=>({c:[esc(p.n),esc(p.mieter||"–"),fmt(p.fl),p.wo?fmt(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo),eur(Math.ceil(p.uml/12),0)]}))
@@ -595,6 +604,7 @@ document.addEventListener("input",e=>{const el=e.target,o=O();
   if(el.dataset.l&&el.dataset.f==="name"){LISTS[el.dataset.l].rows()[+el.dataset.i].name=el.value;save();recalc();return;}
   if(el.dataset.l){const D=LISTS[el.dataset.l],it=D.rows()[+el.dataset.i],c=D.cols.find(c=>c.f===el.dataset.f);
     it[c.f]=c.t==="num"?(el.value===""?"":parseFloat(el.value)):c.t==="chk"?el.checked:el.value;
+    if(el.dataset.l==="itemsU"&&c.f==="key")it.ks=Date.now();
     if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz")&&Y())yu(it)[c.f]=it[c.f];
     if(el.dataset.l==="units"&&c.f==="art"){it.nk=it.art==="Wohnung";renderList("units");}
     if(el.dataset.l==="itemsU"&&c.f==="key")renderList("itemsU");
