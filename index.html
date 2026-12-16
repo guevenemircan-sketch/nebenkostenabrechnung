@@ -90,9 +90,10 @@
   .gh input.gcb{width:300px;font-weight:700;color:var(--navy)}
   .gh .mini{padding:3px 10px;font-size:12px;height:26px}
   .gsum{margin-left:auto;font-weight:700;color:var(--navy);padding-right:6px}
-  #lU tr.dragging{opacity:.35}
-  #lU tr.dropB td{box-shadow:inset 0 3px 0 #1F3A5F}
-  #lU tr.dropA td{box-shadow:inset 0 -3px 0 #1F3A5F}
+  #lU tr.dragging,#lUnits tr.dragging{opacity:.35}
+  .hd-m{display:none}
+  #lU tr.dropB td,#lUnits tr.dropB td{box-shadow:inset 0 3px 0 #1F3A5F}
+  #lU tr.dropA td,#lUnits tr.dropA td{box-shadow:inset 0 -3px 0 #1F3A5F}
   header{padding-top:calc(14px + env(safe-area-inset-top))}
   body{padding-bottom:env(safe-area-inset-bottom)}
   .hdl{touch-action:none}
@@ -132,6 +133,7 @@
     .full .panel tbody tr{display:flex;flex-direction:column;background:#fff!important;border-radius:12px;margin:0 0 12px;overflow:hidden}
     .full .panel td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:auto!important;border:0;border-bottom:.5px solid var(--sep);padding:6px 16px;min-height:44px;text-align:right;font-size:17px}
     .full .panel td:last-child{border-bottom:0}
+    .hd-d{display:none!important} .hd-m{display:inline}
     .full .panel td:empty{display:none}
     .ml{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:15px;color:#1C1C1E;line-height:1.25;flex:0 1 auto}
     .ml{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:6px}
@@ -213,7 +215,7 @@
     <div class="row"><button data-add="units">+ Einheit</button></div>
     <datalist id="posList"></datalist>
     <p class="note" id="meaSum" style="font-weight:600"></p>
-    <p class="note">Miteigentum: Anteil laut Teilungserklärung (z. B. 380 von 1.000) – gilt für alle Jahre und wird nur gebraucht, wenn eine Kostenart im Reiter 2 nach „Miteigentumsanteil“ verteilt wird. Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
+    <p class="note">Miteigentum: Anteil laut Teilungserklärung (z. B. 380 von 1.000) – gilt für alle Jahre und wird nur gebraucht, wenn eine Kostenart im Reiter 2 nach „Miteigentumsanteil“ verteilt wird. Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Mit ⠿ ziehst du Einheiten an eine andere Stelle – die Reihenfolge gilt auch für die Abrechnung. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-kosten"><div class="full">
@@ -369,7 +371,8 @@ function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz")){const u=LISTS
   return `<select ${a} ${w}>${c.opts.map(([k,l])=>`<option value="${k}"${String(v)===k?" selected":""}>${l}</option>`).join("")}</select>`;}
 function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr=D.rows();let lastG=null;const nc=D.cols.length+1;
   const body=arr.map((it,i)=>{if(D.filter&&!D.filter(it))return"";const g=D.group?D.group(it):null,pre=g&&g!==lastG?`<tr class="grp"><td colspan="${nc}">${g}</td></tr>`:"";if(g)lastG=g;
-    return pre+`<tr>${D.cols.map(c=>`<td>${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="Entfernen">✕</button></td></tr>`;}).join("");
+    const hd=m=>L==="units"?`<span class="hdl hd-${m}" title="Gedrückt halten und ziehen, um die Einheit zu verschieben">⠿</span>`:"";
+    return pre+`<tr${L==="units"?` data-uid="${it.id}"`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d"):ci===1?hd("m"):""}${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="Entfernen">✕</button></td></tr>`;}).join("");
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th>${c.h}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
   y.groups.forEach(g=>{const its=arr.map((it,i)=>[it,i]).filter(([it])=>it.g===g.id&&cat(it.art)[2]);
@@ -425,6 +428,18 @@ function initDrag(){const T=$("lU");
     const r=tr.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;DRAG.tgt=tr;DRAG.after=after;
     tr.classList.add(tr.classList.contains("grp")&&DRAG.t==="i"?"dropA":after?"dropA":"dropB");});
   const end=e=>{if(!DRAG)return;const d=DRAG;DRAG=null;clrDrop();d.tr.classList.remove("dragging");if(d.tgt&&e.type==="pointerup")doDrop(d,d.tgt,d.after);};
+  T.addEventListener("pointerup",end);T.addEventListener("pointercancel",end);}
+let DU=null;
+function initDragUnits(){const T=$("lUnits"),clr=()=>T.querySelectorAll(".dropB,.dropA").forEach(t=>t.classList.remove("dropB","dropA"));
+  T.addEventListener("pointerdown",e=>{const h=e.target.closest(".hdl");if(!h)return;const tr=h.closest("tr");e.preventDefault();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();DU={id:tr.dataset.uid,tr};tr.classList.add("dragging");try{h.setPointerCapture(e.pointerId);}catch(x){}});
+  T.addEventListener("pointermove",e=>{if(!DU)return;e.preventDefault();clr();DU.tgt=null;
+    if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-70)scrollBy(0,14);
+    const el=document.elementFromPoint(e.clientX,e.clientY),tr=el&&el.closest&&el.closest("#lUnits tbody tr");if(!tr||tr===DU.tr||!tr.dataset.uid)return;
+    const r=tr.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;DU.tgt=tr;DU.after=after;tr.classList.add(after?"dropA":"dropB");});
+  const end=e=>{if(!DU)return;const d=DU;DU=null;clr();d.tr.classList.remove("dragging");if(!d.tgt||e.type!=="pointerup")return;
+    const U=O().units,u=U.find(x=>x.id===d.id),t=U.find(x=>x.id===d.tgt.dataset.uid);if(!u||!t||u===t)return;
+    U.splice(U.indexOf(u),1);U.splice(U.indexOf(t)+(d.after?1:0),0,u);save();renderList("units");renderIn();recalc();};
   T.addEventListener("pointerup",end);T.addEventListener("pointercancel",end);}
 function grpBtn(b){const y=Y();
   if(b.dataset.addin){const it={id:uid(),art:"eigen",name:"",b:0,key:"wfl",g:b.dataset.addin};y.items.push(it);normItems();save();renderList("itemsU");renderIn();recalc();focusIt(it.id);}
@@ -652,7 +667,7 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
       o={name:src.name,strasse:(src.lage2&&src.lage2.strasse)||"",ort:(src.lage2&&src.lage2.stadt)||"",vermieter:"",vermAdr:"",bank:"",printDate:"",units,years:{[YNOW-1]:y},curYear:String(YNOW-1)};}
     if(!o.years||!o.units)return;DB.objs[DB.objs[id]?id+"_"+uid():id]=o;n++;});
   if(!n)throw 0;save();load();alert(n+" Objekt(e) geladen.");}catch(x){alert("Die Datei konnte nicht gelesen werden.");}e.target.value="";};rd.readAsText(f);};
-initDrag();load();labelCells();
+initDrag();initDragUnits();load();labelCells();
 matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();recalc();});
 if("serviceWorker" in navigator&&location.protocol==="https:"){const had=!!navigator.serviceWorker.controller;let rl=false;
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
