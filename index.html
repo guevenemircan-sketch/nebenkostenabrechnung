@@ -654,7 +654,10 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
   if(!n)throw 0;save();load();alert(n+" Objekt(e) geladen.");}catch(x){alert("Die Datei konnte nicht gelesen werden.");}e.target.value="";};rd.readAsText(f);};
 initDrag();load();labelCells();
 matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();recalc();});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:"){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+  // neue Version übernimmt → Seite einmal neu laden, damit sie sofort sichtbar ist
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload();}});}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 <div id="cbx" hidden></div>
