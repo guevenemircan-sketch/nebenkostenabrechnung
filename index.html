@@ -18,12 +18,12 @@
   :root{color-scheme:light;--navy:#1F3A5F;--bg:#F6F8FB;--surface:#fff;--input-bg:#fff;--txt:#1d2430;--mut:#5b6575;--grid:#C9D3E0;
     --light:color-mix(in srgb,var(--navy) 7%,#fff);--hil:color-mix(in srgb,var(--navy) 15%,#fff);--grp:color-mix(in srgb,var(--navy) 11%,#fff);
     --hdr-bg:var(--navy);--hdr-fg:#fff;--th-bg:var(--navy);--th-fg:#fff;--on-acc:#fff;--pos:#1E7B34;--neg:#B3261E;--warnbg:#FDF4F3;--warnfg:#7A1F17;
-    --m-bg:#F2F2F7;--card:#fff;--lbl:#000;--ml:#1C1C1E;--sec:#6C6C70;--sep:rgba(60,60,67,.22);--fill:rgba(118,118,128,.12);--bar:rgba(249,249,249,.9);--hdrm:rgba(242,242,247,.88);--menu:rgba(250,250,250,.97);--dst:#D70015;--snack-bg:#2A2E35;--snack-fg:#F1F3F5}
+    --m-bg:#F2F2F7;--card:#fff;--lbl:#000;--ml:#1C1C1E;--sec:#6C6C70;--sep:rgba(60,60,67,.22);--fill:rgba(118,118,128,.12);--bar:rgba(249,249,249,.9);--hdrm:rgba(242,242,247,.88);--menu:rgba(250,250,250,.97);--dst:#D70015}
   :root[data-theme=petrol]{--navy:#0B5D66} :root[data-theme=plum]{--navy:#5B3A7A}
   :root[data-mode=dark]{color-scheme:dark;--navy:#9EC1EE;--bg:#0F1115;--surface:#1A1D23;--input-bg:#13161B;--txt:#E6E8EC;--mut:#9AA3B1;--grid:#2F3540;
     --light:color-mix(in srgb,var(--navy) 6%,#1A1D23);--hil:color-mix(in srgb,var(--navy) 17%,#1A1D23);--grp:color-mix(in srgb,var(--navy) 12%,#1A1D23);
     --hdr-bg:#1A1D23;--hdr-fg:#E6E8EC;--th-bg:color-mix(in srgb,var(--navy) 24%,#13161B);--th-fg:#EEF1F5;--on-acc:#0F1115;--pos:#6DD58C;--neg:#FF8A80;--warnbg:#33201F;--warnfg:#FFB4AB;
-    --m-bg:#000;--card:#1C1C1E;--lbl:#fff;--ml:#E5E5EA;--sec:#98989F;--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--bar:rgba(22,22,24,.9);--hdrm:rgba(0,0,0,.82);--menu:rgba(44,44,46,.97);--dst:#FF453A;--snack-bg:#E6E8EC;--snack-fg:#1A1D23}
+    --m-bg:#000;--card:#1C1C1E;--lbl:#fff;--ml:#E5E5EA;--sec:#98989F;--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--bar:rgba(22,22,24,.9);--hdrm:rgba(0,0,0,.82);--menu:rgba(44,44,46,.97);--dst:#FF453A}
   :root[data-mode=dark][data-theme=petrol]{--navy:#7FD0D6} :root[data-mode=dark][data-theme=plum]{--navy:#CDB2EC}
   #print{--navy:#1F3A5F;--txt:#1d2430;--mut:#5b6575;--grid:#C9D3E0;--light:#EEF2F7;--hil:#DCE6F2;--grp:#E4EAF2;--th-bg:#1F3A5F;--th-fg:#fff;--pos:#1E7B34;--neg:#B3261E;color:var(--txt);color-scheme:light}
   *{box-sizing:border-box}
@@ -147,13 +147,17 @@
   #bSet svg{width:16px;height:16px}
   :root[data-mode=dark] .bar select{border:1px solid var(--grid)}
   #dA svg text,#dB svg text,#dC svg text{fill:var(--txt)}
-  #snack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:18px;background:var(--snack-bg);color:var(--snack-fg);border-radius:10px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:14px;min-width:300px;max-width:calc(100vw - 32px);animation:snin .18s ease-out}
-  #snack[hidden]{display:none}
-  #snack span{flex:1}
-  #snack button{background:none;border:0;color:var(--snack-acc);font-weight:700;font-size:14px;padding:8px 12px;border-radius:6px}
-  #snack button:hover{background:rgba(128,128,128,.18)}
-  @keyframes snin{from{opacity:0;transform:translate(-50%,10px)}}
-  @media (prefers-reduced-motion:reduce){#snack{animation:none}}
+  .hist{display:inline-flex;margin-left:auto}
+  .hist button{width:38px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:0}
+  .hist button:first-child{border-radius:5px 0 0 5px}
+  .hist button:last-child{border-radius:0 5px 5px 0;margin-left:-1px}
+  .hist button:disabled{opacity:.4;cursor:default}
+  .hist svg{width:18px;height:18px}
+  .hist.m{position:fixed;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:45;margin:0;background:var(--menu);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:22px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:3px}
+  .hist.m button{width:44px;height:40px;border:0;border-radius:20px;margin:0;background:none;color:var(--navy);opacity:1}
+  .hist.m button:disabled{color:var(--sec);opacity:.45}
+  .hist.m svg{width:22px;height:22px}
+  .hist.m.off{display:none}
   #setDlg{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--surface);color:var(--txt);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   #setDlg::backdrop{background:rgba(0,0,0,.4)}
   .sd-g{display:none}
@@ -263,7 +267,6 @@
     #moreMenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;border-bottom:.5px solid var(--sep);padding:0 16px;height:46px;font-size:17px;color:var(--lbl)}
     #moreMenu .mg button:last-child{border-bottom:0}
     #moreMenu .dst{color:var(--dst)}
-    #snack{bottom:calc(74px + env(safe-area-inset-bottom));font-size:15px;min-width:0;width:calc(100vw - 24px)} #snack button{font-size:15px}
     #setDlg{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;border-radius:14px 14px 0 0;background:var(--m-bg);padding-bottom:env(safe-area-inset-bottom)}
     .sd-g{display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:8px auto 0}
     .sd-h{padding:10px 16px 2px} .sd-h h2{font-size:17px} #sdDone{font-size:17px}
@@ -286,6 +289,7 @@
     <button id="bNeu" data-i18n="b_new">+ Objekt</button><button id="bRen" data-i18n="b_ren">Umbenennen</button><button id="bDel" data-i18n="b_del">Löschen</button>
     <span class="lbl" data-i18n="year">Abrechnungsjahr</span><select id="yearSel" style="min-width:110px"></select><button id="bYear" data-i18n="b_year">+ Jahr anlegen</button><button id="bYearDel" data-i18n="b_ydel">Jahr löschen</button>
     <button id="bExp" data-i18n="b_exp">Sichern (Download)</button><button id="bImp" data-i18n="b_imp">Laden (Import)</button><input type="file" id="impFile" accept=".json,application/json" hidden>
+    <div class="hist" id="hist"><button id="bUndo" type="button" disabled data-i18n-t="t_undo" data-i18n-a="t_undo" aria-label="Rückgängig" title="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="bRedo" type="button" disabled data-i18n-t="t_redo" data-i18n-a="t_redo" aria-label="Wiederholen" title="Wiederholen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
     <button id="bMore" aria-haspopup="menu" aria-expanded="false" data-i18n-a="more" data-i18n-t="more" aria-label="Weitere Aktionen" title="Weitere Aktionen"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </div>
   <nav class="tabs">
@@ -354,7 +358,6 @@
   <button data-tab="abr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h7.5l4 4v14H6.5z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/></svg><span data-i18n="tab_abr">Abrechnung</span></button>
   <button data-tab="ausw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 2.8a8.5 8.5 0 0 1 7.2 7.2H14z"/></svg><span data-i18n="tab_ausw">Report</span></button>
 </nav>
-<div id="snack" role="status" aria-live="polite" hidden><span></span><button id="snUndo" type="button" data-i18n="undo">Rückgängig</button></div>
 <dialog id="setDlg" aria-labelledby="sdT" tabindex="-1">
   <div class="sd-g" aria-hidden="true"></div>
   <div class="sd-h"><h2 id="sdT" data-i18n="settings">Einstellungen</h2><button id="sdDone" type="button" data-i18n="done">Fertig</button></div>
@@ -405,7 +408,7 @@ de:{app:"Nebenkostenabrechnung",settings:"Einstellungen",done:"Fertig",appearanc
  noCosts:"Keine Kosten eingetragen.",noName:"Ohne Namen",noVj:"Kein Vorjahr {y} angelegt.",sumUml:"Summe umlagefähig",
  pdf_mk:"PDF wird erstellt …",pdf_off:"Die PDF-Funktion braucht eine Internetverbindung. Alternativ „drucken“ und im Druckfenster „Als PDF speichern“ wählen.",pdf_dl:"Gespeichert: „{n}“ im Download-Ordner.",pdf_sh:"„{n}“ erstellt.",pdf_ab:"Abgebrochen.",pdf_err:"Fehler beim Erstellen der PDF: ",
  q_newName:"Name des neuen Objekts:",newObj:"Neues Objekt",q_ren:"Neuer Name:",e_lastObj:"Das letzte Objekt kann nicht gelöscht werden.",q_delObj:"„{n}“ mit allen Abrechnungsjahren löschen?",q_year:"Abrechnungsjahr:",e_yearEx:"Dieses Jahr gibt es schon.",i_yearNew:"Jahr {y} angelegt. Kostenarten und Beträge sind aus dem Vorjahr übernommen – bitte die neuen Beträge und Verbrauchsanteile eintragen.",e_lastYear:"Das letzte Abrechnungsjahr kann nicht gelöscht werden.",q_delYear:"Abrechnungsjahr {y} löschen?",i_loaded:"{n} Objekt(e) geladen.",e_file:"Die Datei konnte nicht gelesen werden.",
- undo:"Rückgängig",undo_unit:"Einheit entfernt",undo_cost:"Kostenart entfernt",undo_grp:"Kostengruppe entfernt",key_wfl:"Fläche",key_pers:"Personen",key_we:"Einheiten",key_verbr:"Verbrauch",key_mea:"Miteigentumsanteil",key_dir:"Direkt je Einheit"},
+ t_undo:"Rückgängig (Strg+Z)",t_redo:"Wiederholen (Strg+Y)",key_wfl:"Fläche",key_pers:"Personen",key_we:"Einheiten",key_verbr:"Verbrauch",key_mea:"Miteigentumsanteil",key_dir:"Direkt je Einheit"},
 en:{app:"Service Charge Statement",settings:"Settings",done:"Done",appearance:"Appearance",m_auto:"Automatic",m_light:"Light",m_dark:"Dark",m_hint:"“Automatic” follows your device setting.",color:"Colour",th_marine:"Navy",th_petrol:"Teal",th_plum:"Plum",language:"Language",lang_note:"Statements for tenants are always created in German.",
  obj:"Property",b_new:"+ Property",b_ren:"Rename",b_del:"Delete",year:"Billing year",b_year:"+ Add year",b_ydel:"Delete year",b_exp:"Back up (download)",b_imp:"Load (import)",more:"More actions",
  tab1:"1 Property & units",tab2:"2 Costs",tab3:"3 Data per unit",tab4:"4 Statement",tab5:"5 Report",tab_objekt:"Property",tab_kosten:"Costs",tab_angaben:"Unit data",tab_abr:"Statement",tab_ausw:"Report",areas:"Sections",
@@ -430,7 +433,7 @@ en:{app:"Service Charge Statement",settings:"Settings",done:"Done",appearance:"A
  noCosts:"No costs entered.",noName:"Unnamed",noVj:"No previous year {y} created.",sumUml:"Total allocable",
  pdf_mk:"Creating PDF …",pdf_off:"The PDF function needs an internet connection. Alternatively use “Print” and choose “Save as PDF” in the print dialog.",pdf_dl:"Saved: “{n}” in the Downloads folder.",pdf_sh:"“{n}” created.",pdf_ab:"Cancelled.",pdf_err:"Error creating the PDF: ",
  q_newName:"Name of the new property:",newObj:"New property",q_ren:"New name:",e_lastObj:"The last property cannot be deleted.",q_delObj:"Delete “{n}” with all billing years?",q_year:"Billing year:",e_yearEx:"This year already exists.",i_yearNew:"Year {y} created. Cost types and amounts were copied from the previous year – please enter the new amounts and consumption shares.",e_lastYear:"The last billing year cannot be deleted.",q_delYear:"Delete billing year {y}?",i_loaded:"{n} property(ies) loaded.",e_file:"The file could not be read.",
- undo:"Undo",undo_unit:"Unit removed",undo_cost:"Cost type removed",undo_grp:"Cost group removed",key_wfl:"Area",key_pers:"Persons",key_we:"Units",key_verbr:"Consumption",key_mea:"Co-ownership share",key_dir:"Direct per unit",
+ t_undo:"Undo (Ctrl+Z)",t_redo:"Redo (Ctrl+Y)",key_wfl:"Area",key_pers:"Persons",key_we:"Units",key_verbr:"Consumption",key_mea:"Co-ownership share",key_dir:"Direct per unit",
  cat:{grundsteuer:"Property tax",muell:"Waste disposal",strassen:"Street cleaning",winter:"Winter service",abwasser:"Drainage / wastewater",wasser:"Water supply",heizkosten:"Heating costs",strom:"Common area electricity",versicherung:"Building and liability insurance",wartung_heiz:"Heating system maintenance",schornstein:"Chimney sweeping",aufzug:"Lift",reinigung:"Building cleaning",ungeziefer:"Pest control",garten:"Garden maintenance",hauswart:"Caretaker",sonstige:"Other operating costs",eigen:"✎ Custom cost type – enter yourself"},
  grp:{eigen:"Custom cost types",stadt:"Municipal charges",vers:"Utilities",versich:"Insurance",tech:"Technology and maintenance",dienst:"Building services",sonst:"Other",nu:"Not allocable"}},
 tr:{app:"Yan Gider Hesabı",settings:"Ayarlar",done:"Bitti",appearance:"Görünüm",m_auto:"Otomatik",m_light:"Açık",m_dark:"Koyu",m_hint:"„Otomatik“, cihazınızın ayarını izler.",color:"Renk",th_marine:"Lacivert",th_petrol:"Petrol",th_plum:"Mürdüm",language:"Dil",lang_note:"Kiracılara yönelik hesap dökümleri her zaman Almanca oluşturulur.",
@@ -457,7 +460,7 @@ tr:{app:"Yan Gider Hesabı",settings:"Ayarlar",done:"Bitti",appearance:"Görün�
  noCosts:"Gider girilmedi.",noName:"Adsız",noVj:"Önceki yıl {y} oluşturulmamış.",sumUml:"Toplam yansıtılabilir",
  pdf_mk:"PDF oluşturuluyor …",pdf_off:"PDF işlevi internet bağlantısı gerektirir. Alternatif olarak „Yazdır“ı kullanıp yazdırma penceresinde „PDF olarak kaydet“i seçin.",pdf_dl:"Kaydedildi: „{n}“ İndirilenler klasöründe.",pdf_sh:"„{n}“ oluşturuldu.",pdf_ab:"İptal edildi.",pdf_err:"PDF oluşturulurken hata: ",
  q_newName:"Yeni mülkün adı:",newObj:"Yeni mülk",q_ren:"Yeni ad:",e_lastObj:"Son mülk silinemez.",q_delObj:"„{n}“ tüm hesap yıllarıyla birlikte silinsin mi?",q_year:"Hesap yılı:",e_yearEx:"Bu yıl zaten var.",i_yearNew:"{y} yılı oluşturuldu. Gider türleri ve tutarlar önceki yıldan aktarıldı – lütfen yeni tutarları ve tüketim paylarını girin.",e_lastYear:"Son hesap yılı silinemez.",q_delYear:"{y} hesap yılı silinsin mi?",i_loaded:"{n} mülk yüklendi.",e_file:"Dosya okunamadı.",
- undo:"Geri al",undo_unit:"Birim kaldırıldı",undo_cost:"Gider türü kaldırıldı",undo_grp:"Gider grubu kaldırıldı",key_wfl:"Alan",key_pers:"Kişi sayısı",key_we:"Birim",key_verbr:"Tüketim",key_mea:"Arsa payı",key_dir:"Birim başına doğrudan",
+ t_undo:"Geri al (Ctrl+Z)",t_redo:"Yinele (Ctrl+Y)",key_wfl:"Alan",key_pers:"Kişi sayısı",key_we:"Birim",key_verbr:"Tüketim",key_mea:"Arsa payı",key_dir:"Birim başına doğrudan",
  cat:{grundsteuer:"Emlak vergisi",muell:"Çöp toplama",strassen:"Sokak temizliği",winter:"Kış hizmeti",abwasser:"Atık su / kanalizasyon",wasser:"Su temini",heizkosten:"Isınma giderleri",strom:"Ortak alan elektriği",versicherung:"Bina ve sorumluluk sigortası",wartung_heiz:"Kalorifer sistemi bakımı",schornstein:"Baca temizliği",aufzug:"Asansör",reinigung:"Bina temizliği",ungeziefer:"Haşere ilaçlama",garten:"Bahçe bakımı",hauswart:"Bina görevlisi",sonstige:"Diğer işletme giderleri",eigen:"✎ Özel gider türü – kendiniz girin"},
  grp:{eigen:"Özel gider türleri",stadt:"Belediye harçları",vers:"Altyapı hizmetleri",versich:"Sigorta",tech:"Teknik ve bakım",dienst:"Bina hizmetleri",sonst:"Diğer",nu:"Yansıtılamaz"}}};
 const UI_LS="nk-ui-v1";let UI={};try{UI=JSON.parse(localStorage.getItem(UI_LS))||{};}catch(e){}
@@ -529,7 +532,18 @@ let DB;try{DB=JSON.parse(localStorage.getItem(LS)||"null");}catch(e){}
 if(!DB||!DB.objs||!Object.keys(DB.objs).length)DB={cur:"o1",objs:{o1:exampleObj()}};
 if(!DB.bsp2){const k=Object.keys(DB.objs).find(k=>DB.objs[k].name==="Beispiel: 3 Wohnungen");DB.objs[k||"bsp"]=exampleObj();DB.cur=k||"bsp";DB.bsp2=1;try{localStorage.setItem("nk-abrechnung-v1",JSON.stringify(DB));}catch(e){}}
 Object.values(DB.objs).forEach(o=>{if(typeof o.bank==="string"&&/^IBAN DE00[0 ]+ \(Beispiel\)$/.test(o.bank))o.bank=o.bank.replace(" (Beispiel)","");});
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}};
+// Verlauf wie in Word/Excel: Rückgängig / Wiederholen für jede Änderung
+const HIST={u:[],r:[],cur:null,t:0,k:null,busy:false};let HK=null;
+const navless=s=>s.replace(/"cur(Year)?":"[^"]*"/g,"");
+const save=()=>{const s=JSON.stringify(DB);try{localStorage.setItem(LS,s);}catch(e){}histCommit(s);};
+function histCommit(s){const k=HK;HK=null;if(HIST.busy)return;if(HIST.cur===null){HIST.cur=s;return;}if(s===HIST.cur)return;
+  if(navless(s)===navless(HIST.cur)){HIST.cur=s;return;}
+  const t=Date.now();if(!(k&&k===HIST.k&&t-HIST.t<1500)){HIST.u.push(HIST.cur);if(HIST.u.length>200)HIST.u.shift();}
+  HIST.cur=s;HIST.r=[];HIST.t=t;HIST.k=k;updHist();}
+function histGo(d){const from=d<0?HIST.u:HIST.r,to=d<0?HIST.r:HIST.u;if(!from.length)return;to.push(HIST.cur);HIST.cur=from.pop();HIST.k=null;
+  DB=JSON.parse(HIST.cur);try{localStorage.setItem(LS,HIST.cur);}catch(e){}HIST.busy=true;try{load();}finally{HIST.busy=false;}updHist();}
+function updHist(){const u=$("bUndo"),r=$("bRedo");if(!u)return;u.disabled=!HIST.u.length;r.disabled=!HIST.r.length;$("hist").classList.toggle("off",!HIST.u.length&&!HIST.r.length);}
+function placeHist(){const h=$("hist");if(!h)return;if(MOB()){if(h.parentNode!==document.body)document.body.appendChild(h);h.classList.add("m");}else{h.classList.remove("m");$("bMore").before(h);}}
 const O=()=>DB.objs[DB.cur],Y=()=>{const o=O();return o.years[o.curYear];};
 const yu=(u)=>{const y=Y();y.u[u.id]=y.u[u.id]||{pers:u.pers,vz:u.vz,zm:{},zs:{}};return y.u[u.id];};
 const STDG=["stadt","vers","versich","tech","dienst","sonst"],EXTRA_COL=["#D64545","#5C6BC0","#6D8F2E","#A0522D","#C2185B","#7FA3CF","#3E7CB1","#B5651D"];
@@ -668,14 +682,9 @@ function initDragUnits(){const T=$("lUnits"),clr=()=>T.querySelectorAll(".dropB,
     const U=O().units,u=U.find(x=>x.id===d.id),t=U.find(x=>x.id===d.tgt.dataset.uid);if(!u||!t||u===t)return;
     U.splice(U.indexOf(u),1);U.splice(U.indexOf(t)+(d.after?1:0),0,u);save();renderList("units");renderIn();recalc();};
   T.addEventListener("pointerup",end);T.addEventListener("pointercancel",end);}
-// Löschen mit „Rückgängig“ (6 Sekunden), statt Rückfrage
-let UNDO=null;
-function snapUndo(k){UNDO=JSON.stringify(DB);clearTimeout(snapUndo.t);const sn=$("snack");sn.querySelector("span").textContent=T(k);sn.hidden=false;snapUndo.t=setTimeout(hideSnack,6000);}
-function hideSnack(){$("snack").hidden=true;UNDO=null;}
-function doUndo(){if(!UNDO)return;DB=JSON.parse(UNDO);save();hideSnack();load();}
 function grpBtn(b){const y=Y();
   if(b.dataset.addin){const it={id:uid(),art:"eigen",name:"",b:0,key:"wfl",g:b.dataset.addin};y.items.push(it);normItems();save();renderList("itemsU");renderIn();recalc();focusIt(it.id);}
-  else if(b.dataset.gdel){snapUndo("undo_grp");y.groups=y.groups.filter(g=>g.id!==b.dataset.gdel);save();renderList("itemsU");recalc();}
+  else if(b.dataset.gdel){y.groups=y.groups.filter(g=>g.id!==b.dataset.gdel);save();renderList("itemsU");recalc();}
   else{const g={id:"g"+uid(),n:""};y.groups.push(g);save();renderList("itemsU");recalc();const e=document.querySelector(`#lU input[data-g="${g.id}"]`);if(e)e.focus();}}
 function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=>c.t==="calc").forEach(c=>{const e=$(`${L}-${i}-${c.f}`);if(e)e.innerHTML=c.fn(it,x);}));}
 
@@ -897,7 +906,7 @@ function load(){const o=O();o.units.forEach(u=>{if(u.nk===undefined)u.nk=u.art==
   normItems();Object.keys(LISTS).forEach(renderList);renderIn();fillSel();recalc();}
 
 // ---------- Eingaben ----------
-document.addEventListener("input",e=>{const el=e.target,o=O();
+document.addEventListener("input",e=>{const el=e.target,o=O();HK=el;
   if(el.classList.contains("cb")){cbType(el);return;}
   if(el.dataset.k){o[el.dataset.k]=el.value;save();if(el.dataset.k==="name")fillSel();return;}
   if(el.dataset.l==="itemsU"&&el.dataset.f==="vp"){const it=LISTS.itemsU.rows()[+el.dataset.i];it.vp=el.value===""?"":parseFloat(el.value);el.style.borderColor=(el.value===""||N(it.vp)<50||N(it.vp)>70)?"#B3261E":"";save();recalc();return;}
@@ -921,13 +930,13 @@ document.addEventListener("input",e=>{const el=e.target,o=O();
   if(el.dataset.ys){const u=o.units.find(x=>x.id===el.dataset.ys),d=yu(u);d.zs=d.zs||{};d.zs[el.dataset.f]=el.checked;save();recalc();return;}});
 document.addEventListener("change",e=>{if(e.target.id==="detSel")recalc();});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.target.closest("#moreMenu,#bMore"))moreMenu(false);if(!b)return;const o=O();
-  if(b.id==="snUndo"){doUndo();return;}
+  if(b.id==="bUndo"||b.id==="bRedo"){histGo(b.id==="bUndo"?-1:1);return;}
   if(b.id==="bMore"){moreMenu($("moreMenu").hidden);return;}
   if(b.dataset.set||b.id==="bSet"){openSet();return;}
   if(b.dataset.act){moreMenu(false);$(b.dataset.act).click();return;}
   if(b.dataset.addin||b.dataset.gdel||b.id==="bGrpAdd"){grpBtn(b);return;}
   if(b.dataset.add){const L=b.dataset.add,D=LISTS[L],nv=D.add();D.rows().push(nv);if(L!=="units")normItems();save();renderList(L);renderIn();recalc();if(L==="itemsU")focusIt(nv.id);}
-  else if(b.dataset.del){snapUndo(b.dataset.del==="units"?"undo_unit":"undo_cost");const D=LISTS[b.dataset.del];D.rows().splice(+b.dataset.i,1);save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();}
+  else if(b.dataset.del){const D=LISTS[b.dataset.del];D.rows().splice(+b.dataset.i,1);save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();}
   else if(b.dataset.tab)showTab(b.dataset.tab);});
 $("objSel").onchange=e=>{DB.cur=e.target.value;save();load();};
 $("yearSel").onchange=e=>{O().curYear=e.target.value;save();load();};
@@ -962,7 +971,7 @@ const THEMES={marine:["#1F3A5F","#9EC1EE"],petrol:["#0B5D66","#7FD0D6"],plum:["#
 let LOOK={acc:"#1F3A5F",dark:false,th:"marine"};
 const saveUI=()=>{try{localStorage.setItem(UI_LS,JSON.stringify(UI));}catch(e){}};
 function applyLook(){const d=document.documentElement,m=UI.mode||"auto",dark=m==="dark"||(m==="auto"&&MQD.matches),th=THEMES[UI.theme]?UI.theme:"marine",acc=THEMES[th][dark?1:0];
-  d.dataset.theme=th;d.dataset.mode=dark?"dark":"light";LOOK={acc,dark,th};d.style.setProperty("--snack-acc",THEMES[th][dark?0:1]);
+  d.dataset.theme=th;d.dataset.mode=dark?"dark":"light";LOOK={acc,dark,th};
   d.style.setProperty("--chev",`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='14'><path d='M1 5l4-4 4 4M1 9l4 4 4-4' fill='none' stroke='%23${acc.slice(1)}' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>")`);
   const cs=getComputedStyle(d),mt=document.querySelectorAll('meta[name="theme-color"]');if(mt[0])mt[0].content=cs.getPropertyValue("--m-bg").trim();if(mt[1])mt[1].content=cs.getPropertyValue("--hdr-bg").trim();
   syncSet();}
@@ -985,10 +994,11 @@ $("setDlg").addEventListener("click",e=>{const d=$("setDlg");if(e.target===d){d.
 MQD.addEventListener("change",()=>{if((UI.mode||"auto")==="auto"){applyLook();recalc();}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key===","){e.preventDefault();openSet();return;}
   if(e.key==="Escape"&&!$("moreMenu").hidden){moreMenu(false);$("bMore").focus();return;}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&UNDO&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){e.preventDefault();doUndo();}});
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){const k=e.key.toLowerCase();
+    if(k==="z"&&!e.shiftKey){e.preventDefault();histGo(-1);}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();histGo(1);}}});
 applyLook();applyI18n();
-initDrag();initDragUnits();load();labelCells();
-matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();recalc();fitSel();});
+initDrag();initDragUnits();load();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
+matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();placeHist();recalc();fitSel();});
 if("serviceWorker" in navigator&&location.protocol==="https:"){const had=!!navigator.serviceWorker.controller;let rl=false;
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
   // neue Version übernimmt → Seite einmal neu laden, damit sie sofort sichtbar ist
