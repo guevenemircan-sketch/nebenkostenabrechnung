@@ -89,7 +89,7 @@
   .page{width:210mm;min-height:296mm;padding:16mm 15mm;background:#fff;box-sizing:border-box}
   .page .head{display:flex;justify-content:space-between;gap:20px;font-size:12px}
   .page .res{margin-top:12px;padding:10px 12px;border:2px solid var(--navy);border-radius:6px;font-size:14px;font-weight:700;display:flex;justify-content:space-between}
-  .page.lt{position:relative;min-height:296mm;padding:12mm 20mm 28mm 25mm;font-size:10pt;color:#1d2430;line-height:1.4}
+  .page.lt{position:relative;min-height:296mm;padding:12mm 20mm 34mm 25mm;font-size:10pt;color:#1d2430;line-height:1.4}
   .lt-fm{position:absolute;left:0;width:4mm;border-top:.25mm solid #BEC4CC} .lt-hm{top:148.5mm;width:6mm}
   .lt-h{display:flex;align-items:center;gap:4mm;padding-bottom:4mm;border-bottom:.35mm solid #1F3A5F}
   .lt-h img{width:15mm;height:15mm;object-fit:contain} .lt-h b{display:block;font-size:11.5pt} .lt-h span{font-size:8.5pt;color:#5F6978}
@@ -109,7 +109,7 @@
   .lt-tb.fix td:first-child,.lt-tb.fix th:first-child{width:34%} .lt-tb tr,.lt-hero,.lt-gr{break-inside:avoid}
   .lt-2 td:last-child,.lt-3 th:not(:first-child),.lt-3 td:not(:first-child){text-align:right}
   .lt-note{font-size:8pt;color:#5F6978;margin:2mm 0 0} .lt-p{font-size:9.5pt;margin:4mm 0 0} .lt-gr{margin-top:8mm}
-  .lt-f{position:absolute;left:25mm;right:20mm;bottom:10mm;border-top:.2mm solid #DDE3EA;padding-top:2mm;font-size:7.5pt;color:#5F6978;text-align:center;line-height:1.5}
+  .lt-f{position:absolute;left:25mm;right:20mm;bottom:15mm;border-top:.3mm solid #969EAA;padding-top:2mm;font-size:8.5pt;color:#2D3440;text-align:center;line-height:1.5}
   .hdl{cursor:grab;color:#8a94a6;padding:0 6px 0 0;user-select:none;font-size:16px;line-height:1}
   .hdl:active{cursor:grabbing}
   .cbw{display:inline-flex;align-items:center;white-space:nowrap}
@@ -143,7 +143,18 @@
     #cbx .op{padding:10px 16px}
   }
   .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  #bSet{display:inline-flex;align-items:center;gap:7px;padding:6px 12px}
+  #bSet,#bHelp{display:inline-flex;align-items:center;gap:7px;padding:6px 12px}
+  .hbtns{display:flex;gap:8px} #bHelp{background:transparent;color:var(--hdr-fg);border:1px solid color-mix(in srgb,var(--hdr-fg) 55%,transparent)} #bHelp:hover{background:rgba(255,255,255,.12)} #bHelp svg{width:17px;height:17px}
+  #bHelpM{display:none}
+  #tour{position:fixed;inset:0;z-index:95} #tour[hidden]{display:none}
+  #tSpot{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,20,.58);transition:all .22s ease;pointer-events:none}
+  #tSpot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
+  #tCard{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--surface);color:var(--txt);border-radius:14px;padding:16px 18px 14px;box-shadow:0 16px 44px rgba(0,0,0,.32);transition:top .22s ease,left .22s ease}
+  #tCard .t-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-right:22px} #tCard .t-h b{font-size:15px;color:var(--navy)} #tCard .t-h span{font-size:12px;color:var(--mut);white-space:nowrap}
+  #tCard p{margin:8px 0 14px;font-size:14px;line-height:1.5}
+  #tCard .t-b{display:flex;justify-content:flex-end;gap:8px} #tCard .t-b button{min-width:84px}
+  #tX{position:absolute;top:10px;right:10px;width:28px;height:28px;padding:0;border:0;background:none;color:var(--mut);font-size:15px;border-radius:14px} #tX:hover{background:var(--fill)}
+  @media (prefers-reduced-motion:reduce){#tSpot,#tCard{transition:none}}
   #bSet svg{width:16px;height:16px}
   :root[data-mode=dark] .bar select{border:1px solid var(--grid)}
   #dA svg text,#dB svg text,#dC svg text{fill:var(--txt)}
@@ -207,7 +218,9 @@
     #objSel{flex:1 1 auto;min-width:0}
     #yearSel{flex:0 0 96px;min-width:0!important;width:96px}
     #bMore{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;border-radius:20px;border:0;background:var(--fill);color:var(--navy);padding:0}
-    #lTitle{display:block;font-size:30px;font-weight:700;letter-spacing:.2px;margin:16px 20px 0;color:var(--lbl)}
+    #lTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:30px;font-weight:700;letter-spacing:.2px;margin:16px 20px 0;color:var(--lbl)}
+    #bHelpM{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border:0;border-radius:18px;background:var(--fill);color:var(--navy);padding:0} #bHelpM svg{width:22px;height:22px}
+    #tCard{font-size:15px} #tCard p{font-size:15px} #tCard .t-b button{height:40px;font-size:16px}
     .full{padding:4px 16px calc(100px + env(safe-area-inset-bottom))}
     .panel{background:transparent;border:0;padding:0;margin:0 0 26px;overflow:visible}
     .panel>h2{font-size:20px;font-weight:700;color:var(--lbl);margin:16px 4px 8px}
@@ -283,7 +296,7 @@
 </head>
 <body>
 <header>
-  <div class="hrow"><h1 data-i18n="app">Nebenkostenabrechnung</h1><button id="bSet" type="button" aria-keyshortcuts="Control+Comma" data-i18n-t="settings" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="settings">Einstellungen</span></button></div>
+  <div class="hrow"><h1 data-i18n="app">Nebenkostenabrechnung</h1><div class="hbtns"><button id="bHelp" type="button" data-i18n-t="t_help" title="Anleitung zu dieser Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg><span data-i18n="help">Anleitung</span></button><button id="bSet" type="button" aria-keyshortcuts="Control+Comma" data-i18n-t="settings" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="settings">Einstellungen</span></button></div></div>
   <div class="bar">
     <select id="objSel" data-i18n-t="obj" title="Objekt"></select>
     <button id="bNeu" data-i18n="b_new">+ Objekt</button><button id="bRen" data-i18n="b_ren">Umbenennen</button><button id="bDel" data-i18n="b_del">Löschen</button>
@@ -297,7 +310,7 @@
     <button data-tab="angaben" data-i18n="tab3">3 Angaben je Einheit</button><button data-tab="abr" data-i18n="tab4">4 Abrechnung</button><button data-tab="ausw" data-i18n="tab5">5 Report</button>
   </nav>
 </header>
-<div id="lTitle">Objekt</div>
+<div id="lTitle"><span id="lTitleT">Objekt</span><button id="bHelpM" type="button" data-i18n-a="t_help" data-i18n-t="t_help" aria-label="Anleitung zu dieser Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg></button></div>
 <div id="moreMenu" role="menu" hidden>
   <div class="mg mg-set"><button data-set="1" data-i18n="settings">Einstellungen</button></div>
   <div class="mg"><button data-act="bNeu" data-i18n="mm_new">Neues Objekt</button><button data-act="bRen" data-i18n="mm_ren">Objekt umbenennen</button></div>
@@ -358,6 +371,7 @@
   <button data-tab="abr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h7.5l4 4v14H6.5z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/></svg><span data-i18n="tab_abr">Abrechnung</span></button>
   <button data-tab="ausw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 2.8a8.5 8.5 0 0 1 7.2 7.2H14z"/></svg><span data-i18n="tab_ausw">Report</span></button>
 </nav>
+<div id="tour" hidden><div id="tSpot"></div><div id="tCard" role="dialog" aria-modal="true" aria-labelledby="tTi"><div class="t-h"><b id="tTi"></b><span id="tNo"></span></div><p id="tTx"></p><div class="t-b"><button type="button" id="tPrev" data-i18n="t_prev">Zurück</button><button type="button" id="tNext" class="prim" data-i18n="t_next">Weiter</button></div><button type="button" id="tX" data-i18n-a="t_close" aria-label="Schließen">✕</button></div></div>
 <dialog id="setDlg" aria-labelledby="sdT" tabindex="-1">
   <div class="sd-g" aria-hidden="true"></div>
   <div class="sd-h"><h2 id="sdT" data-i18n="settings">Einstellungen</h2><button id="sdDone" type="button" data-i18n="done">Fertig</button></div>
@@ -390,7 +404,7 @@
 window.onerror=(m,u,l)=>{const d=document.createElement("pre");d.style.cssText="background:#ff0;padding:8px;margin:0";d.textContent="Fehler: "+m+" (Zeile "+l+")";document.body.prepend(d);};
 // ---------- Sprachen (Bedienung); Abrechnungen für Mieter bleiben immer Deutsch ----------
 const I18N={
-de:{app:"Nebenkostenabrechnung",settings:"Einstellungen",done:"Fertig",appearance:"Darstellung",m_auto:"Automatisch",m_light:"Hell",m_dark:"Dunkel",m_hint:"„Automatisch“ folgt der Einstellung deines Geräts.",color:"Farbe",th_marine:"Marine",th_petrol:"Petrol",th_plum:"Aubergine",th_bordeaux:"Bordeaux",th_bronze:"Bronze",language:"Sprache",lang_note:"Abrechnungen für Mieter werden immer auf Deutsch erstellt.",
+de:{app:"Nebenkostenabrechnung",help:"Anleitung",t_help:"Anleitung zu dieser Seite",t_prev:"Zurück",t_next:"Weiter",t_done:"Fertig",t_close:"Schließen",t_step:"{i} von {n}",g_o1:"Hier wählst du das Haus. Ein weiteres legst du über ⋯ → „Neues Objekt“ an.",g_o2:"Das Abrechnungsjahr. Ein neues Jahr legst du über ⋯ an – Kostenarten und Beträge werden aus dem Vorjahr übernommen.",g_o3:"Die Objektdaten: Anschrift, Vermieter und Bankverbindung. Sie stehen später im Brief an die Mieter.",g_o4:"Alle Einheiten mit Mieter, Fläche, Personen, Kaltmiete und monatlicher Vorauszahlung. „Nebenkosten beteiligt“ legt fest, wer abgerechnet wird; mit ⠿ änderst du die Reihenfolge.",g_o5:"Neue Wohnung, Garage oder Stellplatz hinzufügen. Entfernen geht mit dem Papierkorb in der Zeile.",g_o6:"Vertan? Mit den Pfeilen – oder Strg+Z und Strg+Y – machst du jeden Schritt rückgängig oder wiederholst ihn.",g_o7:"Hier sicherst du deine Daten als Datei und lädst sie wieder. Am besten regelmäßig sichern.",g_k1:"Die wichtigsten Kostenzahlen des Jahres auf einen Blick.",g_k2:"Je Kostenart den Jahresbetrag aus Rechnung oder Bescheid eintragen und wählen, wonach verteilt wird: Fläche, Personen, Einheiten, Verbrauch, Miteigentum oder direkt je Einheit.",g_k3:"Weitere Kostenart hinzufügen – aus der Liste wählen oder einen eigenen Namen eintippen.",g_k4:"Kostengruppen ordnen die Kosten, z. B. nach Zahlungsempfänger. Kostenarten lassen sich per Ziehen in eine andere Gruppe verschieben.",g_k5:"Die Summe aller umlagefähigen Kosten dieses Jahres.",g_a1:"Angaben je Einheit für das gewählte Jahr: Personen und Vorauszahlung. Weitere Spalten erscheinen nur, wenn ein Verteilerschlüssel sie braucht – z. B. Verbrauchsanteile in % oder Direktbeträge.",g_a2:"Die Hinweise darunter erklären jede Spalte. Bei Mietverzug trägst du hier die Monate ohne Zahlung ein.",g_r1:"Das Ergebnis je Einheit: Kostenanteil, gezahlte Vorauszahlungen, Guthaben (grün) oder Nachzahlung (rot) und die neue Vorauszahlung – aufgerundet auf volle 10 €.",g_r2:"Einheit wählen, um ihre Einzelabrechnung Posten für Posten zu sehen.",g_r3:"So entsteht jeder Betrag: Gesamtkosten der Kostenart × Anteil der Einheit.",g_r4:"Datum für den Brief. Leer lassen, dann steht das heutige Datum darin.",g_r5:"Die Briefe für alle Mieter als PDF speichern – oder mit dem zweiten Knopf nur für die gewählte Einheit.",g_s1:"Die Kennzahlen des Jahres: Gesamtkosten, Kosten je m², Durchschnitt je Wohnung, Ergebnis und offene Rückstände.",g_s2:"Wie sich die Kosten auf die Kostengruppen verteilen.",g_s3:"Jede Kostenart im Vergleich – so siehst du sofort die größten Posten.",g_s4:"Kosten je Einheit; die rote Linie zeigt die gezahlte Vorauszahlung. Ragt der Balken darüber, gibt es eine Nachzahlung.",g_s5:"Vergleich mit dem Vorjahr: was teurer oder günstiger geworden ist.",settings:"Einstellungen",done:"Fertig",appearance:"Darstellung",m_auto:"Automatisch",m_light:"Hell",m_dark:"Dunkel",m_hint:"„Automatisch“ folgt der Einstellung deines Geräts.",color:"Farbe",th_marine:"Marine",th_petrol:"Petrol",th_plum:"Aubergine",th_bordeaux:"Bordeaux",th_bronze:"Bronze",language:"Sprache",lang_note:"Abrechnungen für Mieter werden immer auf Deutsch erstellt.",
  obj:"Objekt",b_new:"+ Objekt",b_ren:"Umbenennen",b_del:"Löschen",year:"Abrechnungsjahr",b_year:"+ Jahr anlegen",b_ydel:"Jahr löschen",b_exp:"Sichern (Download)",b_imp:"Laden (Import)",more:"Weitere Aktionen",
  tab1:"1 Objekt & Einheiten",tab2:"2 Kosten",tab3:"3 Angaben je Einheit",tab4:"4 Abrechnung",tab5:"5 Report",tab_objekt:"Objekt",tab_kosten:"Kosten",tab_angaben:"Angaben",tab_abr:"Abrechnung",tab_ausw:"Report",areas:"Bereiche",
  mm_new:"Neues Objekt",mm_ren:"Objekt umbenennen",mm_year:"Abrechnungsjahr anlegen",mm_exp:"Daten sichern",mm_imp:"Daten laden",mm_ydel:"Abrechnungsjahr löschen",mm_del:"Objekt löschen",
@@ -411,7 +425,7 @@ de:{app:"Nebenkostenabrechnung",settings:"Einstellungen",done:"Fertig",appearanc
  pdf_mk:"PDF wird erstellt …",pdf_off:"Die PDF-Funktion braucht eine Internetverbindung. Alternativ „drucken“ und im Druckfenster „Als PDF speichern“ wählen.",pdf_dl:"Gespeichert: „{n}“ im Download-Ordner.",pdf_sh:"„{n}“ erstellt.",pdf_ab:"Abgebrochen.",pdf_err:"Fehler beim Erstellen der PDF: ",
  q_newName:"Name des neuen Objekts:",newObj:"Neues Objekt",q_ren:"Neuer Name:",e_lastObj:"Das letzte Objekt kann nicht gelöscht werden.",q_delObj:"„{n}“ mit allen Abrechnungsjahren löschen?",q_year:"Abrechnungsjahr:",e_yearEx:"Dieses Jahr gibt es schon.",i_yearNew:"Jahr {y} angelegt. Kostenarten und Beträge sind aus dem Vorjahr übernommen – bitte die neuen Beträge und Verbrauchsanteile eintragen.",e_lastYear:"Das letzte Abrechnungsjahr kann nicht gelöscht werden.",q_delYear:"Abrechnungsjahr {y} löschen?",i_loaded:"{n} Objekt(e) geladen.",e_file:"Die Datei konnte nicht gelesen werden.",
  t_undo:"Rückgängig (Strg+Z)",t_redo:"Wiederholen (Strg+Y)",key_wfl:"Fläche",key_pers:"Personen",key_we:"Einheiten",key_verbr:"Verbrauch",key_mea:"Miteigentumsanteil",key_dir:"Direkt je Einheit"},
-en:{app:"Service Charge Statement",settings:"Settings",done:"Done",appearance:"Appearance",m_auto:"Automatic",m_light:"Light",m_dark:"Dark",m_hint:"“Automatic” follows your device setting.",color:"Colour",th_marine:"Navy",th_petrol:"Teal",th_plum:"Plum",th_bordeaux:"Burgundy",th_bronze:"Bronze",language:"Language",lang_note:"Statements for tenants are always created in German.",
+en:{app:"Service Charge Statement",help:"Guide",t_help:"Guide to this page",t_prev:"Back",t_next:"Next",t_done:"Done",t_close:"Close",t_step:"{i} of {n}",g_o1:"Choose the property here. Add another one via ⋯ → “New property”.",g_o2:"The billing year. Create a new year via ⋯ – cost types and amounts are carried over from the previous year.",g_o3:"Property details: address, landlord and bank details. They appear in the letter to the tenants.",g_o4:"All units with tenant, area, persons, base rent and monthly advance payment. “Service charges included” decides who is billed; drag ⠿ to change the order.",g_o5:"Add a flat, garage or parking space. Remove one with the bin icon in its row.",g_o6:"Made a mistake? Use the arrows – or Ctrl+Z and Ctrl+Y – to undo or redo every step.",g_o7:"Back up your data to a file here and load it again. Best to back up regularly.",g_k1:"The key cost figures of the year at a glance.",g_k2:"Enter the annual amount from the invoice or notice for each cost type and choose how it is split: area, persons, units, consumption, co-ownership or directly per unit.",g_k3:"Add another cost type – pick one from the list or type your own name.",g_k4:"Cost groups organise the costs, e.g. by payee. Drag cost types into another group to move them.",g_k5:"The total of all allocable costs for this year.",g_a1:"Data per unit for the selected year: persons and advance payment. More columns appear only when a distribution key needs them – e.g. consumption shares in % or direct amounts.",g_a2:"The notes below explain every column. For rent arrears, enter the months without payment here.",g_r1:"The result per unit: cost share, advance payments made, credit (green) or amount due (red) and the new advance payment – rounded up to the next €10.",g_r2:"Choose a unit to see its individual statement item by item.",g_r3:"How each amount is calculated: total cost of the cost type × the unit’s share.",g_r4:"Date for the letter. Leave it empty to use today’s date.",g_r5:"Save the letters for all tenants as PDF – or use the second button for the selected unit only.",g_s1:"The year’s key figures: total costs, cost per m², average per flat, result and outstanding arrears.",g_s2:"How the costs are split across the cost groups.",g_s3:"Every cost type compared – the biggest items stand out at once.",g_s4:"Costs per unit; the red line marks the advance payments made. If a bar goes beyond it, there is an amount due.",g_s5:"Comparison with the previous year: what became more or less expensive.",settings:"Settings",done:"Done",appearance:"Appearance",m_auto:"Automatic",m_light:"Light",m_dark:"Dark",m_hint:"“Automatic” follows your device setting.",color:"Colour",th_marine:"Navy",th_petrol:"Teal",th_plum:"Plum",th_bordeaux:"Burgundy",th_bronze:"Bronze",language:"Language",lang_note:"Statements for tenants are always created in German.",
  obj:"Property",b_new:"+ Property",b_ren:"Rename",b_del:"Delete",year:"Billing year",b_year:"+ Add year",b_ydel:"Delete year",b_exp:"Back up (download)",b_imp:"Load (import)",more:"More actions",
  tab1:"1 Property & units",tab2:"2 Costs",tab3:"3 Data per unit",tab4:"4 Statement",tab5:"5 Report",tab_objekt:"Property",tab_kosten:"Costs",tab_angaben:"Unit data",tab_abr:"Statement",tab_ausw:"Report",areas:"Sections",
  mm_new:"New property",mm_ren:"Rename property",mm_year:"Add billing year",mm_exp:"Back up data",mm_imp:"Load data",mm_ydel:"Delete billing year",mm_del:"Delete property",
@@ -438,7 +452,7 @@ en:{app:"Service Charge Statement",settings:"Settings",done:"Done",appearance:"A
  t_undo:"Undo (Ctrl+Z)",t_redo:"Redo (Ctrl+Y)",key_wfl:"Area",key_pers:"Persons",key_we:"Units",key_verbr:"Consumption",key_mea:"Co-ownership share",key_dir:"Direct per unit",
  cat:{grundsteuer:"Property tax",muell:"Waste disposal",strassen:"Street cleaning",winter:"Winter service",abwasser:"Drainage / wastewater",wasser:"Water supply",heizkosten:"Heating costs",strom:"Common area electricity",versicherung:"Building and liability insurance",wartung_heiz:"Heating system maintenance",schornstein:"Chimney sweeping",aufzug:"Lift",reinigung:"Building cleaning",ungeziefer:"Pest control",garten:"Garden maintenance",hauswart:"Caretaker",sonstige:"Other operating costs",eigen:"✎ Custom cost type – enter yourself"},
  grp:{eigen:"Custom cost types",stadt:"Municipal charges",vers:"Utilities",versich:"Insurance",tech:"Technology and maintenance",dienst:"Building services",sonst:"Other",nu:"Not allocable"}},
-tr:{app:"Yan Gider Hesabı",settings:"Ayarlar",done:"Bitti",appearance:"Görünüm",m_auto:"Otomatik",m_light:"Açık",m_dark:"Koyu",m_hint:"„Otomatik“, cihazınızın ayarını izler.",color:"Renk",th_marine:"Lacivert",th_petrol:"Petrol",th_plum:"Mürdüm",th_bordeaux:"Bordo",th_bronze:"Bronz",language:"Dil",lang_note:"Kiracılara yönelik hesap dökümleri her zaman Almanca oluşturulur.",
+tr:{app:"Yan Gider Hesabı",help:"Kılavuz",t_help:"Bu sayfanın kılavuzu",t_prev:"Geri",t_next:"İleri",t_done:"Bitti",t_close:"Kapat",t_step:"{i} / {n}",g_o1:"Mülkü buradan seçersiniz. Yenisini ⋯ → „Yeni mülk“ ile eklersiniz.",g_o2:"Hesap yılı. Yeni bir yılı ⋯ üzerinden açarsınız – gider türleri ve tutarlar önceki yıldan aktarılır.",g_o3:"Mülk bilgileri: adres, ev sahibi ve banka bilgileri. Kiracılara giden mektupta yer alır.",g_o4:"Kiracı, alan, kişi sayısı, kira ve aylık avans ile tüm birimler. „Yan giderler dahil“ kimin hesaplanacağını belirler; ⠿ ile sırayı değiştirirsiniz.",g_o5:"Daire, garaj veya otopark ekleyin. Satırdaki çöp kutusu ile kaldırırsınız.",g_o6:"Yanlışlık mı oldu? Oklarla – ya da Ctrl+Z ve Ctrl+Y ile – her adımı geri alır veya yinelersiniz.",g_o7:"Verilerinizi burada dosya olarak yedekler ve yeniden yüklersiniz. Düzenli yedeklemek en iyisi.",g_k1:"Yılın önemli gider rakamları bir bakışta.",g_k2:"Her gider türü için faturadaki yıllık tutarı girin ve neye göre dağıtılacağını seçin: alan, kişi, birim, tüketim, arsa payı veya doğrudan birim başına.",g_k3:"Başka bir gider türü ekleyin – listeden seçin veya kendi adınızı yazın.",g_k4:"Gider grupları giderleri düzenler, ör. alacaklıya göre. Gider türlerini sürükleyerek başka gruba taşırsınız.",g_k5:"Bu yılın yansıtılabilir giderlerinin toplamı.",g_a1:"Seçilen yıl için birim bilgileri: kişi sayısı ve avans. Diğer sütunlar yalnızca bir dağıtım anahtarı gerektirdiğinde görünür – ör. % tüketim payları veya doğrudan tutarlar.",g_a2:"Alttaki notlar her sütunu açıklar. Kira borcunda ödenmeyen ayları buraya girersiniz.",g_r1:"Birim başına sonuç: gider payı, ödenen avanslar, alacak (yeşil) veya ek ödeme (kırmızı) ve 10 €'ya yukarı yuvarlanmış yeni avans.",g_r2:"Kalem kalem birim dökümünü görmek için bir birim seçin.",g_r3:"Her tutar şöyle hesaplanır: gider türünün toplamı × birimin payı.",g_r4:"Mektup tarihi. Boş bırakırsanız bugünün tarihi kullanılır.",g_r5:"Tüm kiracıların mektuplarını PDF olarak kaydedin – ya da ikinci düğmeyle yalnızca seçilen birim için.",g_s1:"Yılın temel rakamları: toplam gider, m² başına gider, daire ortalaması, sonuç ve açık borçlar.",g_s2:"Giderlerin gider gruplarına dağılımı.",g_s3:"Tüm gider türleri karşılaştırmalı – en büyük kalemler hemen görünür.",g_s4:"Birim başına giderler; kırmızı çizgi ödenen avansı gösterir. Çubuk bunu aşıyorsa ek ödeme vardır.",g_s5:"Önceki yılla karşılaştırma: neyin pahalandığı veya ucuzladığı.",settings:"Ayarlar",done:"Bitti",appearance:"Görünüm",m_auto:"Otomatik",m_light:"Açık",m_dark:"Koyu",m_hint:"„Otomatik“, cihazınızın ayarını izler.",color:"Renk",th_marine:"Lacivert",th_petrol:"Petrol",th_plum:"Mürdüm",th_bordeaux:"Bordo",th_bronze:"Bronz",language:"Dil",lang_note:"Kiracılara yönelik hesap dökümleri her zaman Almanca oluşturulur.",
  obj:"Mülk",b_new:"+ Mülk",b_ren:"Yeniden adlandır",b_del:"Sil",year:"Hesap yılı",b_year:"+ Yıl ekle",b_ydel:"Yılı sil",b_exp:"Yedekle (indir)",b_imp:"Yükle (içe aktar)",more:"Diğer işlemler",
  tab1:"1 Mülk ve birimler",tab2:"2 Giderler",tab3:"3 Birim bilgileri",tab4:"4 Hesap dökümü",tab5:"5 Rapor",tab_objekt:"Mülk",tab_kosten:"Giderler",tab_angaben:"Bilgiler",tab_abr:"Döküm",tab_ausw:"Rapor",areas:"Bölümler",
  mm_new:"Yeni mülk",mm_ren:"Mülkü yeniden adlandır",mm_year:"Hesap yılı ekle",mm_exp:"Verileri yedekle",mm_imp:"Verileri yükle",mm_ydel:"Hesap yılını sil",mm_del:"Mülkü sil",
@@ -745,7 +759,7 @@ function donut(items){const tot=sum(items.map(i=>i.v));if(!tot)return`<p class="
 const MOB=()=>matchMedia("(max-width:760px)").matches;
 const TAB_T=k=>T("tab_"+k);let CUR_TAB="objekt";
 function showTab(k){document.querySelectorAll(".tabs button,.tabbar button").forEach(x=>x.classList.toggle("on",x.dataset.tab===k));
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+k));CUR_TAB=k;$("lTitle").textContent=TAB_T(k);cbClose();moreMenu(false);if(MOB())scrollTo(0,0);requestAnimationFrame(fitKpis);}
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+k));CUR_TAB=k;$("lTitleT").textContent=TAB_T(k);tourEnd();cbClose();moreMenu(false);if(MOB())scrollTo(0,0);requestAnimationFrame(fitKpis);}
 function moreMenu(on){const m=$("moreMenu"),b=$("bMore");if(!m)return;m.hidden=!on;b.setAttribute("aria-expanded",on?"true":"false");
   if(on&&!MOB()){const r=b.getBoundingClientRect();m.style.top=(r.bottom+6)+"px";m.style.left=Math.max(8,Math.min(r.left,innerWidth-258))+"px";}else{m.style.top="";m.style.left="";}}
 // Handy: Tabellenzellen bekommen ihre Spaltenbezeichnung (Karten-Ansicht)
@@ -826,12 +840,15 @@ function printPages(ids){withDE(()=>buildPages(ids));document.body.classList.add
 function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
 async function loadLib(){if(!window.jspdf)await loadScript("jspdf.umd.min.js").catch(()=>loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"));
   if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await loadScript("jspdf.plugin.autotable.min.js").catch(()=>loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"));}
+let ONEPAGE=true; // jede Abrechnung wird auf genau eine Seite eingepasst (Abstände/Schrift stufenweise verdichtet)
 function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toLocaleDateString("de-DE"),{jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
-  const t=v=>String(v??"").replace(/−/g,"-"),e2=v=>fmt(v,2)+" €",NAV=[31,58,95],INK=[29,36,48],GRY=[95,105,120],LIN=[221,227,234],TINT=[238,242,247],L=25,R=190,W=R-L,LIM=278,ret=retLine(o);
+  const t=v=>String(v??"").replace(/−/g,"-"),e2=v=>fmt(v,2)+"\u00A0€",NAV=[31,58,95],INK=[29,36,48],GRY=[95,105,120],LIN=[221,227,234],TINT=[238,242,247],L=25,R=190,W=R-L,LIM=267,ret=retLine(o);
   const HS={fillColor:TINT,textColor:NAV,fontStyle:"bold",fontSize:7.8,valign:"middle",lineWidth:0},BS={fontSize:8.3,textColor:INK,cellPadding:{top:1.25,bottom:1.25,left:2,right:2},lineColor:LIN,lineWidth:{bottom:0.2}};
-  const TOP=st=>({...st,lineColor:NAV,lineWidth:{top:0.35,bottom:0.2}}),MG={left:L,right:210-R,top:30,bottom:30};
-  const need=(yy,h)=>{if(yy+h>LIM){doc.addPage();return 32;}return yy;};
-  const META=[];x.P.filter(p=>ids.includes(p.id)).forEach((p,k)=>{if(k)doc.addPage();const pg0=doc.getNumberOfPages();
+  const TOP=st=>({...st,lineColor:NAV,lineWidth:{top:0.35,bottom:0.2}}),MG={left:L,right:210-R,top:30,bottom:297-LIM};
+  // ein Brief je Einheit; Stufe c (0 = normal … 12 = am kompaktesten) verdichtet Abstände und Schrift (Mindestgrößen bleiben lesbar)
+  const letter=(doc,p,c,strict)=>{const k=c/6,k1=Math.min(k,1),gp=Math.max(.3,1-.45*k),tf=Math.max(6.2,8.3-1.4*k),hf=Math.max(6.2,7.8-k),pd=Math.max(.1,1.25-.85*k),bf=Math.max(7.2,9.5-1.1*k),lh=bf*.442,rowH=bf*.406+2*pd+.3,
+      BSk={...BS,fontSize:tf,cellPadding:{top:pd,bottom:pd,left:2,right:2}},HSk={...HS,fontSize:hf};
+    const need=(yy,h)=>{if(yy+h>LIM){doc.addPage();return 32;}return yy;};
     // Briefkopf
     let hx=L;if(LOGO){try{doc.addImage(LOGO,"PNG",L,12.5,15,15);hx=L+19;}catch(e){}}
     doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.setFontSize(11.5);doc.text(t(o.vermieter),hx,19);
@@ -843,46 +860,50 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(doc.splitTextToSize(t(empfAdr(o)),85),L,63.5);
     infoRows(p,dt,y).forEach(([a,b],i)=>{const yy=50+i*5.2;doc.setFontSize(8);doc.setTextColor(...GRY);doc.text(a,125,yy);doc.setFontSize(9);doc.setTextColor(...INK);doc.text(t(b),R,yy,{align:"right"});});
     // Titel
-    doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(...NAV);doc.text(`Nebenkostenabrechnung ${y}`,L,92);
-    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...GRY);doc.text(doc.splitTextToSize(t(`Abrechnungszeitraum 01.01.${y} – 31.12.${y} · Objekt: ${o.strasse||o.name}, ${o.ort||""}`),W)[0],L,98);
+    const ty=92-3*k1;doc.setFont("helvetica","bold");doc.setFontSize(17-1.5*k1);doc.setTextColor(...NAV);doc.text(`Nebenkostenabrechnung ${y}`,L,ty);
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...GRY);doc.text(doc.splitTextToSize(t(`Abrechnungszeitraum 01.01.${y} – 31.12.${y} · Objekt: ${o.strasse||o.name}, ${o.ort||""}`),W)[0],L,ty+6-.8*k1);
     // Ergebnis vorn
-    const V=verzInfo(o,p,v=>v),tot=V?p.saldo-p.rueck:p.saldo,good=tot>=0,FG=good?[30,123,52]:[179,38,30],BG=good?[234,245,237]:[252,237,235];
-    doc.setFillColor(...BG);doc.roundedRect(L,104,W,18,2.5,2.5,"F");doc.setFillColor(...FG);doc.rect(L,104,1.6,18,"F");
-    doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(t(V?V.last[0]:good?"Ihr Guthaben":"Ihre Nachzahlung"),L+7,111.2);
-    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...GRY);doc.text(heroSub(p,V),L+7,117);
-    doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(...FG);doc.text(e2(Math.abs(tot)),R-6,115.5,{align:"right"});
+    const V=verzInfo(o,p,v=>v),tot=V?p.saldo-p.rueck:p.saldo,good=tot>=0,FG=good?[30,123,52]:[179,38,30],BG=good?[234,245,237]:[252,237,235],hy=104-6.5*k1,hh=Math.max(12.5,18-4*k);
+    doc.setFillColor(...BG);doc.roundedRect(L,hy,W,hh,2.5,2.5,"F");doc.setFillColor(...FG);doc.rect(L,hy,1.6,hh,"F");
+    doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(t(V?V.last[0]:good?"Ihr Guthaben":"Ihre Nachzahlung"),L+7,hy+hh*.4);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...GRY);doc.text(heroSub(p,V),L+7,hy+hh*.72);
+    doc.setFont("helvetica","bold");doc.setFontSize(18-2*k1);doc.setTextColor(...FG);doc.text(e2(Math.abs(tot)),R-6,hy+hh*.64,{align:"right"});
     // Kostenaufstellung
-    doc.setFontSize(10.5);doc.setTextColor(...NAV);doc.text("Kostenaufstellung",L,131);
+    const sy=hy+hh+9*gp;doc.setFontSize(10.5-.8*k);doc.setTextColor(...NAV);doc.text("Kostenaufstellung",L,sy);
     const body=x.res.filter(r=>r.uml).map(r=>{const l=p.lines.find(q=>q.r===r),dr=l&&l.key==="dir";return[t(itName(r.it)+subTxt(r)),e2(r.b),kn(l?l.key:r.key),l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.a):"–"];});
     const SR=(txt,val,st)=>[{content:txt,colSpan:5,styles:{...st,fontStyle:"bold",halign:"left"}},{content:val,styles:{...st,fontStyle:"bold"}}];
     body.push(SR("Summe umlagefähige Kosten",e2(p.uml),TOP({})));
     body.push([{content:p.vm?`Vorauszahlungen gezahlt (${fmt(p.vz,2)} € × ${fmt(12-p.vm)} Monate)`:`Vorauszahlungen (${fmt(p.vz,2)} € × 12)`,colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);
     body.push(SR(p.saldo>=0?"Guthaben":"Nachzahlung",(p.saldo>=0?"+":"-")+e2(Math.abs(p.saldo)),{lineColor:NAV,lineWidth:{top:0.35,bottom:0.35}}));
-    doc.autoTable({startY:134,head:[["Kostenart","Gesamtkosten\n€ / Jahr","Verteilung\nnach","Gesamt-Anteile\nBasis","Anteil\nder Einheit","Betrag\n€ / Jahr"]],body,theme:"plain",
-      headStyles:{...HS,halign:"center"},styles:{...BS,halign:"center"},columnStyles:{0:{halign:"left",cellWidth:52}},margin:MG});
-    let yy=doc.lastAutoTable.finalY+8;doc.setFont("helvetica","normal");doc.setFontSize(9.5);
-    const m=mieteNeu(p),lines=doc.splitTextToSize(t(closeTxt(o,p,V,m)),W),pl=m.ok?doc.splitTextToSize(t(`Bitte überweisen Sie ab dem nächsten Monat monatlich ${e2(m.neu)} (Kaltmiete ${e2(m.km)} + Nebenkostenvorauszahlung ${e2(m.nv)}).`),W):[];
+    doc.autoTable({startY:sy+3,head:[["Kostenart","Gesamtkosten\n€ / Jahr","Verteilung\nnach","Gesamt-Anteile\nBasis","Anteil\nder Einheit","Betrag\n€ / Jahr"]],body,theme:"plain",
+      headStyles:{...HSk,halign:"center"},styles:{...BSk,halign:"center"},columnStyles:{0:{halign:"left",cellWidth:52}},margin:MG});
+    let yy=doc.lastAutoTable.finalY+Math.max(4.5,8*gp);doc.setFont("helvetica","normal");doc.setFontSize(bf);
+    const m=mieteNeu(p),lines=doc.splitTextToSize(t(closeTxt(o,p,V,m)),W),pl=m.ok?doc.splitTextToSize(t(`Bitte überweisen Sie ab dem nächsten Monat monatlich ${e2(m.neu)} (Kaltmiete ${e2(m.km)} + Nebenkostenvorauszahlung ${e2(m.nv)}).`),W):[],nf=8.5-.8*k;
     // passt der Schlussteil nicht mehr, kommt er geschlossen auf die nächste Seite (keine abgerissenen Tabellen)
-    const rest=(V?12+(V.rows.length+1)*6.4+(V.note?doc.splitTextToSize(t(V.note),W).length*3.8+2:0)+doc.splitTextToSize(t(V.sent),W).length*4.2+3:0)+lines.length*4.2+(m.ok?2+4*6.6+7+pl.length*4.2:0)+8+10;
-    if(yy+rest>LIM){doc.addPage();yy=32;}
-    if(V){doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...NAV);doc.text(t("Offene Mietzahlungen und Verrechnung"),L,yy);
+    const rest=(V?12*gp+(V.rows.length+1)*rowH+(V.note?doc.splitTextToSize(t(V.note),W).length*nf*.447+2:0)+doc.splitTextToSize(t(V.sent),W).length*lh+3*gp:0)+lines.length*lh+(m.ok?2+4*rowH+7*gp+pl.length*lh:0)+8*gp+10;
+    if(!strict&&yy+rest>LIM){doc.addPage();yy=32;}
+    if(V){doc.setFont("helvetica","bold");doc.setFontSize(10.5-.8*k);doc.setTextColor(...NAV);doc.text(t("Offene Mietzahlungen und Verrechnung"),L,yy);
       doc.autoTable({startY:yy+2.5,body:[...V.rows.map(r=>[t(r[0]),t(r[1])]),[{content:t(V.last[0]),styles:TOP({fontStyle:"bold"})},{content:t(V.last[1]),styles:TOP({fontStyle:"bold"})}]],theme:"plain",pageBreak:"avoid",
-        styles:{...BS,fontSize:9.5,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:120}},margin:MG});
-      yy=doc.lastAutoTable.finalY+5;doc.setTextColor(...INK);doc.setFont("helvetica","normal");
-      if(V.note){doc.setFontSize(8.5);doc.setTextColor(...GRY);const nl=doc.splitTextToSize(t(V.note),W);doc.text(nl,L,yy);yy+=nl.length*3.8+2;doc.setTextColor(...INK);}
-      doc.setFont("helvetica","bold");doc.setFontSize(9.5);const sl=doc.splitTextToSize(t(V.sent),W);doc.text(sl,L,yy);yy+=sl.length*4.2+3;doc.setFont("helvetica","normal");}
-    doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(lines,L,yy);yy+=lines.length*4.2;
+        styles:{...BSk,fontSize:bf,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:120}},margin:MG});
+      yy=doc.lastAutoTable.finalY+Math.max(3.6,5*gp);doc.setTextColor(...INK);doc.setFont("helvetica","normal");
+      if(V.note){doc.setFontSize(nf);doc.setTextColor(...GRY);const nl=doc.splitTextToSize(t(V.note),W);doc.text(nl,L,yy);yy+=nl.length*nf*.447+2;doc.setTextColor(...INK);}
+      doc.setFont("helvetica","bold");doc.setFontSize(bf);const sl=doc.splitTextToSize(t(V.sent),W);doc.text(sl,L,yy);yy+=sl.length*lh+3*gp;doc.setFont("helvetica","normal");}
+    doc.setFontSize(bf);doc.setTextColor(...INK);doc.text(lines,L,yy);yy+=lines.length*lh;
     if(m.ok){doc.autoTable({startY:yy+1,head:[["","bisher","ab nächstem Monat"]],
         body:[["Kaltmiete",e2(m.km),e2(m.km)],["Nebenkostenvorauszahlung",e2(p.vz),e2(m.nv)],[{content:"Warmmiete – Ihr Überweisungsbetrag",styles:TOP({fontStyle:"bold"})},{content:e2(m.alt),styles:TOP({fontStyle:"bold"})},{content:e2(m.neu),styles:TOP({fontStyle:"bold"})}]],theme:"plain",pageBreak:"avoid",
-        headStyles:{...HS,halign:"right"},styles:{...BS,fontSize:9.5,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:90}},margin:MG});
-      yy=doc.lastAutoTable.finalY+7;doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);
-      doc.text(pl,L,yy);yy+=pl.length*4.2;}
-    yy=need(yy+8,14);doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text("Mit freundlichen Grüßen",L,yy);doc.text(t(o.vermieter),L,yy+9);META.push({p,a:pg0,b:doc.getNumberOfPages()});});
+        headStyles:{...HSk,halign:"right"},styles:{...BSk,fontSize:bf,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:90}},margin:MG});
+      yy=doc.lastAutoTable.finalY+Math.max(4,7*gp);doc.setFont("helvetica","normal");doc.setFontSize(bf);doc.setTextColor(...INK);
+      doc.text(pl,L,yy);yy+=pl.length*lh;}
+    yy=need(yy+8*gp,14-3*k);doc.setFontSize(bf);doc.setTextColor(...INK);doc.text("Mit freundlichen Grüßen",L,yy);doc.text(t(o.vermieter),L,yy+9-2.5*k);return yy+9-2.5*k;};
+  // One-Pager: je Brief die schwächste Verdichtung wählen, mit der alles auf eine Seite passt
+  const META=[];x.P.filter(p=>ids.includes(p.id)).forEach((p,i)=>{let c=0;
+    let fit=false;if(ONEPAGE){for(c=0;c<=12;c++){const tst=new jsPDF({unit:"mm",format:"a4"}),end=letter(tst,p,c,true);if(tst.getNumberOfPages()===1&&end<=LIM){fit=true;break;}}if(!fit)c=0;}
+    if(i)doc.addPage();const pg0=doc.getNumberOfPages();letter(doc,p,c,fit);META.push({p,a:pg0,b:doc.getNumberOfPages()});});
   // Fußzeile und Falzmarken auf jeder Seite
   const foot=[ret,o.bank?"Bankverbindung: "+o.bank:""].filter(Boolean);
-  META.forEach(({p,a,b})=>{const n=b-a+1;for(let i=a;i<=b;i++){doc.setPage(i);doc.setDrawColor(...LIN);doc.setLineWidth(0.2);doc.line(L,282,R,282);
-    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GRY);foot.forEach((f,j)=>doc.text(t(f),105,286+j*3.6,{align:"center"}));
-    if(n>1)doc.text(`Seite ${i-a+1} von ${n}`,R,286,{align:"right"});
+  META.forEach(({p,a,b})=>{const n=b-a+1;for(let i=a;i<=b;i++){doc.setPage(i);doc.setDrawColor(150,158,170);doc.setLineWidth(0.3);doc.line(L,271.5,R,271.5);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(45,52,64);foot.forEach((f,j)=>doc.text(t(f),105,276+j*4.2,{align:"center"}));
+    if(n>1)doc.text(`Seite ${i-a+1} von ${n}`,R,280.2,{align:"right"});
     if(i===a){doc.setDrawColor(190,196,204);doc.line(0,105,4,105);doc.line(0,210,4,210);doc.line(0,148.5,6,148.5);}
     else{doc.setFontSize(8.5);doc.text(t(`Nebenkostenabrechnung ${y} · ${(p.mieter||"").trim()} · Einheit ${p.n}`),L,18);doc.setDrawColor(...LIN);doc.line(L,21,R,21);}}});
   return doc;}
@@ -933,9 +954,11 @@ document.addEventListener("input",e=>{const el=e.target,o=O();HK=el;
   if(el.dataset.yz){const u=o.units.find(x=>x.id===el.dataset.yz),d=yu(u);d.zm=d.zm||{};d.zm[el.dataset.f]=el.value===""?"":parseFloat(el.value);save();recalc();return;}
   if(el.dataset.ys){const u=o.units.find(x=>x.id===el.dataset.ys),d=yu(u);d.zs=d.zs||{};d.zs[el.dataset.f]=el.checked;save();recalc();return;}});
 document.addEventListener("change",e=>{if(e.target.id==="detSel")recalc();});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.target.closest("#moreMenu,#bMore"))moreMenu(false);if(!b)return;const o=O();
+document.addEventListener("click",e=>{if(e.target.id==="tour"||e.target.id==="tSpot"){tourEnd();return;}const b=e.target.closest("button");if(!e.target.closest("#moreMenu,#bMore"))moreMenu(false);if(!b)return;const o=O();
   if(b.id==="bUndo"||b.id==="bRedo"){histGo(b.id==="bUndo"?-1:1);return;}
   if(b.id==="bMore"){moreMenu($("moreMenu").hidden);return;}
+  if(b.id==="bHelp"||b.id==="bHelpM"){tourStart();return;}
+  if(b.id==="tNext"){tourGo(1);return;}if(b.id==="tPrev"){tourGo(-1);return;}if(b.id==="tX"){tourEnd();return;}
   if(b.dataset.set||b.id==="bSet"){openSet();return;}
   if(b.dataset.act){moreMenu(false);$(b.dataset.act).click();return;}
   if(b.dataset.addin||b.dataset.gdel||b.id==="bGrpAdd"){grpBtn(b);return;}
@@ -968,6 +991,31 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
       o={name:src.name,strasse:(src.lage2&&src.lage2.strasse)||"",ort:(src.lage2&&src.lage2.stadt)||"",vermieter:"",vermAdr:"",bank:"",printDate:"",units,years:{[YNOW-1]:y},curYear:String(YNOW-1)};}
     if(!o.years||!o.units)return;DB.objs[DB.objs[id]?id+"_"+uid():id]=o;n++;});
   if(!n)throw 0;save();load();alert(T("i_loaded",{n}));}catch(x){alert(T("e_file"));}e.target.value="";};rd.readAsText(f);};
+
+// ---------- Anleitung je Seite (geführte Tour) ----------
+const TOUR={objekt:[["#objSel","g_o1"],["#yearSel","g_o2"],["#tab-objekt .form","g_o3"],["#lUnits","g_o4"],["[data-add=units]","g_o5"],["#hist","g_o6"],["#bMore","g_o7"]],
+  kosten:[["#kKpis","g_k1"],["#lU","g_k2"],["[data-add=itemsU]","g_k3"],["#bGrpAdd","g_k4"],["#sumU","g_k5"]],
+  angaben:[["#tIn","g_a1"],["#tab-angaben .note","g_a2"]],
+  abr:[["#tDist","g_r1"],["#detSel","g_r2"],["#tDet","g_r3"],["[data-k=printDate]","g_r4"],["#bPdfAll","g_r5"]],
+  ausw:[["#dD","g_s1"],["#dA","g_s2"],["#dB","g_s3"],["#dC","g_s4"],["#tVj","g_s5"]]};
+const TS={steps:[],i:0,el:null,back:null};
+const tVis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden";};
+function tourStart(){TS.back=document.activeElement;
+  TS.steps=(TOUR[CUR_TAB]||[]).filter(([q])=>tVis(document.querySelector(q)));
+  if(!TS.steps.length)return;TS.i=0;moreMenu(false);cbClose();$("tour").hidden=false;tourShow();$("tNext").focus();}
+function tourEnd(){const t=$("tour");if(!t||t.hidden)return;t.hidden=true;if(TS.back&&TS.back.focus)TS.back.focus();}
+function tourShow(){const [q,k]=TS.steps[TS.i],e=document.querySelector(q),n=TS.steps.length;TS.el=e;
+  $("tTi").textContent=TAB_T(CUR_TAB);$("tNo").textContent=T("t_step",{i:TS.i+1,n});$("tTx").textContent=T(k);
+  $("tPrev").style.visibility=TS.i?"visible":"hidden";$("tNext").textContent=TS.i===n-1?T("t_done"):T("t_next");
+  const r0=e.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-180)e.scrollIntoView({block:r0.height>innerHeight*.5?"start":"center"});tourPlace();}
+function tourPlace(){const t=$("tour");if(!t||t.hidden||!TS.el)return;const e=TS.el,sp=$("tSpot"),c=$("tCard"),pad=6,m=MOB();
+  let r=e.getBoundingClientRect();const top=Math.max(4,r.top-pad),bot=Math.min(innerHeight-4,r.bottom+pad);
+  sp.style.left=(r.left-pad)+"px";sp.style.top=top+"px";sp.style.width=(r.width+2*pad)+"px";sp.style.height=Math.max(0,bot-top)+"px";
+  const cw=c.offsetWidth,ch=c.offsetHeight,lim=m?innerHeight-74:innerHeight-12;let y;
+  if(bot+12+ch<=lim)y=bot+12;else if(top-12-ch>=8)y=top-12-ch;else y=lim-ch;
+  const x=m?(innerWidth-cw)/2:Math.min(Math.max(12,r.left),innerWidth-cw-12);c.style.left=x+"px";c.style.top=Math.max(8,y)+"px";}
+function tourGo(d){const j=TS.i+d;if(j<0)return;if(j>=TS.steps.length){tourEnd();return;}TS.i=j;tourShow();}
+addEventListener("resize",tourPlace);addEventListener("scroll",tourPlace,{passive:true});
 // ---------- Einstellungen: Darstellung, Farbe, Sprache ----------
 const THEMES={marine:["#1F3A5F","#9EC1EE"],petrol:["#0B5D66","#7FD0D6"],plum:["#5B3A7A","#CDB2EC"],bordeaux:["#7A1F3D","#F0A9C0"],bronze:["#6B5225","#E3C68D"]},MQD=matchMedia("(prefers-color-scheme: dark)");
 let LOOK={acc:"#1F3A5F",dark:false,th:"marine"};
@@ -983,7 +1031,7 @@ function applyI18n(){const d=document.documentElement;d.lang=LANG;d.style.setPro
   document.querySelectorAll("[data-i18n-t]").forEach(e=>e.title=T(e.dataset.i18nT));
   document.querySelectorAll("[data-i18n-a]").forEach(e=>e.setAttribute("aria-label",T(e.dataset.i18nA)));
   document.querySelectorAll("[data-i18n-p]").forEach(e=>e.placeholder=T(e.dataset.i18nP));
-  $("lTitle").textContent=TAB_T(CUR_TAB);syncSet();}
+  $("lTitleT").textContent=TAB_T(CUR_TAB);syncSet();}
 function syncSet(){const m=UI.mode||"auto";document.querySelectorAll("#setDlg [data-sm]").forEach(b=>b.setAttribute("aria-checked",b.dataset.sm===m));
   document.querySelectorAll("#setDlg [data-st]").forEach(b=>{b.setAttribute("aria-checked",b.dataset.st===LOOK.th);b.querySelector("i").style.background=THEMES[b.dataset.st][LOOK.dark?1:0];});
   document.querySelectorAll("#setDlg [data-sl]").forEach(b=>b.setAttribute("aria-checked",b.dataset.sl===LANG));}
@@ -994,7 +1042,8 @@ $("setDlg").addEventListener("click",e=>{const d=$("setDlg");if(e.target===d){d.
   else if(b.dataset.st){UI.theme=b.dataset.st;saveUI();applyLook();recalc();}
   else if(b.dataset.sl&&b.dataset.sl!==LANG){LANG=b.dataset.sl;UI.lang=LANG;saveUI();applyI18n();fillSel();Object.keys(LISTS).forEach(renderList);renderIn();recalc();}});
 MQD.addEventListener("change",()=>{if((UI.mode||"auto")==="auto"){applyLook();recalc();}});
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key===","){e.preventDefault();openSet();return;}
+document.addEventListener("keydown",e=>{if(!$("tour").hidden){if(e.key==="Escape"){e.preventDefault();tourEnd();}else if(e.key==="ArrowRight"){e.preventDefault();tourGo(1);}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(-1);}return;}
+  if((e.ctrlKey||e.metaKey)&&e.key===","){e.preventDefault();openSet();return;}
   if(e.key==="Escape"&&!$("moreMenu").hidden){moreMenu(false);$("bMore").focus();return;}
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){const k=e.key.toLowerCase();
     if(k==="z"&&!e.shiftKey){e.preventDefault();histGo(-1);}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();histGo(1);}}});
