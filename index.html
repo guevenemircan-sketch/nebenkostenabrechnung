@@ -211,7 +211,7 @@
   <div class="panel"><h2>Einheiten</h2><table id="lUnits"></table>
     <div class="row"><button data-add="units">+ Einheit</button></div>
     <datalist id="posList"></datalist>
-    <p class="note">Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung sind Standardwerte für neue Abrechnungsjahre. Für ein bestimmtes Jahr änderst du sie im Reiter 3. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
+    <p class="note">Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-kosten"><div class="full">
@@ -223,7 +223,7 @@
 
 <section class="tab" id="tab-angaben"><div class="full">
   <div class="panel"><h2>Angaben je Einheit</h2><table id="tIn" class="fix"></table>
-    <p class="note">Die Spalten Wasser und Heizkosten sind frei, wenn die Kostenart im Reiter 2 auf „Verbrauch“ steht – dann den <b>Verbrauchsanteil in %</b> laut Ablesung (z. B. ista, Techem) eintragen; zusammen 100 %. Sonst bleiben sie gesperrt mit „–“. Häkchen bei Heizkosten = Selbstzahler (eigener Vertrag), nimmt nicht an der Verteilung teil. Steht eine Kostenart im Reiter 2 auf „Direkt je Einheit“ (z. B. Grundsteuer), bekommt sie hier eine eigene Spalte für den Betrag je Einheit laut Bescheid.</p></div>
+    <p class="note">Die Spalten Wasser und Heizkosten sind frei, wenn die Kostenart im Reiter 2 auf „Verbrauch“ steht – dann den <b>Verbrauchsanteil in %</b> laut Ablesung (z. B. ista, Techem) eintragen; zusammen 100 %. Sonst bleiben sie gesperrt mit „–“. Häkchen bei Heizkosten = Selbstzahler (eigener Vertrag), nimmt nicht an der Verteilung teil. Fläche, Personen und Vorauszahlung kommen aus Reiter 1 und werden nur dort geändert. Steht eine Kostenart im Reiter 2 auf „Direkt je Einheit“ (z. B. Grundsteuer), bekommt sie hier eine eigene Spalte für den Betrag je Einheit laut Bescheid.</p></div>
 </div></section>
 
 <section class="tab" id="tab-abr"><div class="full">
@@ -348,7 +348,8 @@ const LISTS={
     cols:[{f:"art",t:"cb",h:"Kostenart",w:280},{f:"b",t:"num",h:hu("Kosten","€ / Jahr")},{f:"bm",t:"calc",h:hu("Kosten","€ / Monat"),fn:(it,x)=>eur(ib(it,x)/12,2)},
       {f:"key",t:"sel",h:hu("Verteilung","nach"),opts:KEYS,w:160},{f:"m2m",t:"calc",h:hu("Je m²","€ / Monat"),fn:(it,x)=>fmt(ib(it,x)/x.wfl/12,2)+" €"},{f:"m2j",t:"calc",h:hu("Je m²","€ / Jahr"),fn:(it,x)=>fmt(ib(it,x)/x.wfl,2)+" €"},{f:"ant",t:"calc",h:hu("Anteil","%"),fn:(it,x)=>x.umlTot?pct(ib(it,x)/x.umlTot*100):"–"}],
     add:()=>{const y=Y(),g=y.groups[y.groups.length-1];return{id:uid(),art:"eigen",name:"",b:0,key:"wfl",g:g&&g.id};}},};
-function cell(L,i,c,v){const a=`data-l="${L}" data-i="${i}" data-f="${c.f}"`,w=c.w?`style="width:${c.w}px"`:`style="width:90px"`;
+function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz")){const u=LISTS.units.rows()[i],y=Y();if(y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];}
+  const a=`data-l="${L}" data-i="${i}" data-f="${c.f}"`,w=c.w?`style="width:${c.w}px"`:`style="width:90px"`;
   if(c.t==="text")return `<input type="text" ${a} value="${esc(v)}" ${w}${c.list?` list="${c.list}"`:""}>`;
   if(L==="itemsU"&&c.f==="b"&&LISTS[L].rows()[i].key==="dir")return `<span class="calc" id="${L}-${i}-b" title="Summe der Beträge je Einheit aus Reiter 3">–</span>`;
   if(L==="itemsU"&&c.f==="key"&&!c._n){const it=LISTS[L].rows()[i],h0=cell(L,i,{...c,_n:1},v);let h=h0;
@@ -431,9 +432,9 @@ function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=
 function activeZ(k){return Y().items.some(it=>cat(it.art)[2]&&it.key==="verbr"&&GRP[it.art]===k);}
 function renderIn(){const o=O(),y=Y(),DI=y.items.filter(it=>cat(it.art)[2]&&it.key==="dir");
   const head=`<thead><tr><th>Einheit</th><th>${hu("Fläche","m²")}</th><th>${hu("Personen","Anzahl")}</th><th>${hu("Vorauszahlung","€ / Monat")}</th><th>${hu("Vorauszahlung","€ / Jahr")}</th>${ZS.map(([k,t,sz])=>`<th>${hu(t,"Anteil %"+(sz?" · ☐ Selbstzahler":""))}</th>`).join("")}${DI.map(it=>`<th>${hu(esc(itName(it)),"€ / Jahr")}</th>`).join("")}</tr></thead>`;
-  const rows=o.units.filter(u=>u.nk!==false).map((u,i)=>{const d=yu(u);return `<tr><td>${esc(u.n||"Einheit")}${u.mieter?`<span style="display:block;font-size:11px;color:var(--mut)">${esc(u.mieter)}</span>`:""}</td><td>${fmt(N(u.fl))}</td>
-    <td>${u.art==="Wohnung"?`<input type="number" data-yu="${u.id}" data-f="pers" value="${d.pers??""}" step="1" style="width:85px">`:"–"}</td>
-    <td><input type="number" data-yu="${u.id}" data-f="vz" value="${d.vz??""}" step="any" style="width:85px"></td><td><span class="calc" id="vzj-${u.id}"></span></td>
+  const rows=o.units.filter(u=>u.nk!==false).map((u,i)=>{const d=yu(u);return `<tr><td>${esc(u.n||"Einheit")}${u.mieter?`<span style="display:block;font-size:11px;color:var(--mut)">${esc(u.mieter)}</span>`:""}</td><td><span class="calc">${fmt(N(u.fl))}</span></td>
+    <td>${u.art==="Wohnung"?`<span class="calc">${fmt(N(d.pers))}</span>`:"–"}</td>
+    <td><span class="calc">${eur(N(d.vz),2)}</span></td><td><span class="calc" id="vzj-${u.id}"></span></td>
     ${ZS.map(([k,t,sz])=>{const on=activeZ(k)&&u.art==="Wohnung";return `<td><span style="display:inline-flex;align-items:center;gap:6px${sz?";margin-left:20px":""}"><input type="number" data-yz="${u.id}" data-f="${k}" value="${on?((d.zm||{})[k]??""):""}" step="0.1" placeholder="–" style="width:85px"${on?"":" disabled"}>${sz?`<input type="checkbox" data-ys="${u.id}" data-f="${k}"${on&&(d.zs||{})[k]?" checked":""}${on?"":" disabled"}>`:""}</span></td>`;}).join("")}${DI.map(it=>`<td><input type="number" data-yd="${u.id}" data-f="${it.id}" value="${(d.dz||{})[it.id]??""}" step="any" placeholder="–" style="width:95px"></td>`).join("")}</tr>`;}).join("");
   $("tIn").innerHTML=head+`<tbody>${rows}<tr class="b h" id="inSum"></tr></tbody>`;}
 
@@ -592,12 +593,12 @@ document.addEventListener("input",e=>{const el=e.target,o=O();
   if(el.dataset.l&&el.dataset.f==="name"){LISTS[el.dataset.l].rows()[+el.dataset.i].name=el.value;save();recalc();return;}
   if(el.dataset.l){const D=LISTS[el.dataset.l],it=D.rows()[+el.dataset.i],c=D.cols.find(c=>c.f===el.dataset.f);
     it[c.f]=c.t==="num"?(el.value===""?"":parseFloat(el.value)):c.t==="chk"?el.checked:el.value;
+    if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz")&&Y())yu(it)[c.f]=it[c.f];
     if(el.dataset.l==="units"&&c.f==="art"){it.nk=it.art==="Wohnung";renderList("units");}
     if(el.dataset.l==="itemsU"&&c.f==="key")renderList("itemsU");
     if(c.f==="art"&&el.dataset.l!=="units"){it.key=cat(it.art)[3];normItems();renderList("itemsU");}
     if(el.dataset.l==="units"&&c.f!=="mieter"&&c.f!=="n")renderIn();
     if(c.f==="key"||c.f==="art")renderIn();
-    if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz")){/* Standardwert: auch ins aktuelle Jahr, wenn dort leer */}
     save();recalc();return;}
   if(el.dataset.yu){const u=o.units.find(x=>x.id===el.dataset.yu),d=yu(u);d[el.dataset.f]=el.value===""?"":parseFloat(el.value);save();recalc();return;}
   if(el.dataset.yz){const u=o.units.find(x=>x.id===el.dataset.yz),d=yu(u);d.zm=d.zm||{};d.zm[el.dataset.f]=el.value===""?"":parseFloat(el.value);save();recalc();return;}
