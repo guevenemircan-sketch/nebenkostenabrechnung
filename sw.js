@@ -1,5 +1,5 @@
-const CACHE = 'nebenkosten-v16';
-const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon.ico',
+const CACHE = 'nebenkosten-v17';
+const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.ico',
   './jspdf.umd.min.js', './jspdf.plugin.autotable.min.js'];
 self.addEventListener('install', e => {
   // beim Installieren immer frisch vom Server holen, nie aus dem Browser-Zwischenspeicher
