@@ -211,7 +211,7 @@
   <div class="panel"><h2>Einheiten</h2><table id="lUnits"></table>
     <div class="row"><button data-add="units">+ Einheit</button></div>
     <datalist id="posList"></datalist>
-    <p class="note">Personen und Vorauszahlung sind Standardwerte für neue Abrechnungsjahre. Für ein bestimmtes Jahr änderst du sie im Reiter 3. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
+    <p class="note">Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Personen und Vorauszahlung sind Standardwerte für neue Abrechnungsjahre. Für ein bestimmtes Jahr änderst du sie im Reiter 3. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-kosten"><div class="full">
@@ -289,9 +289,9 @@ const WE_POS=["EG","EG Links","EG Mitte","EG Rechts",...[1,2,3,4,5].flatMap(g=>[
 // ---------- Daten ----------
 const POS_OPTS=[["","– wählen –",""],...WE_POS.filter(p=>!/^(Garage|Stellplatz)/.test(p)).map(p=>[p,p,"Wohnungen"]),...Array.from({length:30},(_,k)=>["Garage "+(k+1),"Garage "+(k+1),"Garagen"]),...Array.from({length:30},(_,k)=>["Stellplatz "+(k+1),"Stellplatz "+(k+1),"Stellplätze"])];
 const LS="nk-abrechnung-v1",YNOW=new Date().getFullYear();
-function exampleObj(){const U=(art,n,mieter,fl,pers,vz)=>({id:uid(),art,n,mieter,fl,pers,vz});
-  const units=[U("Wohnung","EG Links","Familie Schneider",65,2,210),U("Wohnung","1. OG Links","Herr Yilmaz",75,3,250),U("Wohnung","DG Links","Frau Becker",55,1,140),
-    U("Garage","Garage 1","Herr Yilmaz",15,0,10),U("Stellplatz","Stellplatz 1","Frau Becker",12,0,8)];
+function exampleObj(){const U=(art,n,mieter,fl,pers,vz,km)=>({id:uid(),art,n,mieter,fl,pers,vz,km});
+  const units=[U("Wohnung","EG Links","Familie Schneider",65,2,210,520),U("Wohnung","1. OG Links","Herr Yilmaz",75,3,250,610),U("Wohnung","DG Links","Frau Becker",55,1,140,430),
+    U("Garage","Garage 1","Herr Yilmaz",15,0,10,50),U("Stellplatz","Stellplatz 1","Frau Becker",12,0,8,30)];
   const mk=(amounts,shares)=>{const y={items:amounts.map(([a,b])=>item(a,b)),u:{}};y.items.find(i=>i.art==="sonstige").key="we";
     units.forEach((u,k)=>y.u[u.id]={pers:u.pers,vz:u.vz,zm:u.art==="Wohnung"?{wasser:shares[k][0],gas:shares[k][1]}:{},zs:{}});return y;};
   const base=[["grundsteuer",520],["muell",540],["strassen",120],["winter",90],["abwasser",620],["wasser",560],["heizkosten",2700],["strom",180],["versicherung",650],["wartung_heiz",220],["schornstein",95],["reinigung",480],["garten",300],["sonstige",75]];
@@ -342,8 +342,8 @@ function calc(o,y){if(!y)return null;const items=y.items;
 // ---------- Listen ----------
 const LISTS={
   units:{rows:()=>O().units,id:"lUnits",cols:[{f:"art",t:"sel",h:"Art",opts:[["Wohnung","Wohnung"],["Garage","Garage"],["Stellplatz","Stellplatz"]],w:120},{f:"n",t:"sel",h:hu("Einheit","Lage / Nr."),opts:POS_OPTS,w:160,keep:true},{f:"mieter",t:"text",h:hu("Mieter","Name"),w:170},
-    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")}],
-    add:()=>({id:uid(),art:"Wohnung",n:"",mieter:"",fl:60,pers:1,vz:150,nk:true})},
+    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"km",t:"num",h:hu("Kaltmiete","€ / Monat")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")}],
+    add:()=>({id:uid(),art:"Wohnung",n:"",mieter:"",fl:60,pers:1,km:"",vz:150,nk:true})},
   itemsU:{rows:()=>Y().items,id:"lU",filter:it=>!!cat(it.art)[2],
     cols:[{f:"art",t:"cb",h:"Kostenart",w:280},{f:"b",t:"num",h:hu("Kosten","€ / Jahr")},{f:"bm",t:"calc",h:hu("Kosten","€ / Monat"),fn:(it,x)=>eur(ib(it,x)/12,2)},
       {f:"key",t:"sel",h:hu("Verteilung","nach"),opts:KEYS,w:160},{f:"m2m",t:"calc",h:hu("Je m²","€ / Monat"),fn:(it,x)=>fmt(ib(it,x)/x.wfl/12,2)+" €"},{f:"m2j",t:"calc",h:hu("Je m²","€ / Jahr"),fn:(it,x)=>fmt(ib(it,x)/x.wfl,2)+" €"},{f:"ant",t:"calc",h:hu("Anteil","%"),fn:(it,x)=>x.umlTot?pct(ib(it,x)/x.umlTot*100):"–"}],
@@ -522,7 +522,14 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <div style="font-size:12px;margin-bottom:8px">Objekt: ${esc(o.strasse||o.name)}, ${esc(o.ort||"")} · Einheit: ${esc(p.n)} · ${fmt(p.fl)} m²${p.wo?` · ${fmt(p.pers)} Person(en)`:""}</div>
     <table class="fix">${detHtml(x,p)}</table>
     <div class="res"><span>${p.saldo>=0?"Ihr Guthaben":"Ihre Nachzahlung"}</span><span>${eur(Math.abs(p.saldo),2)}</span></div>
-    <p style="font-size:12px;margin-top:12px">${p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+esc(o.bank):"")+"."} Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat <b>${eur(Math.ceil(p.uml/12),0)}</b> (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.</p></div>`).join("");}
+    <p style="font-size:12px;margin-top:12px">${p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+esc(o.bank):"")+"."}${(m=>m.ok?` Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px"><tr style="background:var(--navy);color:#fff"><th style="text-align:left;padding:5px 8px"></th><th style="padding:5px 8px;text-align:right">bisher</th><th style="padding:5px 8px;text-align:right">ab nächstem Monat</th></tr>
+    <tr><td style="padding:5px 8px">Kaltmiete</td><td style="padding:5px 8px;text-align:right">${eur(m.km,2)}</td><td style="padding:5px 8px;text-align:right">${eur(m.km,2)}</td></tr>
+    <tr style="background:#EEF2F7"><td style="padding:5px 8px">Nebenkostenvorauszahlung</td><td style="padding:5px 8px;text-align:right">${eur(p.vz,2)}</td><td style="padding:5px 8px;text-align:right">${eur(m.nv,2)}</td></tr>
+    <tr style="font-weight:700;border-top:2px solid var(--navy)"><td style="padding:6px 8px">Warmmiete – Ihr Überweisungsbetrag</td><td style="padding:6px 8px;text-align:right">${eur(m.alt,2)}</td><td style="padding:6px 8px;text-align:right">${eur(m.neu,2)}</td></tr></table>
+    <p style="font-size:12px;margin-top:10px">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (Kaltmiete ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p></div>`
+    :` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat <b>${eur(m.nv,0)}</b> (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.</p></div>`)(mieteNeu(p))}`).join("");}
+const mieteNeu=p=>{const km=N(p.u.km),nv=Math.ceil(p.uml/12);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0};};
 function printPages(ids){buildPages(ids);document.body.classList.add("printing");setTimeout(()=>window.print(),50);}
 function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
 async function loadLib(){if(!window.jspdf)await loadScript("jspdf.umd.min.js").catch(()=>loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"));
@@ -547,8 +554,15 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     let yy=doc.lastAutoTable.finalY+7;doc.setDrawColor(...NAV);doc.setLineWidth(0.6);doc.roundedRect(15,yy,180,11,2,2);
     doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(29,36,48);doc.text(p.saldo>=0?"Ihr Guthaben":"Ihre Nachzahlung",19,yy+7.3);doc.text(e2(Math.abs(p.saldo)),191,yy+7.3,{align:"right"});
     doc.setFont("helvetica","normal");doc.setFontSize(9.5);yy+=19;
-    const txt=(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank:"")+".")+` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${fmt(Math.ceil(p.uml/12))} € (bisher ${e2(p.vz)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`;
-    doc.text(doc.splitTextToSize(t(txt),180),15,yy);});
+    const m=mieteNeu(p),txt=(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank:"")+".")+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${fmt(m.nv)} € (bisher ${e2(p.vz)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`);
+    const lines=doc.splitTextToSize(t(txt),180);if(m.ok&&yy+lines.length*4.2+42>285){doc.addPage();yy=20;}doc.text(lines,15,yy);
+    if(m.ok){const B=v=>({content:v,styles:{fontStyle:"bold"}});
+      doc.autoTable({startY:yy+lines.length*4.2+1,head:[["","bisher","ab nächstem Monat"]],
+        body:[["Kaltmiete",e2(m.km),e2(m.km)],["Nebenkostenvorauszahlung",e2(p.vz),e2(m.nv)],[B("Warmmiete – Ihr Überweisungsbetrag"),B(e2(m.alt)),B(e2(m.neu))]],theme:"striped",pageBreak:"avoid",
+        headStyles:{fillColor:NAV,textColor:[255,255,255],fontStyle:"bold",halign:"right",fontSize:9},styles:{fontSize:9.5,halign:"right",cellPadding:1.8,textColor:[29,36,48]},alternateRowStyles:{fillColor:[238,242,247]},
+        columnStyles:{0:{halign:"left",cellWidth:90}},margin:{left:15,right:15}});
+      const y2=doc.lastAutoTable.finalY+7;doc.setFont("helvetica","normal");doc.setFontSize(9.5);
+      doc.text(doc.splitTextToSize(t(`Bitte überweisen Sie ab dem nächsten Monat monatlich ${e2(m.neu)} (Kaltmiete ${e2(m.km)} + Nebenkostenvorauszahlung ${e2(m.nv)}).`),180),15,y2);}});
   return doc;}
 const IS_TOUCH=matchMedia("(pointer:coarse)").matches;
 async function deliver(blob,name){const f=new File([blob],name,{type:blob.type});
