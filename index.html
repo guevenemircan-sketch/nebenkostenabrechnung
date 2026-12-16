@@ -543,7 +543,7 @@ function vorjahr(x){const o=O(),pj=String(N(o.curYear)-1),py=o.years[pj];
 function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toLocaleDateString("de-DE");
   $("print").innerHTML=x.P.filter(p=>ids.includes(p.id)).map(p=>`<div class="page">
     <div class="head"><div><b>${esc(o.vermieter||"")}</b><br>${esc(o.vermAdr||"")}</div><div style="text-align:right">${esc(dt)}</div></div>
-    <div style="margin-top:14px">${esc(p.mieter||"")}<br>${esc(o.strasse||"")} – ${esc(p.n)}<br>${esc(o.ort||"")}</div>
+    <div style="margin-top:14px;font-size:12px"><b>${esc((p.mieter||"").trim())}</b><br>${esc(empfAdr(o))}</div>
     <h1 class="ptitle">Nebenkostenabrechnung ${esc(y)}</h1>
     <div style="font-size:15px;font-weight:600;margin-bottom:16px;text-align:center">Abrechnungszeitraum 01.01.${esc(y)} – 31.12.${esc(y)}</div>
     <div style="font-size:12px;margin-bottom:8px">Objekt: ${esc(o.strasse||o.name)}, ${esc(o.ort||"")} · Einheit: ${esc(p.n)} · ${fmt(p.fl)} m²${p.wo?` · ${fmt(p.pers)} Person(en)`:""}</div>
@@ -557,6 +557,7 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <p style="font-size:12px;margin-top:10px">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (Kaltmiete ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p></div>`
     :` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat <b>${eur(m.nv,0)}</b> (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.</p></div>`)(mieteNeu(p))}`).join("");}
 const mieteNeu=p=>{const km=N(p.u.km),nv=Math.ceil(p.uml/12);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0};};
+const empfAdr=o=>[o.strasse,o.ort].map(v=>(v||"").trim()).filter(Boolean).join(", ");
 function printPages(ids){buildPages(ids);document.body.classList.add("printing");setTimeout(()=>window.print(),50);}
 function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
 async function loadLib(){if(!window.jspdf)await loadScript("jspdf.umd.min.js").catch(()=>loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"));
@@ -565,7 +566,7 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
   const t=v=>String(v??"").replace(/−/g,"-"),e2=v=>fmt(v,2)+" €",NAV=[31,58,95],HIL=[220,230,242];
   x.P.filter(p=>ids.includes(p.id)).forEach((p,k)=>{if(k)doc.addPage();doc.setTextColor(29,36,48);
     doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(t(o.vermieter),15,18);doc.setFont("helvetica","normal");doc.text(t(o.vermAdr),15,23);doc.text(t(dt),195,18,{align:"right"});
-    doc.text([t(p.mieter),t(`${o.strasse||""} – ${p.n}`),t(o.ort)],15,36);
+    doc.setFont("helvetica","bold");doc.text(t((p.mieter||"").trim()),15,36);doc.setFont("helvetica","normal");doc.text(t(empfAdr(o)),15,41);
     doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(...NAV);doc.text(`Nebenkostenabrechnung ${y}`,105,64,{align:"center"});
     doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(29,36,48);
     doc.text(t(`Abrechnungszeitraum 01.01.${y} – 31.12.${y}`),105,72,{align:"center"});
