@@ -66,7 +66,9 @@
   .pos{color:var(--pos)} .neg{color:var(--neg)}
   .note{font-size:12px;color:var(--mut);margin-top:8px}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
-  .del{border:0;color:var(--neg);font-size:16px;padding:0 6px;background:none}
+  .del{border:0;color:var(--neg);font-size:16px;padding:4px 6px;background:none;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+  .del:hover{background:color-mix(in srgb,var(--neg) 12%,transparent)}
+  .del svg{width:19px;height:19px}
   .legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:6px 0;flex-wrap:wrap}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:middle}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:1000px){.grid2{grid-template-columns:1fr}}
@@ -436,6 +438,7 @@ const eur=(x,d=0)=>!isFinite(x)?"–":LANG==="de"?fmt(x,d)+" €":NF({style:"cur
 const pct=(x,d=1)=>!isFinite(x)?"–":LANG==="de"?fmt(x,d)+" %":NF({style:"percent",minimumFractionDigits:d,maximumFractionDigits:d},x/100);
 const sgn=(x,d=2)=>{if(!isFinite(x))return"–";const v=Math.abs(x)<0.005?0:x;return `<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":v<0?"−":""}${eur(Math.abs(v),d)}</span>`;};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17"/><path d="M18.5 6v13.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6"/><path d="M8.5 6V4.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V6"/><path d="M10 11v6M14 11v6"/></svg>';
 const hu=(t,u)=>`${t}<span class="hu">${u}</span>`;
 const tbl=(id,head,rows)=>{$(id).innerHTML=(head?`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>`:"")+`<tbody>${rows.map(r=>`<tr${r.cls?` class="${r.cls}"`:""}>${r.c.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;};
 const kpis=(id,a)=>{$(id).innerHTML=a.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]||""}</div></div>`).join("");requestAnimationFrame(fitKpis);};
@@ -558,12 +561,12 @@ function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr
       <label>${T("vz_m")} <input type="number" data-yv="${it.id}" data-f="vm" value="${yv.vm??""}" min="0" max="12" step="1" placeholder="0"></label>
       <label>${T("vz_r")} <input type="number" data-yv="${it.id}" data-f="vr" value="${yv.vr??""}" step="any" placeholder="0"></label>
       <span class="vzs" id="vzs-${it.id}"></span></div></td></tr>`:"";
-    return pre+`<tr${L==="units"?` data-uid="${it.id}"`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d"):ci===1?hd("m"):""}${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">✕</button></td></tr>${sub}`;}).join("");
+    return pre+`<tr${L==="units"?` data-uid="${it.id}"`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d"):ci===1?hd("m"):""}${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>${sub}`;}).join("");
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
   y.groups.forEach(g=>{const its=arr.map((it,i)=>[it,i]).filter(([it])=>it.g===g.id&&cat(it.art)[2]);
-    body+=`<tr class="grp" data-g="${g.id}"><td colspan="${nc}"><div class="gh"><span class="hdl" title="${T("t_dragg")}">⠿</span><input type="text" class="cb gcb" data-cb="grp" data-g="${g.id}" value="${esc(grpDisp(g.n||""))}" placeholder="${T("ph_grp")}" autocomplete="off"><span class="gsum" id="gs-${g.id}"></span>${its.length?"":`<button class="del" data-gdel="${g.id}" title="${T("t_gdel")}">✕</button>`}</div></td></tr>`;
-    body+=its.map(([it,i])=>`<tr data-it="${it.id}">${D.cols.map(c=>`<td>${cell("itemsU",i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="itemsU" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">✕</button></td></tr>`).join("");});
+    body+=`<tr class="grp" data-g="${g.id}"><td colspan="${nc}"><div class="gh"><span class="hdl" title="${T("t_dragg")}">⠿</span><input type="text" class="cb gcb" data-cb="grp" data-g="${g.id}" value="${esc(grpDisp(g.n||""))}" placeholder="${T("ph_grp")}" autocomplete="off"><span class="gsum" id="gs-${g.id}"></span>${its.length?"":`<button class="del" data-gdel="${g.id}" title="${T("t_gdel")}" aria-label="${T("t_gdel")}">${TRASH}</button>`}</div></td></tr>`;
+    body+=its.map(([it,i])=>`<tr data-it="${it.id}">${D.cols.map(c=>`<td>${cell("itemsU",i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="itemsU" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>`).join("");});
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 const focusIt=id=>{const e=document.querySelector(`#lU tr[data-it="${id}"] input.cb`);if(e)e.focus();};
 // Auswahlfeld: aus der Liste wählen oder selbst eintippen
