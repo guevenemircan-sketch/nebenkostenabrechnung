@@ -725,7 +725,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
      if(c.t==="mea")return `<td>${fm(sum(x.P.map(p=>N(p.u.mea))))}</td>`;return `<td>${eur(sum(x.P.map(p=>N(p.dz[c.it.id]))),2)}</td>`;}).join("")}`;}
   // Verteilung
   tbl("tDist",[T("c_unit"),hu(T("c_tenant"),T("u_name")),hu(T("c_area"),"m²"),hu(T("c_pers"),T("u_count")),hu(T("c_uml"),T("u_eurY")),hu(T("c_vz"),T("u_eurY")),hu(T("c_res"),T("u_res")),hu(T("c_nv"),T("u_eurM"))],
-    x.P.map(p=>({c:[esc(p.n),esc(p.mieter||"–"),fmt(p.fl),p.wo?fmt(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo),eur(Math.ceil(p.uml/12),0)]}))
+    x.P.map(p=>({c:[esc(p.n),esc(p.mieter||"–"),fmt(p.fl),p.wo?fmt(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo),eur(vzNeu(p),0)]}))
     .concat([{cls:"b h",c:[T("sum"),"",fmt(sum(x.P.map(p=>p.fl))),fmt(sum(x.P.filter(p=>p.wo).map(p=>p.pers))),eur(sum(x.P.map(p=>p.uml)),2),eur(sum(x.P.map(p=>p.vzJ)),2),sgn(sald),""]}]));
   // Einzelabrechnung
   const ds=$("detSel"),cur=ds.value;ds.innerHTML=x.P.map(p=>`<option value="${p.id}">${esc(p.n)}${p.mieter?" – "+esc(p.mieter):""}</option>`).join("");if(cur&&x.P.some(p=>p.id===cur))ds.value=cur;
@@ -809,7 +809,9 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <p class="lt-p">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (Kaltmiete ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p>`:""}
     <p class="lt-p lt-gr">Mit freundlichen Grüßen<br><br>${esc(o.vermieter||"")}</p>
     <div class="lt-f">${foot}</div></div>`;}).join("");}
-const mieteNeu=p=>{const km=N(p.u.km),nv=Math.ceil(p.uml/12);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0};};
+// neue Vorauszahlung: Monatsanteil immer auf den nächsten vollen 10-€-Betrag aufrunden (122 € → 130 €)
+const vzNeu=p=>Math.ceil(Math.round(p.uml/12*100)/100/10)*10;
+const mieteNeu=p=>{const km=N(p.u.km),nv=vzNeu(p);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0};};
 const verzInfo=(o,p,E)=>{if(!p.verz||!(p.rueck>0||p.vzOff>0))return null;const S=v=>(v>=0?"+":"−")+fmt(Math.abs(v),2)+" €",tot=p.saldo-p.rueck;
   const rows=[[`Nebenkostenabrechnung – ${p.saldo>=0?"Guthaben":"Nachzahlung"}`,S(p.saldo)]];
   if(p.kmOff>0)rows.push([`Offene Kaltmiete (${fmt(p.vm)} × ${fmt(p.km,2)} €)`,S(-p.kmOff)]);
