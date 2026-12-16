@@ -92,6 +92,11 @@
   .gsum{margin-left:auto;font-weight:700;color:var(--navy);padding-right:6px}
   #lU tr.dragging,#lUnits tr.dragging{opacity:.35}
   .hd-m{display:none}
+  tr.vzrow td{background:#FDF4F3!important;text-align:left}
+  .vzbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;font-size:13px;color:#7A1F17}
+  .vzbox label{display:inline-flex;align-items:center;gap:8px;color:var(--txt)}
+  .vzbox input{width:90px}
+  .vzbox .vzs{color:#7A1F17;font-weight:600}
   #lU tr.dropB td,#lUnits tr.dropB td{box-shadow:inset 0 3px 0 #1F3A5F}
   #lU tr.dropA td,#lUnits tr.dropA td{box-shadow:inset 0 -3px 0 #1F3A5F}
   header{padding-top:calc(14px + env(safe-area-inset-top))}
@@ -215,7 +220,7 @@
     <div class="row"><button data-add="units">+ Einheit</button></div>
     <datalist id="posList"></datalist>
     <p class="note" id="meaSum" style="font-weight:600"></p>
-    <p class="note">Miteigentum: Anteil laut Teilungserklärung (z. B. 380 von 1.000) – gilt für alle Jahre und wird nur gebraucht, wenn eine Kostenart im Reiter 2 nach „Miteigentumsanteil“ verteilt wird. Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Mit ⠿ ziehst du Einheiten an eine andere Stelle – die Reihenfolge gilt auch für die Abrechnung. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
+    <p class="note">Miteigentum: Anteil laut Teilungserklärung (z. B. 380 von 1.000) – gilt für alle Jahre und wird nur gebraucht, wenn eine Kostenart im Reiter 2 nach „Miteigentumsanteil“ verteilt wird. Die Kaltmiete steht in der Abrechnung, damit der Mieter seine neue monatliche Gesamtzahlung fertig ausgerechnet sieht. Mietverzug: Haken setzen, dann Monate ohne Zahlung im gewählten Jahr eintragen – in der Abrechnung werden nur die gezahlten Vorauszahlungen angerechnet, der Mietrückstand wird mit dem Ergebnis verrechnet und im Brief ausgewiesen. Mit ⠿ ziehst du Einheiten an eine andere Stelle – die Reihenfolge gilt auch für die Abrechnung. Personen und Vorauszahlung gelten für das oben gewählte Abrechnungsjahr; ein neu angelegtes Jahr übernimmt sie. Garagen und Stellplätze sind standardmäßig nicht an den Nebenkosten beteiligt – den Haken bei „Nebenkosten beteiligt“ nur setzen, wenn das mit dem Mieter vereinbart ist. Nicht beteiligte Einheiten erscheinen nicht in der Abrechnung.</p></div>
 </div></section>
 
 <section class="tab" id="tab-kosten"><div class="full">
@@ -331,7 +336,7 @@ function gcol(y){const m={},std=Object.fromEntries(Object.keys(NK_GCOL).map(k=>[
 
 // ---------- Berechnung ----------
 function calc(o,y){if(!y)return null;const items=y.items;
-  const P=o.units.filter(u=>u.nk!==false).map(u=>{const d=(y.u&&y.u[u.id])||{};return{u,id:u.id,n:u.n||"Einheit",mieter:u.mieter,wo:u.art==="Wohnung",fl:N(u.fl),pers:N(d.pers??u.pers),vz:N(d.vz??u.vz),zm:d.zm||{},zs:d.zs||{},dz:d.dz||{},uml:0,lines:[]};});
+  const P=o.units.filter(u=>u.nk!==false).map(u=>{const d=(y.u&&y.u[u.id])||{};return{u,id:u.id,n:u.n||"Einheit",mieter:u.mieter,wo:u.art==="Wohnung",fl:N(u.fl),pers:N(d.pers??u.pers),vz:N(d.vz??u.vz),zm:d.zm||{},zs:d.zs||{},dz:d.dz||{},verz:!!d.verz,vm:d.verz?Math.min(12,Math.max(0,N(d.vm))):0,vr:d.verz?N(d.vr):0,km:N(u.km),uml:0,lines:[]};});
   // ein Kostenblock wird nach einem Schlüssel auf die beteiligten Einheiten verteilt
   const dist=(it,b,part,key,gk,note,sub)=>{const basis=p=>key==="verbr"?N(p.zm[gk]):key==="mea"?N(p.u.mea):key==="pers"?p.pers:key==="we"?1:p.fl;
     let tot=sum(part.map(basis));if(tot<=0&&key==="pers"){key="we";note="Personen fehlen – nach Einheiten verteilt";tot=part.length;}
@@ -348,20 +353,20 @@ function calc(o,y){if(!y)return null;const items=y.items;
     if(key==="verbr"&&gk==="gas"){const vp=Math.min(70,Math.max(50,it.vp===undefined||it.vp===""?70:N(it.vp)));
       return[dist(it,b*vp/100,part,"verbr",gk,"",`Verbrauchskosten ${fmt(vp)} %`),dist(it,b*(100-vp)/100,part,"wfl",gk,"",`Grundkosten ${fmt(100-vp)} %`)];}
     return[dist(it,b,part,key,gk,note,"")];});
-  P.forEach(p=>{p.vzJ=p.vz*12;p.saldo=p.vzJ-p.uml;});
+  P.forEach(p=>{p.vzJ=p.vz*(12-p.vm);p.vzOff=p.vz*p.vm;p.kmOff=p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;});
   const umlTot=sum(res.filter(r=>r.uml).map(r=>r.b)),verm=sum(res.filter(r=>!r.uml).map(r=>r.b)),wfl=sum(P.filter(p=>p.wo).map(p=>p.fl))||1;
   return{P,res,umlTot,verm,wfl,m2:umlTot/wfl/12};}
 
 // ---------- Listen ----------
 const LISTS={
   units:{rows:()=>O().units,id:"lUnits",cols:[{f:"art",t:"sel",h:"Art",opts:[["Wohnung","Wohnung"],["Garage","Garage"],["Stellplatz","Stellplatz"]],w:120},{f:"n",t:"sel",h:hu("Einheit","Lage / Nr."),opts:POS_OPTS,w:160,keep:true},{f:"mieter",t:"text",h:hu("Mieter","Name"),w:170},
-    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"mea",t:"num",h:hu("Miteigentum","Anteil")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"km",t:"num",h:hu("Kaltmiete","€ / Monat")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")}],
+    {f:"fl",t:"num",h:hu("Fläche","m²")},{f:"mea",t:"num",h:hu("Miteigentum","Anteil")},{f:"pers",t:"num",h:hu("Personen","im Haushalt")},{f:"km",t:"num",h:hu("Kaltmiete","€ / Monat")},{f:"vz",t:"num",h:hu("Vorauszahlung","€ / Monat")},{f:"nk",t:"chk",h:hu("Nebenkosten","beteiligt")},{f:"verz",t:"chk",def:false,h:hu("Mietverzug","offen")}],
     add:()=>({id:uid(),art:"Wohnung",n:"",mieter:"",fl:60,pers:1,km:"",vz:150,nk:true})},
   itemsU:{rows:()=>Y().items,id:"lU",filter:it=>!!cat(it.art)[2],
     cols:[{f:"art",t:"cb",h:"Kostenart",w:280},{f:"b",t:"num",h:hu("Kosten","€ / Jahr")},{f:"bm",t:"calc",h:hu("Kosten","€ / Monat"),fn:(it,x)=>eur(ib(it,x)/12,2)},
       {f:"key",t:"sel",h:hu("Verteilung","nach"),opts:KEYS,w:160},{f:"m2m",t:"calc",h:hu("Je m²","€ / Monat"),fn:(it,x)=>fmt(ib(it,x)/x.wfl/12,2)+" €"},{f:"m2j",t:"calc",h:hu("Je m²","€ / Jahr"),fn:(it,x)=>fmt(ib(it,x)/x.wfl,2)+" €"},{f:"ant",t:"calc",h:hu("Anteil","%"),fn:(it,x)=>x.umlTot?pct(ib(it,x)/x.umlTot*100):"–"}],
     add:()=>{const y=Y(),g=y.groups[y.groups.length-1];return{id:uid(),art:"eigen",name:"",b:0,key:"wfl",g:g&&g.id};}},};
-function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz")){const u=LISTS.units.rows()[i],y=Y();if(y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];}
+function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz")){const u=LISTS.units.rows()[i],y=Y();if(y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];}
   const a=`data-l="${L}" data-i="${i}" data-f="${c.f}"`,w=c.w?`style="width:${c.w}px"`:`style="width:90px"`;
   if(c.t==="text")return `<input type="text" ${a} value="${esc(v)}" ${w}${c.list?` list="${c.list}"`:""}>`;
   if(L==="itemsU"&&c.f==="b"&&LISTS[L].rows()[i].key==="dir")return `<span class="calc" id="${L}-${i}-b" title="Summe der Beträge je Einheit aus Reiter 3">–</span>`;
@@ -369,7 +374,7 @@ function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz")){const u=LISTS
     if(it.key==="verbr"&&GRP[it.art]==="gas"){h=cell(L,i,{...c,_n:1,w:110},v);const vp=it.vp===undefined?70:it.vp,bad=vp===""||N(vp)<50||N(vp)>70;
       return `<span class="vpw">${h}<input type="number" class="vp" data-l="${L}" data-i="${i}" data-f="vp" value="${vp}" step="1" title="Verbrauchsanteil laut Heizkostenverordnung: 50 bis 70 %, Rest nach Fläche" style="width:58px;margin-left:6px${bad?";border-color:#B3261E":""}"><span style="margin-left:3px">%</span></span>`;}
     return h;}
-  if(c.t==="chk")return `<input type="checkbox" ${a}${v!==false?" checked":""} style="width:18px;height:18px;vertical-align:middle;margin:0">`;
+  if(c.t==="chk")return `<input type="checkbox" ${a}${(v===undefined?c.def!==false:!!v)?" checked":""} style="width:18px;height:18px;vertical-align:middle;margin:0">`;
   if(c.t==="num")return `<input type="number" ${a} value="${v??""}" step="any" ${w}>`;
   if(c.t==="calc")return `<span class="calc" id="${L}-${i}-${c.f}"></span>`;
   if(c.t==="cb"){const it=LISTS[L].rows()[i];return `<span class="cbw"><span class="hdl" title="Ziehen, um die Kostenart zu verschieben">⠿</span><input type="text" class="cb" data-cb="art" data-i="${i}" value="${esc(artVal(it))}" placeholder="Kostenart wählen oder eintragen" autocomplete="off" style="width:${c.w}px"></span>`;}
@@ -379,7 +384,11 @@ function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz")){const u=LISTS
 function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr=D.rows();let lastG=null;const nc=D.cols.length+1;
   const body=arr.map((it,i)=>{if(D.filter&&!D.filter(it))return"";const g=D.group?D.group(it):null,pre=g&&g!==lastG?`<tr class="grp"><td colspan="${nc}">${g}</td></tr>`:"";if(g)lastG=g;
     const hd=m=>L==="units"?`<span class="hdl hd-${m}" title="Gedrückt halten und ziehen, um die Einheit zu verschieben">⠿</span>`:"";
-    return pre+`<tr${L==="units"?` data-uid="${it.id}"`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d"):ci===1?hd("m"):""}${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="Entfernen">✕</button></td></tr>`;}).join("");
+    const yv=L==="units"&&Y()?(Y().u[it.id]||{}):{},sub=L==="units"&&yv.verz?`<tr class="vzrow"><td colspan="${nc}"><div class="vzbox"><b>Mietverzug ${esc(O().curYear)}</b>
+      <label>Monate ohne Zahlung <input type="number" data-yv="${it.id}" data-f="vm" value="${yv.vm??""}" min="0" max="12" step="1" placeholder="0"></label>
+      <label>Weiterer Rückstand € <input type="number" data-yv="${it.id}" data-f="vr" value="${yv.vr??""}" step="any" placeholder="0"></label>
+      <span class="vzs" id="vzs-${it.id}"></span></div></td></tr>`:"";
+    return pre+`<tr${L==="units"?` data-uid="${it.id}"`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d"):ci===1?hd("m"):""}${cell(L,i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="Entfernen">✕</button></td></tr>${sub}`;}).join("");
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th>${c.h}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
   y.groups.forEach(g=>{const its=arr.map((it,i)=>[it,i]).filter(([it])=>it.g===g.id&&cat(it.art)[2]);
@@ -472,13 +481,16 @@ function renderIn(){const o=O(),C=inCols();
 // ---------- Darstellung ----------
 let X=null;
 function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
+  o.units.forEach(u=>{const e=$("vzs-"+u.id);if(!e)return;const d=y.u[u.id]||{},n=Math.min(12,Math.max(0,N(d.vm))),vz=N(d.vz??u.vz),km=N(u.km),vr=N(d.vr);
+    e.textContent=n||vr?`Offen: Kaltmiete ${eur(n*km,2)} · Vorauszahlung ${eur(n*vz,2)}${vr?` · weiterer Rückstand ${eur(vr,2)}`:""} · zusammen ${eur(n*(km+vz)+vr,2)}`:"Anzahl der Monate ohne Zahlung eintragen";});
   {const e=$("meaSum"),m=sum(o.units.map(u=>N(u.mea)));if(e)e.textContent=m>0?"Summe Miteigentumsanteile: "+fm(m):"";}
   updCalc("itemsU",x);y.items.forEach((it,i)=>{if(it.key==="dir"){const e=$(`itemsU-${i}-b`);if(e)e.textContent=eur(ib(it,x),2);}});
   y.groups.forEach(g=>{const e=$("gs-"+g.id);if(e)e.textContent=eur(sum(y.items.filter(it=>it.g===g.id).map(it=>ib(it,x))))+" / Jahr";});
   $("sumU").textContent="Summe: "+eur(x.umlTot)+" / Jahr";
   const sald=sum(x.P.map(p=>p.saldo));
   kpis("kKpis",[["Umlagefähig pro Jahr",eur(x.umlTot),eur(x.umlTot/12,2)+" / Monat"],["Umlagefähig je m²",fmt(x.m2,2)+" € / Monat",fmt(x.m2*12,2)+" € / Jahr"],
-    ["Vorauszahlungen",eur(sum(x.P.map(p=>p.vzJ))),"pro Jahr"],["Ergebnis aller Einheiten",sgn(sald,0),sald>=0?"Guthaben gesamt":"Nachzahlung gesamt"]]);
+    ["Vorauszahlungen",eur(sum(x.P.map(p=>p.vzJ))),"pro Jahr"],["Ergebnis aller Einheiten",sgn(sald,0),sald>=0?"Guthaben gesamt":"Nachzahlung gesamt"],
+     ...(x.P.some(p=>p.rueck>0)?[["Mietrückstände",`<span class="neg">${eur(sum(x.P.map(p=>p.rueck)),2)}</span>`,x.P.filter(p=>p.rueck>0).map(p=>esc(p.n)).join(", ")]]:[])]);
   // Angaben-Summe
   x.P.forEach(p=>{const e=$("vzj-"+p.id);if(e)e.textContent=eur(p.vzJ,2);});
   {const z=k=>sum(x.P.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));const e=$("inSum");
@@ -497,7 +509,7 @@ function detHtml(x,p){const rows=x.res.filter(r=>r.uml).map(r=>{const l=p.lines.
     return `<tr><td>${esc(itName(r.it)+(r.sub?" – "+r.sub:""))}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${r.note}</span>`:""}</td><td>${eur(r.b,2)}</td><td>${KN[l?l.key:r.key]}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
   return `<thead><tr><th>Kostenart</th><th>${hu("Gesamtkosten","€ / Jahr")}</th><th>${hu("Verteilung","nach")}</th><th>${hu("Gesamt-Anteile","Basis")}</th><th>${hu("Anteil","der Einheit")}</th><th>${hu("Betrag","€ / Jahr")}</th></tr></thead><tbody>${rows}
     <tr class="b h"><td>Summe umlagefähige Kosten</td><td></td><td></td><td></td><td></td><td>${eur(p.uml,2)}</td></tr>
-    <tr><td>Vorauszahlungen (${fmt(p.vz,2)} € × 12)</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
+    <tr><td>${p.vm?`Vorauszahlungen gezahlt (${fmt(p.vz,2)} € × ${fmt(12-p.vm)} Monate)`:`Vorauszahlungen (${fmt(p.vz,2)} € × 12)`}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
     <tr class="b"><td>${p.saldo>=0?"Guthaben":"Nachzahlung"}</td><td></td><td></td><td></td><td></td><td>${sgn(p.saldo)}</td></tr></tbody>`;}
 function donut(items){const tot=sum(items.map(i=>i.v));if(!tot)return'<p class="note">Keine Kosten eingetragen.</p>';const cx=110,cy=110,R=95,r=55;let a0=-Math.PI/2,g="";
   items.forEach((it,k)=>{if(it.v<=0)return;const a1=a0+2*Math.PI*it.v/tot,L=a1-a0>Math.PI?1:0,pp=(a,rr)=>[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr],e=Math.min(a1,a0+2*Math.PI-1e-4);
@@ -539,7 +551,8 @@ function dash(x){const U=Object.values(x.res.filter(r=>r.uml).reduce((m,r)=>{(m[
    kpis("dD",[["Umlagefähig gesamt",eur(x.umlTot),eur(x.umlTot/12,2)+" / Monat"],["Je m² Wohnfläche",fmt(x.m2,2)+" € / Monat",fmt(x.m2*12,2)+" € / Jahr"],
      ["Ø je Wohnung",wo.length?eur(sum(wo.map(p=>p.uml))/wo.length/12,2)+" / Monat":"–",wo.length?eur(sum(wo.map(p=>p.uml))/wo.length)+" / Jahr":""],
      ["Größter Posten",big?esc(itName(big.it)):"–",big?eur(big.b)+" · "+fmt(big.b/tot*100,1)+" %":""],["Größtes Thema",gr?gr.n:"–",gr?eur(gr.v)+" · "+fmt(gr.v/tot*100,1)+" %":""],
-     ["Vorauszahlungen",eur(sum(x.P.map(p=>p.vzJ))),"pro Jahr"],["Ergebnis aller Einheiten",sgn(sald,0),sald>=0?"Guthaben gesamt":"Nachzahlung gesamt"]]);}}
+     ["Vorauszahlungen",eur(sum(x.P.map(p=>p.vzJ))),"pro Jahr"],["Ergebnis aller Einheiten",sgn(sald,0),sald>=0?"Guthaben gesamt":"Nachzahlung gesamt"],
+     ...(x.P.some(p=>p.rueck>0)?[["Mietrückstände",`<span class="neg">${eur(sum(x.P.map(p=>p.rueck)),2)}</span>`,x.P.filter(p=>p.rueck>0).map(p=>esc(p.n)).join(", ")]]:[])]);}}
 function vorjahr(x){const o=O(),pj=String(N(o.curYear)-1),py=o.years[pj];
   if(!py){$("tVj").innerHTML=`<tbody><tr><td class="note">Kein Vorjahr ${pj} angelegt.</td></tr></tbody>`;return;}
   const xv=calc(o,py),kk=r=>r.it.art==='eigen'?'eigen:'+itName(r.it):r.it.art,arts=[...new Set([...x.res,...xv.res].filter(r=>r.uml).map(kk))].sort((a,b)=>catIx(a.split(':')[0])-catIx(b.split(':')[0])),s=(xx,a)=>sum(xx.res.filter(r=>kk(r)===a).map(r=>r.b));
@@ -556,7 +569,11 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <div style="font-size:12px;margin-bottom:8px">Objekt: ${esc(o.strasse||o.name)}, ${esc(o.ort||"")} · Einheit: ${esc(p.n)} · ${fmt(p.fl)} m²${p.wo?` · ${fmt(p.pers)} Person(en)`:""}</div>
     <table class="fix">${detHtml(x,p)}</table>
     <div class="res"><span>${p.saldo>=0?"Ihr Guthaben":"Ihre Nachzahlung"}</span><span>${eur(Math.abs(p.saldo),2)}</span></div>
-    <p style="font-size:12px;margin-top:12px">${p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+esc(o.bank):"")+"."}${(m=>m.ok?` Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:</p>
+    ${(V=>V?`<div style="font-size:13px;font-weight:700;margin-top:16px;color:var(--navy)">Offene Mietzahlungen und Verrechnung</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">${V.rows.map((r,k)=>`<tr${k%2?' style="background:#EEF2F7"':""}><td style="padding:5px 8px">${esc(r[0])}</td><td style="padding:5px 8px;text-align:right">${esc(r[1])}</td></tr>`).join("")}
+    <tr style="font-weight:700;border-top:2px solid var(--navy)"><td style="padding:6px 8px">${V.last[0]}</td><td style="padding:6px 8px;text-align:right">${V.last[1]}</td></tr></table>
+    ${V.note?`<p style="font-size:11px;color:var(--mut);margin-top:6px">${esc(V.note)}</p>`:""}<p style="font-size:12px;margin-top:10px"><b>${V.sent}</b>`
+    :`<p style="font-size:12px;margin-top:12px">${p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+esc(o.bank):"")+"."}`)(verzInfo(o,p,esc))}${(m=>m.ok?` Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:</p>
     <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px"><tr style="background:var(--navy);color:#fff"><th style="text-align:left;padding:5px 8px"></th><th style="padding:5px 8px;text-align:right">bisher</th><th style="padding:5px 8px;text-align:right">ab nächstem Monat</th></tr>
     <tr><td style="padding:5px 8px">Kaltmiete</td><td style="padding:5px 8px;text-align:right">${eur(m.km,2)}</td><td style="padding:5px 8px;text-align:right">${eur(m.km,2)}</td></tr>
     <tr style="background:#EEF2F7"><td style="padding:5px 8px">Nebenkostenvorauszahlung</td><td style="padding:5px 8px;text-align:right">${eur(p.vz,2)}</td><td style="padding:5px 8px;text-align:right">${eur(m.nv,2)}</td></tr>
@@ -564,6 +581,15 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <p style="font-size:12px;margin-top:10px">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (Kaltmiete ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p></div>`
     :` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat <b>${eur(m.nv,0)}</b> (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.</p></div>`)(mieteNeu(p))}`).join("");}
 const mieteNeu=p=>{const km=N(p.u.km),nv=Math.ceil(p.uml/12);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0};};
+const verzInfo=(o,p,E)=>{if(!p.verz||!(p.rueck>0||p.vzOff>0))return null;const S=v=>(v>=0?"+":"−")+fmt(Math.abs(v),2)+" €",tot=p.saldo-p.rueck;
+  const rows=[[`Nebenkostenabrechnung – ${p.saldo>=0?"Guthaben":"Nachzahlung"}`,S(p.saldo)]];
+  if(p.kmOff>0)rows.push([`Offene Kaltmiete (${fmt(p.vm)} × ${fmt(p.km,2)} €)`,S(-p.kmOff)]);
+  if(p.vr>0)rows.push(["Weiterer Mietrückstand",S(-p.vr)]);
+  const last=[tot<0?"Insgesamt von Ihnen zu zahlen":"Insgesamt zu Ihren Gunsten",fmt(Math.abs(tot),2)+" €"];
+  const note=p.vzOff>0?`Die ${fmt(p.vm)} nicht gezahlten Nebenkostenvorauszahlungen (${fmt(p.vm)} × ${fmt(p.vz,2)} € = ${fmt(p.vzOff,2)} €) sind in der Abrechnung bereits berücksichtigt: Angerechnet wurden nur die tatsächlich gezahlten Vorauszahlungen.`:"";
+  const sent=tot<0?`Bitte überweisen Sie insgesamt ${fmt(-tot,2)} € innerhalb von 14 Tagen${o.bank?" auf folgendes Konto: "+E(o.bank):""}.`
+    :p.saldo>0&&p.rueck>0?`Ihr Guthaben wird mit dem offenen Mietrückstand verrechnet. `+(tot>0?`Den verbleibenden Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`:"Damit ist alles ausgeglichen."):`Den Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`;
+  return{rows,last,note,sent};};
 const empfAdr=o=>[o.strasse,o.ort].map(v=>(v||"").trim()).filter(Boolean).join(", ");
 function printPages(ids){buildPages(ids);document.body.classList.add("printing");setTimeout(()=>window.print(),50);}
 function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
@@ -581,7 +607,7 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     doc.text(t(`Objekt: ${o.strasse||o.name}, ${o.ort||""} · Einheit: ${p.n} · ${fmt(p.fl)} m²${p.wo?` · ${fmt(p.pers)} Person(en)`:""}`),15,83,{maxWidth:180});
     const body=x.res.filter(r=>r.uml).map(r=>{const l=p.lines.find(q=>q.r===r),v=l&&l.key==="verbr",dr=l&&l.key==="dir";return[t(itName(r.it)+(r.sub?" – "+r.sub:"")),e2(r.b),KN[l?l.key:r.key],l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.a):"–"];});
     const B=(txt,val,fill)=>[{content:txt,colSpan:5,styles:{fontStyle:"bold",halign:"left",fillColor:fill||[255,255,255]}},{content:val,styles:{fontStyle:"bold",fillColor:fill||[255,255,255]}}];
-    body.push(B("Summe umlagefähige Kosten",e2(p.uml),HIL));body.push([{content:`Vorauszahlungen (${fmt(p.vz,2)} € × 12)`,colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);
+    body.push(B("Summe umlagefähige Kosten",e2(p.uml),HIL));body.push([{content:p.vm?`Vorauszahlungen gezahlt (${fmt(p.vz,2)} € × ${fmt(12-p.vm)} Monate)`:`Vorauszahlungen (${fmt(p.vz,2)} € × 12)`,colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);
     body.push(B(p.saldo>=0?"Guthaben":"Nachzahlung",(p.saldo>=0?"+":"-")+e2(Math.abs(p.saldo))));
     doc.autoTable({startY:87,head:[["Kostenart","Gesamtkosten\n€ / Jahr","Verteilung\nnach","Gesamt-Anteile\nBasis","Anteil\nder Einheit","Betrag\n€ / Jahr"]],body,theme:"striped",
       headStyles:{fillColor:NAV,textColor:[255,255,255],fontStyle:"bold",halign:"center",valign:"middle",fontSize:8.5},styles:{fontSize:8.5,halign:"center",cellPadding:1.7,textColor:[29,36,48]},alternateRowStyles:{fillColor:[238,242,247]},
@@ -589,8 +615,16 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     let yy=doc.lastAutoTable.finalY+7;doc.setDrawColor(...NAV);doc.setLineWidth(0.6);doc.roundedRect(15,yy,180,11,2,2);
     doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(29,36,48);doc.text(p.saldo>=0?"Ihr Guthaben":"Ihre Nachzahlung",19,yy+7.3);doc.text(e2(Math.abs(p.saldo)),191,yy+7.3,{align:"right"});
     doc.setFont("helvetica","normal");doc.setFontSize(9.5);yy+=19;
-    const m=mieteNeu(p),txt=(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank:"")+".")+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${fmt(m.nv)} € (bisher ${e2(p.vz)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`);
-    const lines=doc.splitTextToSize(t(txt),180);if(m.ok&&yy+lines.length*4.2+42>285){doc.addPage();yy=20;}doc.text(lines,15,yy);
+    const V=verzInfo(o,p,v=>v);
+    if(V){if(yy+40>285){doc.addPage();yy=20;}doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...NAV);doc.text(t("Offene Mietzahlungen und Verrechnung"),15,yy);doc.setTextColor(29,36,48);
+      const Bv=v=>({content:t(v),styles:{fontStyle:"bold"}});
+      doc.autoTable({startY:yy+2,body:[...V.rows.map(r=>[t(r[0]),t(r[1])]),[Bv(V.last[0]),Bv(V.last[1])]],theme:"striped",pageBreak:"avoid",
+        styles:{fontSize:9.5,halign:"right",cellPadding:1.8,textColor:[29,36,48]},alternateRowStyles:{fillColor:[238,242,247]},columnStyles:{0:{halign:"left",cellWidth:120}},margin:{left:15,right:15}});
+      yy=doc.lastAutoTable.finalY+5;doc.setFont("helvetica","normal");
+      if(V.note){doc.setFontSize(8.5);const nl=doc.splitTextToSize(t(V.note),180);doc.text(nl,15,yy);yy+=nl.length*3.8+2;}
+      doc.setFont("helvetica","bold");doc.setFontSize(9.5);const sl=doc.splitTextToSize(t(V.sent),180);doc.text(sl,15,yy);yy+=sl.length*4.2+3;doc.setFont("helvetica","normal");}
+    const m=mieteNeu(p),txt=(V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank:"")+"."))+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${fmt(m.nv)} € (bisher ${e2(p.vz)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`);
+    const lines=doc.splitTextToSize(t(txt.trim()),180);if(m.ok&&yy+lines.length*4.2+42>285){doc.addPage();yy=20;}doc.text(lines,15,yy);
     if(m.ok){const B=v=>({content:v,styles:{fontStyle:"bold"}});
       doc.autoTable({startY:yy+lines.length*4.2+1,head:[["","bisher","ab nächstem Monat"]],
         body:[["Kaltmiete",e2(m.km),e2(m.km)],["Nebenkostenvorauszahlung",e2(p.vz),e2(m.nv)],[B("Warmmiete – Ihr Überweisungsbetrag"),B(e2(m.alt)),B(e2(m.neu))]],theme:"striped",pageBreak:"avoid",
@@ -624,12 +658,14 @@ document.addEventListener("input",e=>{const el=e.target,o=O();
   if(el.dataset.k){o[el.dataset.k]=el.value;save();if(el.dataset.k==="name")fillSel();return;}
   if(el.dataset.l==="itemsU"&&el.dataset.f==="vp"){const it=LISTS.itemsU.rows()[+el.dataset.i];it.vp=el.value===""?"":parseFloat(el.value);el.style.borderColor=(el.value===""||N(it.vp)<50||N(it.vp)>70)?"#B3261E":"";save();recalc();return;}
   if(el.dataset.um){const u=o.units.find(q=>q.id===el.dataset.um);u.mea=el.value===""?"":parseFloat(el.value);save();recalc();return;}
+  if(el.dataset.yv){const u=o.units.find(q=>q.id===el.dataset.yv),d=yu(u),v=el.value===""?"":parseFloat(el.value);d[el.dataset.f]=el.dataset.f==="vm"&&v!==""?Math.min(12,Math.max(0,v)):v;save();recalc();return;}
   if(el.dataset.yd){const u=o.units.find(q=>q.id===el.dataset.yd),d=yu(u);d.dz=d.dz||{};d.dz[el.dataset.f]=el.value===""?"":parseFloat(el.value);save();recalc();return;}
   if(el.dataset.l&&el.dataset.f==="name"){LISTS[el.dataset.l].rows()[+el.dataset.i].name=el.value;save();recalc();return;}
   if(el.dataset.l){const D=LISTS[el.dataset.l],it=D.rows()[+el.dataset.i],c=D.cols.find(c=>c.f===el.dataset.f);
     it[c.f]=c.t==="num"?(el.value===""?"":parseFloat(el.value)):c.t==="chk"?el.checked:el.value;
     if(el.dataset.l==="itemsU"&&c.f==="key")it.ks=Date.now();
-    if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz")&&Y())yu(it)[c.f]=it[c.f];
+    if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz")&&Y())yu(it)[c.f]=it[c.f];
+    if(el.dataset.l==="units"&&c.f==="verz")renderList("units");
     if(el.dataset.l==="units"&&c.f==="art"){it.nk=it.art==="Wohnung";renderList("units");}
     if(el.dataset.l==="itemsU"&&c.f==="key")renderList("itemsU");
     if(c.f==="art"&&el.dataset.l!=="units"){it.key=cat(it.art)[3];normItems();renderList("itemsU");}
