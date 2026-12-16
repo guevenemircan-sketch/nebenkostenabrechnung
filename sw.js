@@ -1,4 +1,4 @@
-const CACHE = 'nebenkosten-v4';
+const CACHE = 'nebenkosten-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon.ico',
   './jspdf.umd.min.js', './jspdf.plugin.autotable.min.js'];
 self.addEventListener('install', e => {
