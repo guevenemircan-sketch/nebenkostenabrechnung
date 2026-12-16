@@ -434,11 +434,10 @@ function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=
 function activeZ(k){return Y().items.some(it=>cat(it.art)[2]&&it.key==="verbr"&&GRP[it.art]===k);}
 const inCols=()=>{const U=Y().items.filter(it=>cat(it.art)[2]);return{Z:ZS.filter(([k])=>activeZ(k)),ME:U.some(it=>it.key==="mea"),DI:U.filter(it=>it.key==="dir")};};
 function renderIn(){const o=O(),{Z,ME,DI}=inCols();
-  if(!Z.length&&!ME&&!DI.length){$("tIn").innerHTML=`<tbody><tr><td style="text-align:left;padding:14px 10px">Für die Verteilung im Reiter 2 sind keine Angaben je Einheit nötig. Hier erscheinen Spalten, sobald eine Kostenart auf „Verbrauch“, „Miteigentumsanteil“ oder „Direkt je Einheit“ steht.</td></tr></tbody>`;return;}
   const head=`<thead><tr><th>Einheit</th>${Z.map(([k,t,sz])=>`<th>${hu(t,"Anteil %"+(sz?" · ☐ Selbstzahler":""))}</th>`).join("")}${ME?`<th>${hu("Miteigentum","Anteil")}</th>`:""}${DI.map(it=>`<th>${hu(esc(itName(it)),"€ / Jahr")}</th>`).join("")}</tr></thead>`;
   const rows=o.units.filter(u=>u.nk!==false).map(u=>{const d=yu(u);return `<tr><td>${esc(u.n||"Einheit")}${u.mieter?`<span style="display:block;font-size:11px;color:var(--mut)">${esc(u.mieter)}</span>`:""}</td>
     ${Z.map(([k,t,sz])=>{const on=u.art==="Wohnung";return `<td><span style="display:inline-flex;align-items:center;gap:6px${sz?";margin-left:20px":""}"><input type="number" data-yz="${u.id}" data-f="${k}" value="${on?((d.zm||{})[k]??""):""}" step="0.1" placeholder="–" style="width:85px"${on?"":" disabled"}>${sz?`<input type="checkbox" data-ys="${u.id}" data-f="${k}"${on&&(d.zs||{})[k]?" checked":""}${on?"":" disabled"}>`:""}</span></td>`;}).join("")}${ME?`<td><input type="number" data-um="${u.id}" value="${u.mea??""}" step="any" placeholder="–" style="width:95px"></td>`:""}${DI.map(it=>`<td><input type="number" data-yd="${u.id}" data-f="${it.id}" value="${(d.dz||{})[it.id]??""}" step="any" placeholder="–" style="width:95px"></td>`).join("")}</tr>`;}).join("");
-  $("tIn").innerHTML=head+`<tbody>${rows}<tr class="b h" id="inSum"></tr></tbody>`;}
+  $("tIn").innerHTML=head+`<tbody>${rows}${Z.length||ME||DI.length?`<tr class="b h" id="inSum"></tr>`:""}</tbody>`;}
 
 // ---------- Darstellung ----------
 let X=null;
