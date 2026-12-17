@@ -313,14 +313,16 @@
     .hbtns{gap:10px;flex:0 0 auto}
     .hbtns button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;background:var(--surface);color:var(--txt);border:1px solid var(--bd);border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
     .hbtns button:hover{background:var(--light)}
-    .hbtns #bMore{width:46px;height:42px;padding:0;justify-content:center}
+    .hbtns #bHelp{width:120px;height:44px;padding:0;justify-content:center}
+    .bar #bMore{display:inline-flex;align-items:center;justify-content:center;width:48px;height:44px;padding:0;background:var(--surface);color:var(--txt);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--shadow)}
+    .bar #bMore:hover{background:var(--light)}
     .bar{margin:18px 0 16px;gap:12px}
     .selw{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;background:var(--surface);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--shadow);color:var(--acc)}
     .selw select{border:0;background-color:transparent;height:40px;font-size:15px;font-weight:600;color:var(--txt);padding:0 6px;cursor:pointer;min-width:0}
     .selw select:focus-visible{outline:none} .selw:focus-within{outline:2px solid var(--acc);outline-offset:1px}
     .ylb{font-weight:600;font-size:15px;color:var(--txt);white-space:nowrap} .ylb::after{content:":"}
     #objSel{width:290px}
-    .hist button{width:44px;height:44px;background:var(--surface);border:1px solid var(--bd);color:var(--txt)}
+    .hist button{width:60px;height:44px;background:var(--surface);border:1px solid var(--bd);color:var(--txt)}
     .hist button:first-child{border-radius:12px 0 0 12px} .hist button:last-child{border-radius:0 12px 12px 0}
     .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow:visible;padding:2px 0 4px}
     .tabs button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px;background:var(--surface);color:var(--txt);border:1px solid var(--bd);border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow);text-align:left;min-width:0}
@@ -328,10 +330,11 @@
     .tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 26%,transparent);font-weight:700}
     .tabs .sn{width:26px;height:26px;border-radius:50%;background:var(--fill2);color:var(--mut);display:grid;place-items:center;font-size:13px;font-style:normal;font-weight:700;flex:0 0 auto}
     .tabs button.on .sn{background:var(--on-acc);color:var(--acc)}
-    .tabs button>span{flex:1;min-width:0;display:block;white-space:nowrap;overflow:hidden;line-height:1.2}
+    .tabs button>span{flex:1;min-width:0;display:block;white-space:normal;text-wrap:balance;overflow:hidden;line-height:1.2}
     .tabs .sc{width:22px;height:22px;border-radius:50%;background:var(--pos);color:var(--on-acc);display:none;place-items:center;flex:0 0 auto;font-style:normal}
     .tabs .sc .ic{width:14px;height:14px;stroke-width:3}
-    .tabs button.done:not(.on) .sc{display:grid}
+    .tabs button.done .sc{display:grid}
+    .tabs button.on .sc{background:var(--on-acc);color:var(--acc)}
     .full{padding:18px 28px 32px;margin:0}
     .panel{border:1px solid var(--bd);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
     .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
@@ -363,7 +366,6 @@
     .sb-lang{justify-content:center;padding:0}
   }
   @media (min-width:761px) and (max-width:1099px){
-    .hbtns button>span{display:none} .hbtns button,.hbtns #bHelp,.hbtns #bSet{width:42px;padding:0;justify-content:center}
     .ylb{display:none} #objSel{width:220px}
     .tabs{gap:8px} .tabs button{padding:6px 10px;gap:8px;font-size:13px}
     .full{padding:16px 20px 28px} header{padding:20px 20px 0}
@@ -545,7 +547,7 @@
   <label class="sb-lang" data-i18n-t="language"><span class="fl" id="langFlag"></span><span class="ln" id="langName">Deutsch</span><i data-ic="chev" class="chev"></i><select id="langSel" data-i18n-a="language"><option value="de">Deutsch</option><option value="en">English</option><option value="tr">Türkçe</option></select></label>
 </aside>
 <header>
-  <div class="hrow"><span class="htile" id="hTile"></span><span class="hlogo"><i data-ic="home"></i></span><div class="htl"><h1 data-i18n="app">Nebenkostenabrechnung</h1><p id="hSub"></p></div><div class="hbtns"><button id="bHelp" type="button" data-i18n-t="t_help" title="Anleitung zu dieser Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg><span data-i18n="help">Anleitung</span></button><button id="bSet" type="button" aria-keyshortcuts="Control+Comma" data-i18n-t="settings" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="settings">Einstellungen</span></button><button id="bMore" aria-haspopup="menu" aria-expanded="false" data-i18n-a="more" data-i18n-t="more" aria-label="Weitere Aktionen" title="Weitere Aktionen"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></div>
+  <div class="hrow"><span class="htile" id="hTile"></span><span class="hlogo"><i data-ic="home"></i></span><div class="htl"><h1 data-i18n="app">Nebenkostenabrechnung</h1><p id="hSub"></p></div><div class="hbtns"><button id="bHelp" type="button" data-i18n-t="t_help" title="Anleitung zu dieser Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg><span data-i18n="help">Anleitung</span></button><button id="bMore" aria-haspopup="menu" aria-expanded="false" data-i18n-a="more" data-i18n-t="more" aria-label="Weitere Aktionen" title="Weitere Aktionen"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></div>
   <div class="bar">
     <label class="selw so"><i data-ic="bld"></i><select id="objSel" data-i18n-t="obj" title="Objekt"></select></label>
     <button id="bNeu" data-i18n="b_new">+ Objekt</button><button id="bRen" data-i18n="b_ren">Umbenennen</button><button id="bDel" data-i18n="b_del">Löschen</button>
@@ -587,8 +589,8 @@
 
 <section class="tab" id="tab-kosten"><div class="full">
   <div class="kpis" id="kKpis"></div>
-  <div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><h2 data-i18n="h_costs">Umlagefähige Kosten</h2><div class="pr"><button class="add" data-add="itemsU" data-i18n="add_cost">+ Kostenart</button></div></div><table id="lU"></table>
-    <div class="row"><button id="bGrpAdd" data-i18n="add_grp">+ Kostengruppe</button><span id="sumU" style="margin-left:auto;font-weight:700"></span></div>
+  <div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><h2 data-i18n="h_costs">Umlagefähige Kosten</h2></div><table id="lU"></table>
+    <div class="row"><button data-add="itemsU" data-i18n="add_cost">+ Kostenart</button><button id="bGrpAdd" data-i18n="add_grp">+ Kostengruppe</button><span id="sumU" style="margin-left:auto;font-weight:700"></span></div>
     <p class="note info" data-i18n="note_costs"></p></div>
 </div></section>
 
@@ -750,8 +752,12 @@ const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAMAAAAJixmgAA
 const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17"/><path d="M18.5 6v13.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6"/><path d="M8.5 6V4.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V6"/><path d="M10 11v6M14 11v6"/></svg>';
 const hu=(t,u)=>`${t}<span class="hu">${u}</span>`;
 const IC={"home": "<path d=\"M3 11.5 12 4l9 7.5\"/><path d=\"M5.5 10v10h13V10\"/><path d=\"M10 20v-5.5h4V20\"/>", "bld": "<path d=\"M4.5 21V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21\"/><path d=\"M14.5 9.5h4a1 1 0 0 1 1 1V21\"/><path d=\"M3 21h18\"/><path d=\"M8 7.5h3M8 11h3M8 14.5h3M17 13.5v.01M17 17v.01\"/>", "coins": "<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"2.7\"/><path d=\"M5 6v4c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6\"/><path d=\"M5 10v4c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-4\"/><path d=\"M5 14v4c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-4\"/>", "layers": "<path d=\"m12 3.5 9 4.8-9 4.8-9-4.8z\"/><path d=\"m3 12.3 9 4.8 9-4.8\"/><path d=\"m3 16.3 9 4.8 9-4.8\"/>", "doc": "<path d=\"M6.5 3h7.5l4 4v14H6.5z\"/><path d=\"M14 3v4h4\"/><path d=\"M9.5 12h6M9.5 15.5h6\"/>", "chart": "<path d=\"M4 20.5h16\"/><path d=\"M7 17v-4M11 17V8.5M15 17v-6M19 17V5\"/>", "pie": "<path d=\"M11 4a8.5 8.5 0 1 0 9 9h-9z\"/><path d=\"M14 2.8a8.5 8.5 0 0 1 7.2 7.2H14z\"/>", "cal": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19.5c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5\"/><circle cx=\"16.8\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.3c2.4.1 4.1 1.7 4.8 4.7\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M5 20c1-3.8 3.8-5.8 7-5.8s6 2 7 5.8\"/>", "area": "<path d=\"M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5\"/>", "euro": "<path d=\"M17.5 6.8A6.8 6.8 0 1 0 17.5 17.2\"/><path d=\"M4.5 10.5h8.5M4.5 13.5h8.5\"/>", "scale": "<path d=\"M12 3.5v17M7.5 20.5h9M5 7h14\"/><path d=\"M5 7 2.5 13a2.6 2.6 0 0 0 5 0z\"/><path d=\"M19 7l-2.5 6a2.6 2.6 0 0 0 5 0z\"/>", "flame": "<path d=\"M12 21c-3.8 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.6-8.3.4 1.9 1.4 3 2.4 3.6.3-2.8 1.6-5.2 3.7-7.1-.2 3.1 3.3 5.4 3.3 11.1 0 4.2-2.7 6.9-6.5 6.9z\"/>", "pin": "<path d=\"M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/>", "bank": "<path d=\"M3 9.5 12 4l9 5.5z\"/><path d=\"M4 20.5h16M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5\"/>", "copy": "<rect x=\"8.5\" y=\"8.5\" width=\"11.5\" height=\"11.5\" rx=\"2\"/><path d=\"M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.5M12 7.6v.2\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "eye": "<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "down": "<path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5\"/><path d=\"M4.5 19.5h15\"/>", "up": "<path d=\"M12 15V4M7.5 8.5 12 4l4.5 4.5\"/><path d=\"M4.5 19.5h15\"/>", "drop": "<path d=\"M12 3.5s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z\"/>", "rad": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7.5 6v12M12 6v12M16.5 6v12M5 20.5v-2.5M19 20.5v-2.5\"/>", "shield": "<path d=\"M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.4 6.4a2.1 2.1 0 0 1-3-3l6.4-6.4a6 6 0 0 1 7.9-7.9z\"/>", "broom": "<path d=\"M19.5 3.5 12 11\"/><path d=\"M8.6 10.4 13.6 15.4\"/><path d=\"M8.6 10.4C5.4 11 3.6 14 3 20.5c6.5-.6 9.5-2.4 10.6-5.1\"/><path d=\"M6.5 17.5 9 15\"/>", "tag": "<path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z\"/><circle cx=\"8\" cy=\"8\" r=\"1.3\"/>", "car": "<path d=\"M4 16v-4l2.2-5.2A1.5 1.5 0 0 1 7.6 6h8.8a1.5 1.5 0 0 1 1.4.8L20 12v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z\"/><path d=\"M4 12h16M6.5 17v2M17.5 17v2\"/><path d=\"M7.5 14.5v.01M16.5 14.5v.01\"/>", "park": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"/><path d=\"M9.5 17V7.5H13a3 3 0 0 1 0 6H9.5\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/>", "alert": "<path d=\"M12 4 2.8 19.5h18.4z\"/><path d=\"M12 10v4.5M12 17v.01\"/>", "chev": "<path d=\"m6 9 6 6 6-6\"/>", "list": "<path d=\"M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5v.01M4.5 12v.01M4.5 17.5v.01\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12v.01\"/>"};
+IC.tools='<path d="M8.6 3.6a3.6 3.6 0 0 0-4.9 4.9l2.2-.2.3-1.9 1.9-.3z"/><path d="M6.1 8.3 15.4 17.6"/><path d="M15.4 17.6a1.9 1.9 0 1 0 2.7-2.7L8.8 5.6"/><path d="M20.5 3.5l-1.2 2.6-1.4.2-6.4 6.4"/><path d="M9.6 14.4 6 18l-1.1 2.1-1.2-1.2L5.8 17.8l3.6-3.6"/>';
 const ic=(k,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.tag}</svg>`;
 const UIC=a=>a==="Garage"?"car":a==="Stellplatz"?"park":"home",GIC={stadt:"bld",vers:"drop",versich:"shield",tech:"wrench",dienst:"broom",sonst:"tag",eigen:"tag"};
+const gIcoN=n=>{n=String(n||"").toLowerCase();return /heiz|wärme|warmwasser|heating|ısınma|isinma/.test(n)?"flame":/grundbesitz|abgabe|steuer|gemeinde|kommun|property|municipal|belediye|emlak/.test(n)?"bld":/versorg|wasser|strom|energie|utilit|water|power|altyap|\bsu\b|elektri/.test(n)?"drop":/versich|insur|sigorta/.test(n)?"shield":/techn|wartung|reparatur|instand|maint|repair|teknik|bakım|bakim/.test(n)?"tools":/dienst|reinig|garten|hausmeister|service|clean|garden|hizmet|temizl|bahçe/.test(n)?"broom":"";};
+const gIco=id=>{const g=((Y()||{}).groups||[]).find(x=>x.id===id),k=g?gIcoN(g.n)||gIcoN(grpDisp(g.n||"")):"";return k||GIC[id]||"tag";};
+const updGi=el=>{const gi=el.parentNode&&el.parentNode.querySelector(".gi");if(gi)gi.innerHTML=ic(gIcoN(el.value)||GIC[el.dataset.g]||"tag");};
 const TAB_IC={objekt:"bld",kosten:"coins",angaben:"layers",abr:"doc",ausw:"chart"},UCOL=new Set(),GCOL=new Set();
 const LNAME={de:"Deutsch",en:"English",tr:"Türkçe"},FLAG={de:'<svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></svg>',
   en:'<svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
@@ -818,7 +824,8 @@ function histCommit(s){const k=HK;HK=null;if(HIST.busy)return;if(HIST.cur===null
 function histGo(d){const from=d<0?HIST.u:HIST.r,to=d<0?HIST.r:HIST.u;if(!from.length)return;to.push(HIST.cur);HIST.cur=from.pop();HIST.k=null;
   DB=JSON.parse(HIST.cur);try{localStorage.setItem(LS,HIST.cur);}catch(e){}HIST.busy=true;try{load();}finally{HIST.busy=false;}updHist();}
 function updHist(){const u=$("bUndo"),r=$("bRedo");if(!u)return;u.disabled=!HIST.u.length;r.disabled=!HIST.r.length;$("hist").classList.toggle("off",!HIST.u.length&&!HIST.r.length);}
-function placeHist(){const h=$("hist");if(!h)return;if(MOB()){if(h.parentNode!==document.body)document.body.appendChild(h);h.classList.add("m");}else{h.classList.remove("m");document.querySelector("header .bar").appendChild(h);}}
+function placeHist(){const h=$("hist");if(!h)return;if(MOB()){if(h.parentNode!==document.body)document.body.appendChild(h);h.classList.add("m");}else{h.classList.remove("m");document.querySelector("header .bar").appendChild(h);}placeMore();}
+function placeMore(){const m=$("bMore");if(!m)return;if(MOB()){if(m.parentNode.className!=="hbtns")$("bHelp").after(m);}else{const y=document.querySelector("header .sy");if(y.nextElementSibling!==m)y.after(m);}}
 const O=()=>DB.objs[DB.cur],Y=()=>{const o=O();return o.years[o.curYear];};
 const yu=(u)=>{const y=Y();y.u[u.id]=y.u[u.id]||{pers:u.pers,vz:u.vz,zm:{},zs:{}};return y.u[u.id];};
 const STDG=["stadt","vers","versich","tech","dienst","sonst"],EXTRA_COL=["#D64545","#5C6BC0","#6D8F2E","#A0522D","#C2185B","#7FA3CF","#3E7CB1","#B5651D"];
@@ -892,7 +899,7 @@ function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th${c.mi?` data-mi="${c.mi}"`:""}>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;if(L==="units")updObjCard();}
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
   y.groups.forEach(g=>{const its=arr.map((it,i)=>[it,i]).filter(([it])=>it.g===g.id&&cat(it.art)[2]);
-    body+=`<tr class="grp" data-g="${g.id}"><td colspan="${nc}"><div class="gh"><span class="hdl" title="${T("t_dragg")}">⠿</span><button type="button" class="gtog" data-gtog="${g.id}" aria-expanded="${!GCOL.has(g.id)}" title="${T("t_coll")}" aria-label="${T("t_coll")}">${ic("chev")}</button><span class="gi">${ic(GIC[g.id]||"tag")}</span><input type="text" class="cb gcb" data-cb="grp" data-g="${g.id}" value="${esc(grpDisp(g.n||""))}" placeholder="${T("ph_grp")}" autocomplete="off"><span class="gsum" id="gs-${g.id}"></span>${its.length?"":`<button class="del" data-gdel="${g.id}" title="${T("t_gdel")}" aria-label="${T("t_gdel")}">${TRASH}</button>`}</div></td></tr>`;
+    body+=`<tr class="grp" data-g="${g.id}"><td colspan="${nc}"><div class="gh"><span class="hdl" title="${T("t_dragg")}">⠿</span><button type="button" class="gtog" data-gtog="${g.id}" aria-expanded="${!GCOL.has(g.id)}" title="${T("t_coll")}" aria-label="${T("t_coll")}">${ic("chev")}</button><span class="gi">${ic(gIco(g.id))}</span><input type="text" class="cb gcb" data-cb="grp" data-g="${g.id}" value="${esc(grpDisp(g.n||""))}" placeholder="${T("ph_grp")}" autocomplete="off"><span class="gsum" id="gs-${g.id}"></span>${its.length?"":`<button class="del" data-gdel="${g.id}" title="${T("t_gdel")}" aria-label="${T("t_gdel")}">${TRASH}</button>`}</div></td></tr>`;
     body+=its.map(([it,i])=>`<tr data-it="${it.id}" data-ig="${g.id}"${GCOL.has(g.id)?' class="gx"':""}>${D.cols.map(c=>`<td>${cell("itemsU",i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="itemsU" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>`).join("");});
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th${c.mi?` data-mi="${c.mi}"`:""}>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 const focusIt=id=>{const e=document.querySelector(`#lU tr[data-it="${id}"] input.cb`);if(e)e.focus();};
@@ -906,12 +913,12 @@ function cbOpen(el,filter){CB.el=el;CB.last=el;const q=(filter||"").trim().toLow
 function cbClose(){$("cbx").hidden=true;CB.el=null;}
 window.addEventListener("resize",()=>cbClose());
 function cbPick(k){const el=CB.el||CB.last,o=CB.opts[k];if(!el||!o)return;const y=Y();
-  if(el.dataset.cb==="grp"){const g=y.groups.find(g=>g.id===el.dataset.g);if(g)g.n=o.v;el.value=o.v?o.l:"";cbClose();save();recalc();return;}
+  if(el.dataset.cb==="grp"){const g=y.groups.find(g=>g.id===el.dataset.g);if(g)g.n=o.v;el.value=o.v?o.l:"";updGi(el);cbClose();save();recalc();return;}
   const it=y.items[+el.dataset.i];if(!it)return;
   if(!o.v){it.art="eigen";it.name="";el.value="";cbClose();save();renderIn();recalc();return;}
   it.art=o.v;delete it.name;it.key=cat(o.v)[3];cbClose();save();renderList("itemsU");renderIn();recalc();}
 function cbType(el){const y=Y(),v=el.value;
-  if(el.dataset.cb==="grp"){const g=y.groups.find(g=>g.id===el.dataset.g);if(g)g.n=v;}
+  if(el.dataset.cb==="grp"){const g=y.groups.find(g=>g.id===el.dataset.g);if(g)g.n=v;updGi(el);}
   else{const it=y.items[+el.dataset.i],m=NK_CAT.find(c=>c[2]&&c[0]!=="eigen"&&[c[1],catName(c[0])].some(n=>n.toLowerCase()===v.trim().toLowerCase()));if(!it)return;
     if(m){if(it.art!==m[0]){it.art=m[0];it.key=cat(m[0])[3];const sl=el.closest("tr").querySelector('select[data-f="key"]');if(sl)sl.value=it.key;}delete it.name;}else{it.art="eigen";it.name=v;}renderIn();}
   save();recalc();cbOpen(el,v);}
@@ -1007,7 +1014,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   renderInInfo();
   // Häkchen an den Schritt-Reitern: was ist schon vollständig?
   {const C=inCols(),s1=!!String(o.name||"").trim()&&o.units.length>0,s2=y.items.some(it=>ib(it,x)>0),zz=k=>sum(x.P.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));
-   const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?sum(x.P.map(p=>N(p.dz[c.it.id])))>0:true),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3};
+   const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?sum(x.P.map(p=>N(p.dz[c.it.id])))>0:true),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3,ausw:s1&&s2&&s3};
    document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.classList.toggle("done",!!D[b.dataset.tab]));}
   // Einzelabrechnung
   const ds=$("detSel"),cur=ds.value;ds.innerHTML=x.P.map(p=>`<option value="${p.id}">${esc(p.n)}${p.mieter?" – "+esc(p.mieter):""}</option>`).join("");if(cur&&x.P.some(p=>p.id===cur))ds.value=cur;
@@ -1015,7 +1022,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   if(p)$("tDet").innerHTML=detHtml(x,p);
   dash(x);vorjahr(x);}
 function detHtml(x,p){const rows=x.res.filter(r=>r.uml).map(r=>{const l=p.lines.find(q=>q.r===r);
-    return `<tr><td><span class="ri">${ic(GIC[r.it.g]||"tag")}</span>${esc(itName(r.it)+subTxt(r))}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</td><td>${eur(r.b,2)}</td><td>${kn(l?l.key:r.key)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
+    return `<tr><td><span class="ri">${ic(gIco(r.it.g))}</span>${esc(itName(r.it)+subTxt(r))}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</td><td>${eur(r.b,2)}</td><td>${kn(l?l.key:r.key)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
   return `<thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_gk"),T("u_eurY"))}</th><th>${hu(T("c_key"),T("u_by"))}</th><th>${hu(T("c_ga"),T("u_basis"))}</th><th>${hu(T("c_ant"),T("u_ofunit"))}</th><th>${hu(T("c_betrag"),T("u_eurY"))}</th></tr></thead><tbody>${rows}
     <tr class="b h"><td>${T("d_sumU")}</td><td></td><td></td><td></td><td></td><td>${eur(p.uml,2)}</td></tr>
     <tr><td>${p.vm?T("d_vzp",{vz:eur(p.vz,2),n:fmt(12-p.vm)}):T("d_vz",{vz:eur(p.vz,2)})}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
