@@ -910,7 +910,7 @@ function cbOpts(el){if(el.dataset.cb==="grp")return[{v:"",l:T("emp")},...STDG.ma
 function cbOpen(el,filter){CB.el=el;CB.last=el;const q=(filter||"").trim().toLowerCase();CB.opts=cbOpts(el).filter((o,k)=>!k||!q||o.l.toLowerCase().includes(q));CB.hi=-1;
   let h="",g=null;CB.opts.forEach((o,k)=>{if(o.g&&o.g!==g){h+=`<div class="og">${esc(o.g)}</div>`;g=o.g;}h+=`<div class="op${k?"":" emp"}" data-o="${k}">${esc(o.l)}</div>`;});
   const p=$("cbx"),r=el.getBoundingClientRect();p.innerHTML=h;p.style.left=(r.left+scrollX)+"px";p.style.top=(r.bottom+scrollY+3)+"px";p.style.minWidth=Math.max(r.width,260)+"px";p.hidden=false;}
-function cbClose(){$("cbx").hidden=true;CB.el=null;}
+function cbClose(){const p=$("cbx");if(p)p.hidden=true;CB.el=null;}
 window.addEventListener("resize",()=>cbClose());
 function cbPick(k){const el=CB.el||CB.last,o=CB.opts[k];if(!el||!o)return;const y=Y();
   if(el.dataset.cb==="grp"){const g=y.groups.find(g=>g.id===el.dataset.g);if(g)g.n=o.v;el.value=o.v?o.l:"";updGi(el);cbClose();save();recalc();return;}
