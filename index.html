@@ -234,7 +234,8 @@
   .cpw{display:flex;align-items:center;gap:6px} .cpw input{flex:1;min-width:0}
   .ri{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent);margin-right:10px;vertical-align:middle;flex:0 0 auto}
   .ri .ic{width:17px;height:17px}
-  .ri.big{width:40px;height:40px;border-radius:11px} .ri.big .ic{width:22px;height:22px}
+  .ri.big{width:40px;height:40px;border-radius:11px}
+  .dnw{display:flex;align-items:center} .ri.big .ic{width:22px;height:22px}
   .ri.m-only,.ucol.m-only{display:none}
   .pic{display:inline-flex;color:var(--mut);margin-right:6px;vertical-align:middle} .pic .ic{width:17px;height:17px}
   .thi{display:inline-flex;vertical-align:-4px;margin-right:6px} .thi .ic{width:18px;height:18px}
@@ -1022,7 +1023,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   if(p)$("tDet").innerHTML=detHtml(x,p);
   dash(x);vorjahr(x);}
 function detHtml(x,p){const rows=x.res.filter(r=>r.uml).map(r=>{const l=p.lines.find(q=>q.r===r);
-    return `<tr><td><span class="ri">${ic(gIco(r.it.g))}</span>${esc(itName(r.it)+subTxt(r))}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</td><td>${eur(r.b,2)}</td><td>${kn(l?l.key:r.key)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
+    return `<tr><td><span class="dnw"><span class="ri">${ic(gIco(r.it.g))}</span><span>${esc(itName(r.it)+subTxt(r)).replace(/ %/g,"\u00A0%")}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</span></span></td><td>${eur(r.b,2)}</td><td>${kn(l?l.key:r.key)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
   return `<thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_gk"),T("u_eurY"))}</th><th>${hu(T("c_key"),T("u_by"))}</th><th>${hu(T("c_ga"),T("u_basis"))}</th><th>${hu(T("c_ant"),T("u_ofunit"))}</th><th>${hu(T("c_betrag"),T("u_eurY"))}</th></tr></thead><tbody>${rows}
     <tr class="b h"><td>${T("d_sumU")}</td><td></td><td></td><td></td><td></td><td>${eur(p.uml,2)}</td></tr>
     <tr><td>${p.vm?T("d_vzp",{vz:eur(p.vz,2),n:fmt(12-p.vm)}):T("d_vz",{vz:eur(p.vz,2)})}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
@@ -1080,7 +1081,7 @@ function vorjahr(x){const o=O(),pj=String(N(o.curYear)-1),py=o.years[pj];
 const heroSub=(p,V)=>V?"Nebenkosten und offene Mietzahlungen verrechnet":p.saldo>=0?"Wird Ihnen erstattet":"Bitte innerhalb von 30 Tagen überweisen";
 const infoRows=(p,dt,y)=>[["Datum",dt],["Abrechnungsjahr",y],["Einheit",p.n],["Wohnfläche",fmt(p.fl)+" m²"],...(p.wo?[["Personen",fmt(p.pers)]]:[])];
 const retLine=o=>[o.vermieter,o.vermAdr].map(v=>(v||"").trim()).filter(Boolean).join(" · ");
-const closeTxt=(o,p,V,m)=>((V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank:"")+"."))+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${eur(m.nv,0)} (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`)).trim();
+const closeTxt=(o,p,V,m)=>((V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank.replace(/ /g,"\u00A0"):"")+"."))+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${eur(m.nv,0)} (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer Kaltmiete.`)).trim();
 // Brief nach DIN 5008 (Form B, Fensterkuvert): Briefkopf mit Logo, Anschrift, Infoblock, Ergebnis vorn, Fußzeile
 function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toLocaleDateString("de-DE"),ret=retLine(o);
   const foot=[ret,o.bank?"Bankverbindung: "+o.bank:""].filter(Boolean).map(esc).join("<br>");
@@ -1107,7 +1108,7 @@ const verzInfo=(o,p,E)=>{if(!p.verz||!(p.rueck>0||p.vzOff>0))return null;const S
   if(p.vr>0)rows.push(["Weiterer Mietrückstand",S(-p.vr)]);
   const last=[tot<0?"Insgesamt von Ihnen zu zahlen":"Insgesamt zu Ihren Gunsten",fmt(Math.abs(tot),2)+" €"];
   const note=p.vzOff>0?`Die ${fmt(p.vm)} nicht gezahlten Nebenkostenvorauszahlungen (${fmt(p.vm)} × ${fmt(p.vz,2)} € = ${fmt(p.vzOff,2)} €) sind in der Abrechnung bereits berücksichtigt: Angerechnet wurden nur die tatsächlich gezahlten Vorauszahlungen.`:"";
-  const sent=tot<0?`Bitte überweisen Sie insgesamt ${fmt(-tot,2)} € innerhalb von 14 Tagen${o.bank?" auf folgendes Konto: "+E(o.bank):""}.`
+  const sent=tot<0?`Bitte überweisen Sie insgesamt ${fmt(-tot,2)} € innerhalb von 14 Tagen${o.bank?" auf folgendes Konto: "+E(o.bank).replace(/ /g,"\u00A0"):""}.`
     :p.saldo>0&&p.rueck>0?`Ihr Guthaben wird mit dem offenen Mietrückstand verrechnet. `+(tot>0?`Den verbleibenden Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`:"Damit ist alles ausgeglichen."):`Den Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`;
   return{rows,last,note,sent};};
 const empfAdr=o=>[o.strasse,o.ort].map(v=>(v||"").trim()).filter(Boolean).join(", ");
