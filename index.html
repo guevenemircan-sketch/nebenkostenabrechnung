@@ -352,7 +352,7 @@
     .cpy:hover{color:var(--acc);background:var(--surface)}
     td input[type=number],td input[type=text],td select{height:34px;border-radius:8px}
     #lUnits td{white-space:nowrap;padding:6px 5px} #lUnits th{padding:10px 5px}
-    #lUnits th{font-size:12px} #lUnits input[type=number]{width:64px!important} #lUnits td select[data-f=art]{width:106px!important} #lUnits td select[data-f=n]{width:124px!important} #lUnits input[data-f=mieter]{width:140px!important}
+    #lUnits th{font-size:12px} #lUnits input[type=number]{width:64px!important} #lUnits td select[data-f=art]{width:134px!important} #lUnits td select[data-f=n]{width:124px!important} #lUnits input[data-f=mieter]{width:140px!important}
     #lUnits .ri.d-only{margin-right:6px}
     #lU td,#lU th{padding-left:5px;padding-right:5px} #lU .cbw input.cb{width:240px!important} #lU td>select[data-f=key]{width:140px!important} #lU .calc{min-width:82px} #lU input[type=number]:not(.vp){width:80px!important}
     .hdl{vertical-align:middle}
@@ -531,7 +531,7 @@
   }
 </style>
 <script>(function(){var u={};try{u=JSON.parse(localStorage.getItem("nk-ui-v1"))||{}}catch(e){}var d=document.documentElement,m=u.mode||"auto";d.setAttribute("data-theme",/^(petrol|plum|bordeaux|bronze)$/.test(u.theme)?u.theme:"marine");d.setAttribute("data-mode",m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");})();</script>
-<style>.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}.gchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc);font-weight:600;font-size:14px;line-height:1.3}.gchip .ic{width:18px;height:18px;flex:0 0 auto}</style>
+<style>.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}.gchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc);font-weight:600;font-size:14px;line-height:1.3}.gchip .ic{width:18px;height:18px;flex:0 0 auto}#lUnits input:disabled{opacity:.45;cursor:not-allowed}</style>
 </head>
 <body>
 <aside id="side">
@@ -680,12 +680,12 @@ de:{app_sb:"Nebenkosten\u00adabrechnung",app:"Nebenkostenabrechnung",st1:"Objekt
  h_dist:"Verteilung je Einheit",h_det:"Einzelabrechnung",h_print:"Abrechnung speichern",p_all:"Alle Einzelabrechnungen drucken / als PDF",p_one:"Nur die oben gewählte Einheit drucken",pdf_all:"Alle als PDF speichern",pdf_one:"Gewählte Einheit als PDF speichern",p_date:"Datum der Abrechnung",p_dateph:"TT.MM.JJJJ",note_print:"Je Einheit eine Seite mit Kostenaufstellung, Vorauszahlungen, Ergebnis und Vorschlag für die neue Vorauszahlung. „Als PDF speichern“ legt die Datei am PC im Download-Ordner ab; auf dem Handy öffnet sich das Teilen-Menü (z. B. „In Dateien sichern“ oder Mail).",
  h_donut:"Kreisdiagramm nach Kostenstellen",h_bytype:"Kosten nach Kostenart",h_byunit:"Kosten je Einheit",h_vj:"Vergleich mit dem Vorjahr",
  c_art:"Art",c_unit:"Einheit",u_pos:"Lage / Nr.",c_tenant:"Mieter",u_name:"Name",c_area:"Fläche",c_mea:"Miteigentum",u_share:"Anteil",c_pers:"Personen",u_hh:"im Haushalt",c_km:"Kaltmiete",u_eurM:"€ / Monat",c_vz:"Vorauszahlung",c_nk:"Nebenkosten",u_part:"beteiligt",c_verz:"Mietverzug",u_open:"offen",
- c_cost:"Kostenart",c_costs:"Kosten",u_eurY:"€ / Jahr",c_key:"Verteilung",u_by:"nach",c_m2:"Je m²",c_ant:"Anteil",u_count:"Anzahl",c_uml:"Umlagefähig",c_res:"Ergebnis",u_res:"Guthaben + / Nachzahlung −",c_nv:"Neue Vorauszahlung",c_gk:"Gesamtkosten",c_ga:"Gesamt-Anteile",u_basis:"Basis",u_ofunit:"der Einheit",c_betrag:"Betrag",c_chg:"Veränderung",
- a_Wohnung:"Wohnung",a_Garage:"Garage",a_Stellplatz:"Stellplatz",choose:"– wählen –",g_flats:"Wohnungen",g_gar:"Garagen",g_park:"Stellplätze",g_own:"Eigene Angabe",
+ c_cost:"Kostenart",c_costs:"Kosten",u_eurY:"€ / Jahr",c_key:"Verteilung",u_by:"nach",c_m2:"Je m²",c_we1:"Je Einheit",c_ant:"Anteil",u_count:"Anzahl",c_uml:"Umlagefähig",c_res:"Ergebnis",u_res:"Guthaben + / Nachzahlung −",c_nv:"Neue Vorauszahlung",c_gk:"Gesamtkosten",c_ga:"Gesamt-Anteile",u_basis:"Basis",u_ofunit:"der Einheit",c_betrag:"Betrag",c_chg:"Veränderung",
+ a_Wohnung:"Wohnung",a_Garage:"Garage",a_Stellplatz:"Stellplatz",a_TG:"TG-Stellplatz",g_tg:"TG-Stellplätze",choose:"– wählen –",g_flats:"Wohnungen",g_gar:"Garagen",g_park:"Stellplätze",g_own:"Eigene Angabe",
  t_dirsum:"Summe der Beträge je Einheit aus Reiter 3",t_vp:"Verbrauchsanteil laut Heizkostenverordnung: 50 bis 70 %, Rest nach Fläche",t_dragc:"Ziehen, um die Kostenart zu verschieben",ph_cost:"Kostenart wählen oder eintragen",t_dragu:"Gedrückt halten und ziehen, um die Einheit zu verschieben",remove:"Entfernen",t_dragg:"Ziehen, um die Gruppe zu verschieben",ph_grp:"Kostengruppe wählen oder eintragen",t_gdel:"Leere Gruppe entfernen",
  vz_t:"Mietverzug {y}",vz_m:"Monate ohne Zahlung",vz_r:"Weiterer Rückstand €",vz_s:"Offen: Kaltmiete {km} · Vorauszahlung {vz}{vr} · zusammen {t}",vz_sr:" · weiterer Rückstand {v}",vz_hint:"Anzahl der Monate ohne Zahlung eintragen",
  emp:"– Leeres Feld · selbst eintragen –",sugg:"Vorschläge",ownCost:"Eigene Kostenart",in_share:"Anteil %",in_self:" · ☐ Selbstzahler",z_wasser:"Wasser",z_gas:"Heizkosten",sum:"Summe",should100:"sollte 100 % sein",meaSum:"Summe Miteigentumsanteile: {v}",perY:"/ Jahr",perM:"/ Monat",sumY:"Summe: {v} / Jahr",
- k_umlY:"Umlagefähig pro Jahr",k_umlM2:"Umlagefähig je m²",k_vz:"Vorauszahlungen",k_perYear:"pro Jahr",k_res:"Ergebnis aller Einheiten",k_cred:"Guthaben gesamt",k_due:"Nachzahlung gesamt",k_arr:"Mietrückstände",k_umlTot:"Umlagefähig gesamt",k_m2w:"Je m² Wohnfläche",k_avg:"Ø je Wohnung",k_big:"Größter Posten",k_topic:"Größte Kostengruppe",
+ k_umlY:"Umlagefähig pro Jahr",k_umlWe:"Umlagefähig je Einheit",t_garoff:"Bei Garagen und Stellplätzen nicht nötig",k_umlM2:"Umlagefähig je m²",k_vz:"Vorauszahlungen",k_perYear:"pro Jahr",k_res:"Ergebnis aller Einheiten",k_cred:"Guthaben gesamt",k_due:"Nachzahlung gesamt",k_arr:"Mietrückstände",k_umlTot:"Umlagefähig gesamt",k_m2w:"Je m² Wohnfläche",k_avg:"Ø je Wohnung",k_big:"Größter Posten",k_topic:"Größte Kostengruppe",
  d_sumU:"Summe umlagefähige Kosten",d_vzp:"Vorauszahlungen gezahlt ({vz} × {n} Monate)",d_vz:"Vorauszahlungen ({vz} × 12)",cred:"Guthaben",due:"Nachzahlung",
  n_pers:"Personen fehlen – nach Einheiten verteilt",n_mea:"Miteigentumsanteile fehlen – nach Fläche verteilt",n_nom:"kein Zähler zugeordnet – nach Fläche verteilt",n_nsp:"kein Verbrauchsanteil eingetragen – nach Personen verteilt",n_nsw:"kein Verbrauchsanteil eingetragen – nach Fläche verteilt",sub_v:"Verbrauchskosten {p}",sub_g:"Grundkosten {p}",
  noCosts:"Keine Kosten eingetragen.",noName:"Ohne Namen",noVj:"Kein Vorjahr {y} angelegt.",sumUml:"Summe umlagefähig",
@@ -705,12 +705,12 @@ en:{app_sb:"Service Charge Statement",app:"Service Charge Statement",st1:"Proper
  note_print:"One page per unit with cost breakdown, advance payments, result and a proposal for the new advance payment. “Save as PDF” stores the file in the Downloads folder on a PC; on a phone the share menu opens (e.g. “Save to Files” or mail). Statements for tenants are always created in German.",
  h_donut:"Pie chart by cost centre",h_bytype:"Costs by cost type",h_byunit:"Costs per unit",h_vj:"Comparison with the previous year",
  c_art:"Type",c_unit:"Unit",u_pos:"Location / no.",c_tenant:"Tenant",u_name:"Name",c_area:"Area",c_mea:"Co-ownership",u_share:"Share",c_pers:"Persons",u_hh:"in household",c_km:"Base rent",u_eurM:"€ / month",c_vz:"Advance payment",c_nk:"Service charges",u_part:"included",c_verz:"Rent arrears",u_open:"outstanding",
- c_cost:"Cost type",c_costs:"Costs",u_eurY:"€ / year",c_key:"Distribution",u_by:"by",c_m2:"Per m²",c_ant:"Share",u_count:"Number",c_uml:"Allocable",c_res:"Result",u_res:"Credit + / balance due −",c_nv:"New advance payment",c_gk:"Total costs",c_ga:"Total shares",u_basis:"Basis",u_ofunit:"of the unit",c_betrag:"Amount",c_chg:"Change",
- a_Wohnung:"Flat",a_Garage:"Garage",a_Stellplatz:"Parking space",choose:"– choose –",g_flats:"Flats",g_gar:"Garages",g_park:"Parking spaces",g_own:"Custom entry",
+ c_cost:"Cost type",c_costs:"Costs",u_eurY:"€ / year",c_key:"Distribution",u_by:"by",c_m2:"Per m²",c_we1:"Per unit",c_ant:"Share",u_count:"Number",c_uml:"Allocable",c_res:"Result",u_res:"Credit + / balance due −",c_nv:"New advance payment",c_gk:"Total costs",c_ga:"Total shares",u_basis:"Basis",u_ofunit:"of the unit",c_betrag:"Amount",c_chg:"Change",
+ a_Wohnung:"Flat",a_Garage:"Garage",a_Stellplatz:"Parking space",a_TG:"Underground",g_tg:"Underground spaces",choose:"– choose –",g_flats:"Flats",g_gar:"Garages",g_park:"Parking spaces",g_own:"Custom entry",
  t_dirsum:"Total of the amounts per unit from tab 3",t_vp:"Consumption share under the Heating Costs Ordinance: 50 to 70 %, rest by area",t_dragc:"Drag to move the cost type",ph_cost:"Choose or enter a cost type",t_dragu:"Press and hold, then drag to move the unit",remove:"Remove",t_dragg:"Drag to move the group",ph_grp:"Choose or enter a cost group",t_gdel:"Remove empty group",
  vz_t:"Rent arrears {y}",vz_m:"Months without payment",vz_r:"Other arrears €",vz_s:"Outstanding: base rent {km} · advance payment {vz}{vr} · total {t}",vz_sr:" · other arrears {v}",vz_hint:"Enter the number of months without payment",
  emp:"– Empty field · enter yourself –",sugg:"Suggestions",ownCost:"Custom cost type",in_share:"Share %",in_self:" · ☐ self-payer",z_wasser:"Water",z_gas:"Heating costs",sum:"Total",should100:"should be 100 %",meaSum:"Total co-ownership shares: {v}",perY:"/ year",perM:"/ month",sumY:"Total: {v} / year",
- k_umlY:"Allocable per year",k_umlM2:"Allocable per m²",k_vz:"Advance payments",k_perYear:"per year",k_res:"Result of all units",k_cred:"Total credit",k_due:"Total balance due",k_arr:"Rent arrears",k_umlTot:"Total allocable",k_m2w:"Per m² living space",k_avg:"Ø per flat",k_big:"Largest item",k_topic:"Largest group",
+ k_umlY:"Allocable per year",k_umlWe:"Allocable per unit",t_garoff:"Not needed for garages and parking spaces",k_umlM2:"Allocable per m²",k_vz:"Advance payments",k_perYear:"per year",k_res:"Result of all units",k_cred:"Total credit",k_due:"Total balance due",k_arr:"Rent arrears",k_umlTot:"Total allocable",k_m2w:"Per m² living space",k_avg:"Ø per flat",k_big:"Largest item",k_topic:"Largest group",
  d_sumU:"Total allocable costs",d_vzp:"Advance payments made ({vz} × {n} months)",d_vz:"Advance payments ({vz} × 12)",cred:"Credit",due:"Balance due",
  n_pers:"Persons missing – distributed by units",n_mea:"Co-ownership shares missing – distributed by area",n_nom:"no meter assigned – distributed by area",n_nsp:"no consumption share entered – distributed by persons",n_nsw:"no consumption share entered – distributed by area",sub_v:"Consumption costs {p}",sub_g:"Base costs {p}",
  noCosts:"No costs entered.",noName:"Unnamed",noVj:"No previous year {y} created.",sumUml:"Total allocable",
@@ -732,12 +732,12 @@ tr:{app_sb:"Yan Gider Hesab\u0131",app:"Yan Gider Hesabı",st1:"Mülk ve birimle
  note_print:"Her birim için gider dökümü, avanslar, sonuç ve yeni avans önerisini içeren bir sayfa. „PDF olarak kaydet“ dosyayı bilgisayarda İndirilenler klasörüne kaydeder; telefonda paylaşım menüsü açılır (ör. „Dosyalar'a Kaydet“ veya e-posta). Kiracılara yönelik hesap dökümleri her zaman Almanca oluşturulur.",
  h_donut:"Gider merkezlerine göre pasta grafik",h_bytype:"Gider türüne göre giderler",h_byunit:"Birim başına giderler",h_vj:"Önceki yılla karşılaştırma",
  c_art:"Tür",c_unit:"Birim",u_pos:"Konum / No.",c_tenant:"Kiracı",u_name:"Ad",c_area:"Alan",c_mea:"Arsa payı",u_share:"Pay",c_pers:"Kişi",u_hh:"hanede",c_km:"Net kira",u_eurM:"€ / ay",c_vz:"Avans",c_nk:"Yan giderler",u_part:"dahil",c_verz:"Kira borcu",u_open:"açık",
- c_cost:"Gider türü",c_costs:"Gider",u_eurY:"€ / yıl",c_key:"Dağıtım",u_by:"ölçütü",c_m2:"m² başına",c_ant:"Pay",u_count:"Sayı",c_uml:"Yansıtılabilir",c_res:"Sonuç",u_res:"Alacak + / ek ödeme −",c_nv:"Yeni avans",c_gk:"Toplam gider",c_ga:"Toplam paylar",u_basis:"Esas",u_ofunit:"birimin",c_betrag:"Tutar",c_chg:"Değişim",
- a_Wohnung:"Daire",a_Garage:"Garaj",a_Stellplatz:"Park yeri",choose:"– seçin –",g_flats:"Daireler",g_gar:"Garajlar",g_park:"Park yerleri",g_own:"Özel giriş",
+ c_cost:"Gider türü",c_costs:"Gider",u_eurY:"€ / yıl",c_key:"Dağıtım",u_by:"ölçütü",c_m2:"m² başına",c_we1:"Birim başına",c_ant:"Pay",u_count:"Sayı",c_uml:"Yansıtılabilir",c_res:"Sonuç",u_res:"Alacak + / ek ödeme −",c_nv:"Yeni avans",c_gk:"Toplam gider",c_ga:"Toplam paylar",u_basis:"Esas",u_ofunit:"birimin",c_betrag:"Tutar",c_chg:"Değişim",
+ a_Wohnung:"Daire",a_Garage:"Garaj",a_Stellplatz:"Park yeri",a_TG:"Kapalı otopark",g_tg:"Kapalı otopark yerleri",choose:"– seçin –",g_flats:"Daireler",g_gar:"Garajlar",g_park:"Park yerleri",g_own:"Özel giriş",
  t_dirsum:"3. sekmedeki birim tutarlarının toplamı",t_vp:"Isınma Giderleri Yönetmeliği'ne göre tüketim payı: %50–70, kalanı alana göre",t_dragc:"Gider türünü taşımak için sürükleyin",ph_cost:"Gider türü seçin veya girin",t_dragu:"Birimi taşımak için basılı tutup sürükleyin",remove:"Kaldır",t_dragg:"Grubu taşımak için sürükleyin",ph_grp:"Gider grubu seçin veya girin",t_gdel:"Boş grubu kaldır",
  vz_t:"Kira borcu {y}",vz_m:"Ödenmeyen ay",vz_r:"Diğer borç €",vz_s:"Açık: net kira {km} · avans {vz}{vr} · toplam {t}",vz_sr:" · diğer borç {v}",vz_hint:"Ödenmeyen ay sayısını girin",
  emp:"– Boş alan · kendiniz girin –",sugg:"Öneriler",ownCost:"Özel gider türü",in_share:"Pay %",in_self:" · ☐ kendi öder",z_wasser:"Su",z_gas:"Isınma giderleri",sum:"Toplam",should100:"%100 olmalı",meaSum:"Toplam arsa payı: {v}",perY:"/ yıl",perM:"/ ay",sumY:"Toplam: {v} / yıl",
- k_umlY:"Yıllık yansıtılabilir",k_umlM2:"m² başına yansıtılabilir",k_vz:"Avanslar",k_perYear:"yıllık",k_res:"Tüm birimlerin sonucu",k_cred:"Toplam alacak",k_due:"Toplam ek ödeme",k_arr:"Kira borçları",k_umlTot:"Toplam yansıtılabilir",k_m2w:"Konut alanı m² başına",k_avg:"Daire başına ort.",k_big:"En büyük kalem",k_topic:"En büyük grup",
+ k_umlY:"Yıllık yansıtılabilir",k_umlWe:"Birim başına yansıtılabilir",t_garoff:"Garaj ve park yerleri için gerekmez",k_umlM2:"m² başına yansıtılabilir",k_vz:"Avanslar",k_perYear:"yıllık",k_res:"Tüm birimlerin sonucu",k_cred:"Toplam alacak",k_due:"Toplam ek ödeme",k_arr:"Kira borçları",k_umlTot:"Toplam yansıtılabilir",k_m2w:"Konut alanı m² başına",k_avg:"Daire başına ort.",k_big:"En büyük kalem",k_topic:"En büyük grup",
  d_sumU:"Toplam yansıtılabilir gider",d_vzp:"Ödenen avanslar ({vz} × {n} ay)",d_vz:"Avanslar ({vz} × 12)",cred:"Alacak",due:"Ek ödeme",
  n_pers:"Kişi sayısı eksik – birimlere göre dağıtıldı",n_mea:"Arsa payları eksik – alana göre dağıtıldı",n_nom:"sayaç atanmamış – alana göre dağıtıldı",n_nsp:"tüketim payı girilmedi – kişi sayısına göre dağıtıldı",n_nsw:"tüketim payı girilmedi – alana göre dağıtıldı",sub_v:"Tüketim giderleri {p}",sub_g:"Sabit giderler {p}",
  noCosts:"Gider girilmedi.",noName:"Adsız",noVj:"Önceki yıl {y} oluşturulmamış.",sumUml:"Toplam yansıtılabilir",
@@ -752,38 +752,38 @@ let LANG=I18N[UI.lang]?UI.lang:((navigator.languages||[navigator.language||""]).
 Object.assign(I18N.de,{st6:"Garagen\u00a0& Stellplätze",tab_gar:"Garagen",tab6:"6 Garagen & Stellplätze",sub_gar:"Garagen und Stellplätze mit eigenem Mietvertrag separat abrechnen.",a_Gewerbe:"Gewerbe",g_com:"Gewerbe",
  gar_h:"Separat abgerechnete Garagen und Stellplätze",gar_s:"Eigener Mietvertrag mit eigener Vorauszahlung: eigene Kosten, eigene Verteilung, eigene Briefe.",
  gar_none:"Noch keine Garage und kein Stellplatz mit eigenem Mietvertrag. Setze im Reiter 1 bei der Garage oder dem Stellplatz den Haken „Nebenkosten beteiligt“, wenn ein eigener Mietvertrag mit eigener Vorauszahlung besteht.",
- gar_note:"Diese Kosten werden nur auf die separat vermieteten Garagen und Stellplätze verteilt (nach Fläche, Einheiten oder Miteigentumsanteil), nicht auf die Wohnungen. Garagen und Stellplätze ohne Haken gehören zum Mietvertrag der Wohnung und werden nicht gesondert abgerechnet.",
+ gar_note:"Diese Kosten werden nur auf die separat vermieteten Garagen und Stellplätze verteilt (nach Einheiten oder Miteigentumsanteil), nicht auf die Wohnungen. Garagen und Stellplätze ohne Haken gehören zum Mietvertrag der Wohnung und werden nicht gesondert abgerechnet.",
  t_garown:"Haken = eigener Mietvertrag: wird im Reiter „Garagen & Stellplätze“ separat abgerechnet",
  g_g0:"Hier rechnest du Garagen und Stellplätze ab, die einen eigenen Mietvertrag mit eigener Vorauszahlung haben – getrennt von den Wohnungen. Kosten wie Wasser oder Heizung der Wohnungen werden darauf nicht verteilt.",
  g_g1:"Diese Einheiten werden hier abgerechnet. Welche dazugehören, legst du im Reiter 1 mit dem Haken „Nebenkosten beteiligt“ fest.",
- g_g2:"Die Kosten für Garagen und Stellplätze – mit denselben Kostengruppen und Kostenarten wie bei den Wohnungen. Verteilt wird nach Fläche, Einheiten oder Miteigentumsanteil.",
+ g_g2:"Die Kosten für Garagen und Stellplätze – mit denselben Kostengruppen und Kostenarten wie bei den Wohnungen. Verteilt wird nach Einheiten oder Miteigentumsanteil.",
  g_g3:"Das Ergebnis je Garage oder Stellplatz: Kostenanteil, Vorauszahlungen, Guthaben oder Nachzahlung und die neue monatliche Vorauszahlung.",
  g_g4:"Erstellt die Briefe für alle separat vermieteten Garagen und Stellplätze in einer PDF.",
- g_o7:"Jede Zeile ist eine Einheit: Art (Wohnung, Gewerbe, Garage, Stellplatz), Lage und Mieter. Die Lage steht im Brief als „Einheit“. Gewerbeeinheiten werden wie Wohnungen an der Verteilung beteiligt.",
+ g_o7:"Jede Zeile ist eine Einheit: Art (Wohnung, Gewerbe, Garage, Stellplatz, TG-Stellplatz), Lage und Mieter. Bei Garagen und Stellplätzen sind Fläche und Personen gesperrt. Die Lage steht im Brief als „Einheit“. Gewerbeeinheiten werden wie Wohnungen an der Verteilung beteiligt.",
  g_o10:"„Nebenkosten beteiligt“: Nur angehakte Wohnungen und Gewerbeeinheiten werden abgerechnet. Bei Garagen und Stellplätzen heißt der Haken: eigener Mietvertrag – sie werden dann im Reiter 6 „Garagen & Stellplätze“ separat abgerechnet. „Mietverzug offen“: Haken setzen, dann erscheinen Felder für die Monate ohne Zahlung und weiteren Rückstand; der Rückstand wird im Brief verrechnet."});
 Object.assign(I18N.en,{st6:"Garages & parking",tab_gar:"Garages",tab6:"6 Garages & parking",sub_gar:"Bill garages and parking spaces with their own tenancy agreement separately.",a_Gewerbe:"Commercial",g_com:"Commercial",
  gar_h:"Separately billed garages and parking spaces",gar_s:"Own tenancy agreement with own advance payment: own costs, own allocation, own letters.",
  gar_none:"No garage or parking space with its own tenancy agreement yet. In tab 1, tick “Service charges included” for the garage or parking space if it has its own agreement with its own advance payment.",
- gar_note:"These costs are only allocated to the separately let garages and parking spaces (by area, units or co-ownership share), not to the flats. Garages and parking spaces without a tick belong to the flat's tenancy agreement and are not billed separately.",
+ gar_note:"These costs are only allocated to the separately let garages and parking spaces (by units or co-ownership share), not to the flats. Garages and parking spaces without a tick belong to the flat's tenancy agreement and are not billed separately.",
  t_garown:"Tick = own tenancy agreement: billed separately in the “Garages & parking” tab",
  g_g0:"Here you bill garages and parking spaces that have their own tenancy agreement with their own advance payment – separately from the flats. Costs such as the flats' water or heating are not allocated to them.",
  g_g1:"These units are billed here. You decide which ones belong here in tab 1 with the “Service charges included” tick.",
- g_g2:"The costs for garages and parking spaces – with the same cost groups and cost types as for the flats. They are allocated by area, units or co-ownership share.",
+ g_g2:"The costs for garages and parking spaces – with the same cost groups and cost types as for the flats. They are allocated by units or co-ownership share.",
  g_g3:"The result per garage or parking space: cost share, advance payments, credit or amount due and the new monthly advance payment.",
  g_g4:"Creates the letters for all separately let garages and parking spaces in one PDF.",
- g_o7:"Each row is one unit: type (flat, commercial, garage, parking space), location and tenant. The location appears in the letter as “unit”. Commercial units share in the allocation like flats.",
+ g_o7:"Each row is one unit: type (flat, commercial, garage, parking space, underground space), location and tenant. Area and persons are locked for garages and parking spaces. The location appears in the letter as “unit”. Commercial units share in the allocation like flats.",
  g_o10:"“Service charges included”: only ticked flats and commercial units are billed. For garages and parking spaces the tick means: own tenancy agreement – they are then billed separately in tab 6 “Garages & parking”. “Rent arrears outstanding”: tick it and fields appear for months without payment and further arrears; the arrears are offset in the letter."});
 Object.assign(I18N.tr,{st6:"Garaj ve park yerleri",tab_gar:"Garajlar",tab6:"6 Garaj ve park yerleri",sub_gar:"Kendi kira sözleşmesi olan garaj ve park yerlerini ayrı hesaplayın.",a_Gewerbe:"İşyeri",g_com:"İşyeri",
  gar_h:"Ayrı hesaplanan garaj ve park yerleri",gar_s:"Kendi kira sözleşmesi ve kendi avansı: kendi giderleri, kendi dağıtımı, kendi mektupları.",
  gar_none:"Henüz kendi kira sözleşmesi olan garaj veya park yeri yok. Kendi sözleşmesi ve kendi avansı varsa 1. sekmede garaj veya park yeri için „Yan giderler dahil“ kutusunu işaretleyin.",
- gar_note:"Bu giderler yalnızca ayrı kiralanan garaj ve park yerlerine dağıtılır (alana, birim sayısına veya arsa payına göre), dairelere değil. İşaretsiz garaj ve park yerleri dairenin kira sözleşmesine aittir ve ayrıca hesaplanmaz.",
+ gar_note:"Bu giderler yalnızca ayrı kiralanan garaj ve park yerlerine dağıtılır (birim sayısına veya arsa payına göre), dairelere değil. İşaretsiz garaj ve park yerleri dairenin kira sözleşmesine aittir ve ayrıca hesaplanmaz.",
  t_garown:"İşaret = kendi kira sözleşmesi: „Garaj ve park yerleri“ sekmesinde ayrı hesaplanır",
  g_g0:"Burada kendi kira sözleşmesi ve kendi avansı olan garaj ve park yerlerini dairelerden ayrı hesaplarsınız. Dairelerin su veya ısınma gibi giderleri bunlara dağıtılmaz.",
  g_g1:"Bu birimler burada hesaplanır. Hangilerinin dahil olduğunu 1. sekmede „Yan giderler dahil“ kutusuyla belirlersiniz.",
- g_g2:"Garaj ve park yerlerinin giderleri – dairelerle aynı gider grupları ve gider türleriyle. Alana, birim sayısına veya arsa payına göre dağıtılır.",
+ g_g2:"Garaj ve park yerlerinin giderleri – dairelerle aynı gider grupları ve gider türleriyle. Birim sayısına veya arsa payına göre dağıtılır.",
  g_g3:"Her garaj veya park yeri için sonuç: gider payı, avanslar, alacak veya ek ödeme ve yeni aylık avans.",
  g_g4:"Ayrı kiralanan tüm garaj ve park yerlerinin mektuplarını tek bir PDF'te oluşturur.",
- g_o7:"Her satır bir birimdir: türü (daire, işyeri, garaj, otopark), konumu ve kiracısı. Konum mektupta „birim“ olarak görünür. İşyerleri dağıtıma daireler gibi katılır.",
+ g_o7:"Her satır bir birimdir: türü (daire, işyeri, garaj, otopark, kapalı otopark), konumu ve kiracısı. Garaj ve park yerlerinde alan ve kişi sayısı kilitlidir. Konum mektupta „birim“ olarak görünür. İşyerleri dağıtıma daireler gibi katılır.",
  g_o10:"„Yan giderler dahil“: yalnızca işaretli daireler ve işyerleri hesaplanır. Garaj ve park yerlerinde işaret şu anlama gelir: kendi kira sözleşmesi – bunlar 6. sekmede „Garaj ve park yerleri“ ayrı hesaplanır. „Kira borcu açık“: işaretleyince ödenmeyen aylar ve diğer borç için alanlar çıkar; borç mektupta mahsup edilir."});
 const T=(k,p)=>{let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
@@ -805,7 +805,7 @@ const IC={"home": "<path d=\"M3 11.5 12 4l9 7.5\"/><path d=\"M5.5 10v10h13V10\"/
 IC.tools='<path d="M9.13 4.67 L9.47 2.74 L12.53 2.74 L12.87 4.67 L14.15 5.20 L15.76 4.08 L17.92 6.24 L16.80 7.85 L17.33 9.13 L19.26 9.47 L19.26 12.53 L17.33 12.87 L17.22 13.13M13.12 17.23 L12.87 17.33 L12.53 19.26 L9.47 19.26 L9.13 17.33 L7.85 16.80 L6.24 17.92 L4.08 15.76 L5.20 14.15 L4.67 12.87 L2.74 12.53 L2.74 9.47 L4.67 9.13 L5.20 7.85 L4.08 6.24 L6.24 4.08 L7.85 5.20 L9.13 4.67"/><path d="M11.39 13.09 L18.14 19.84 A1.20 1.20 0 0 0 19.84 18.14 L13.09 11.39 A3.00 3.00 0 0 0 9.05 7.56 L10.40 8.91 A1.05 1.05 0 0 1 8.91 10.40 L7.56 9.05 A3.00 3.00 0 0 0 11.39 13.09Z"/>';
 const ic=(k,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.tag}</svg>`;
 IC.shop='<path d="M4.5 10.5V20h15v-9.5"/><path d="M3.5 9.5 5 4h14l1.5 5.5a2.6 2.6 0 0 1-4.25 2 2.6 2.6 0 0 1-4.25 0 2.6 2.6 0 0 1-4.25 0 2.6 2.6 0 0 1-4.25-2z"/><path d="M10 20v-4.5h4V20"/>';
-const UIC=a=>a==="Garage"?"car":a==="Stellplatz"?"park":a==="Gewerbe"?"shop":"home",GIC={stadt:"bld",vers:"drop",versich:"shield",tech:"wrench",dienst:"broom",sonst:"tag",eigen:"tag"};
+const UIC=a=>a==="Garage"?"car":a==="Stellplatz"||a==="TG"?"park":a==="Gewerbe"?"shop":"home",GIC={stadt:"bld",vers:"drop",versich:"shield",tech:"wrench",dienst:"broom",sonst:"tag",eigen:"tag"};
 const gIcoN=n=>{n=String(n||"").toLowerCase();return /heiz|wärme|warmwasser|heating|ısınma|isinma/.test(n)?"flame":/grundbesitz|abgabe|steuer|gemeinde|kommun|property|municipal|belediye|emlak/.test(n)?"bld":/versorg|wasser|strom|energie|utilit|water|power|altyap|\bsu\b|elektri/.test(n)?"drop":/versich|insur|sigorta/.test(n)?"shield":/techn|wartung|reparatur|instand|maint|repair|teknik|bakım|bakim/.test(n)?"tools":/dienst|reinig|garten|hausmeister|service|clean|garden|hizmet|temizl|bahçe/.test(n)?"broom":"";};
 const gIco=id=>{const g=((Y()||{}).groups||[]).find(x=>x.id===id),k=g?gIcoN(g.n)||gIcoN(grpDisp(g.n||"")):"";return k||GIC[id]||"tag";};
 const updGi=el=>{const gi=el.parentNode&&el.parentNode.querySelector(".gi");if(gi)gi.innerHTML=ic(gIcoN(el.value)||GIC[el.dataset.g]||"tag");};
@@ -836,14 +836,14 @@ const NK_CAT=[
  ["sonstige","Sonstige Betriebskosten",1,"wfl","alle","sonst"],["eigen","✎ Eigene Kostenart – selbst eintragen",1,"wfl","alle","eigen"],
  ["verwaltung","Hausverwaltung",0,"wfl","alle","nu"],["instand","Instandhaltung / Reparaturen",0,"wfl","alle","nu"],["ruecklage","Instandhaltungsrücklage",0,"wfl","alle","nu"],
  ["bank","Bankgebühren / Kontoführung",0,"we","alle","nu"],["recht","Rechts- und Beratungskosten",0,"we","alle","nu"],["kabel","Antenne / Kabel (seit 07.2024 nicht umlagefähig)",0,"we","wo","nu"],["sonst_nu","Sonstige nicht umlagefähige Kosten",0,"wfl","alle","nu"]];
-const KEYS=[["wfl","Fläche"],["pers","Personen"],["we","Einheiten"],["verbr","Verbrauch"],["mea","Miteigentumsanteil"],["dir","Direkt je Einheit"]],GKEYS=["wfl","we","mea"],KEYO=()=>KEYS.filter(([k])=>SC!=="gar"||GKEYS.includes(k)).map(([k])=>[k,T("key_"+k)]),kn=k=>T("key_"+k);
+const KEYS=[["wfl","Fläche"],["pers","Personen"],["we","Einheiten"],["verbr","Verbrauch"],["mea","Miteigentumsanteil"],["dir","Direkt je Einheit"]],GKEYS=["we","mea"],KEYO=()=>KEYS.filter(([k])=>SC!=="gar"||GKEYS.includes(k)).map(([k])=>[k,T("key_"+k)]),kn=k=>T("key_"+k);
 const fm=v=>isFinite(v)?v.toLocaleString(LOC(),{maximumFractionDigits:4}):"–",fmtV=(v,k)=>k==="verbr"?pct(v,1):k==="mea"?fm(v):fmt(v);
 const ib=(it,x)=>x?sum(x.res.filter(r=>r.it===it).map(r=>r.b)):N(it.b);
 const GRP={wasser:"wasser",abwasser:"wasser",heizkosten:"gas"},FB={wasser:"pers",gas:"wfl"},ZS=[["wasser","Wasser",false],["gas","Heizkosten",true]];
 const itName=it=>it.art==="eigen"?(it.name||T("ownCost")):catName(it.art);
 const cat=a=>NK_CAT.find(c=>c[0]===a)||NK_CAT.find(c=>c[0]==="sonstige");
 // vorgeschlagene Verteilung; bei Garagen/Stellplätzen nur Fläche, Einheiten oder Miteigentumsanteil
-const dk=a=>{const k=cat(a)[3];return SC==="gar"&&!GKEYS.includes(k)?"wfl":k;};
+const dk=a=>{const k=cat(a)[3];return SC==="gar"&&!GKEYS.includes(k)?"we":k;};
 const catName=a=>{const c=cat(a);return(I18N[LANG].cat||{})[c[0]]||c[1];},grpName=k=>(I18N[LANG].grp||{})[k]||NK_GRPN[k],grpDisp=n=>{const k=Object.keys(NK_GRPN).find(k=>NK_GRPN[k]===(n||"").trim());return k?grpName(k):n;};
 const subTxt=r=>r.sub?" – "+T(r.sub.k,{p:pct(r.sub.v,0)}):"",noteTxt=r=>r.note?T(r.note):"";
 const catIx=a=>{const k=NK_CAT.findIndex(c=>c[0]===a);return k<0?999:k;};
@@ -851,11 +851,11 @@ const item=(art,b)=>{const c=cat(art);return{id:uid(),art,b:b||0,key:c[3]};};
 const WE_POS=["EG","EG Links","EG Mitte","EG Rechts",...[1,2,3,4,5].flatMap(g=>[`${g}. OG`,...["Links","Mitte","Rechts"].map(x=>`${g}. OG ${x}`)]),"DG","DG Links","DG Mitte","DG Rechts",...Array.from({length:20},(_,k)=>"Garage "+(k+1)),...Array.from({length:20},(_,k)=>"Stellplatz "+(k+1))];
 
 // ---------- Daten ----------
-const POS_OPTS=()=>[["",T("choose"),""],...WE_POS.filter(p=>!/^(Garage|Stellplatz)/.test(p)).map(p=>[p,p,T("g_flats")]),...Array.from({length:10},(_,k)=>["Gewerbe "+(k+1),"Gewerbe "+(k+1),T("g_com")]),...Array.from({length:30},(_,k)=>["Garage "+(k+1),"Garage "+(k+1),T("g_gar")]),...Array.from({length:30},(_,k)=>["Stellplatz "+(k+1),"Stellplatz "+(k+1),T("g_park")])];
+const POS_OPTS=()=>[["",T("choose"),""],...WE_POS.filter(p=>!/^(Garage|Stellplatz)/.test(p)).map(p=>[p,p,T("g_flats")]),...Array.from({length:10},(_,k)=>["Gewerbe "+(k+1),"Gewerbe "+(k+1),T("g_com")]),...Array.from({length:30},(_,k)=>["Garage "+(k+1),"Garage "+(k+1),T("g_gar")]),...Array.from({length:30},(_,k)=>["Stellplatz "+(k+1),"Stellplatz "+(k+1),T("g_park")]),...Array.from({length:30},(_,k)=>["TG-Stellplatz "+(k+1),"TG-Stellplatz "+(k+1),T("g_tg")])];
 const LS="nk-abrechnung-v1",YNOW=new Date().getFullYear();
 function exampleObj(){const U=(art,n,mieter,fl,pers,vz,km)=>({id:uid(),art,n,mieter,fl,pers,vz,km});
   const units=[U("Wohnung","EG Links","Familie Schneider",65,2,210,520),U("Wohnung","1. OG Links","Herr Yilmaz",75,3,250,610),U("Wohnung","DG Links","Frau Becker",55,1,140,430),
-    U("Garage","Garage 1","Herr Yilmaz",15,0,10,50),U("Stellplatz","Stellplatz 1","Frau Becker",12,0,8,30)];
+    U("Garage","Garage 1","Herr Yilmaz","","",10,50),U("Stellplatz","Stellplatz 1","Frau Becker","","",8,30)];
   const mk=(amounts,shares)=>{const y={items:amounts.map(([a,b])=>item(a,b)),u:{}};y.items.find(i=>i.art==="sonstige").key="we";
     units.forEach((u,k)=>y.u[u.id]={pers:u.pers,vz:u.vz,zm:u.art==="Wohnung"?{wasser:shares[k][0],gas:shares[k][1]}:{},zs:{}});return y;};
   const base=[["grundsteuer",520],["muell",540],["strassen",120],["winter",90],["abwasser",620],["wasser",560],["heizkosten",2700],["strom",180],["versicherung",650],["wartung_heiz",220],["schornstein",95],["reinigung",480],["garten",300],["sonstige",75]];
@@ -881,8 +881,8 @@ function placeHist(){const h=$("hist");if(!h)return;if(MOB()){if(h.parentNode!==
 function placeMore(){const m=$("bMore");if(!m)return;if(MOB()){if(m.parentNode.className!=="hbtns")$("bHelp").after(m);}else{const y=document.querySelector("header .sy");if(y.nextElementSibling!==m)y.after(m);}}
 // Bereich: "main" = Wohnungen und Gewerbe, "gar" = Garagen und Stellplätze mit eigenem Mietvertrag (eigener Kostentopf je Jahr)
 let SC="main";
-const isGarU=u=>u.art==="Garage"||u.art==="Stellplatz",inMain=u=>!isGarU(u)&&u.nk!==false,inGar=u=>isGarU(u)&&u.nk===true;
-const GAR0=()=>({kind:"gar",groups:["stadt","vers","versich"].map(k=>({id:k,n:NK_GRPN[k]})),items:[["grundsteuer","stadt"],["strom","vers"],["versicherung","versich"]].map(([a,g])=>({...item(a,0),key:"wfl",g}))});
+const isGarU=u=>u.art==="Garage"||u.art==="Stellplatz"||u.art==="TG",inMain=u=>!isGarU(u)&&u.nk!==false,inGar=u=>isGarU(u)&&u.nk===true;
+const GAR0=()=>({kind:"gar",groups:["stadt","vers","versich"].map(k=>({id:k,n:NK_GRPN[k]})),items:[["grundsteuer","stadt"],["strom","vers"],["versicherung","versich"]].map(([a,g])=>({...item(a,0),key:"we",g}))});
 function gy(y){if(!y.gar)y.gar=GAR0();if(!Object.getOwnPropertyDescriptor(y.gar,"u"))Object.defineProperty(y.gar,"u",{get:()=>y.u,enumerable:false,configurable:true});return y.gar;}
 const O=()=>DB.objs[DB.cur],Y=()=>{const o=O(),y=o.years[o.curYear];return SC==="gar"&&y?gy(y):y;};
 const yu=(u)=>{const y=Y();y.u[u.id]=y.u[u.id]||{pers:u.pers,vz:u.vz,zm:{},zs:{}};return y.u[u.id];};
@@ -910,7 +910,7 @@ function calc(o,y){if(!y)return null;const items=y.items,G=y.kind==="gar";
     // Direkt je Einheit: Betrag laut Einzelbescheid (Reiter 3), keine Verteilung
     if(it.key==="dir"&&!G){const has=p=>p.dz[it.id]!==undefined&&p.dz[it.id]!=="";const b=sum(P.filter(has).map(p=>N(p.dz[it.id])));const r={it,b,uml:true,key:"dir",note:""};
       P.filter(has).forEach(p=>{const a=N(p.dz[it.id]);p.uml+=a;p.lines.push({it,r,key:"dir",tot:b,bs:a,a});});return[r];}
-    const b=N(it.b);let part=G?P:P.filter(p=>c[4]==="alle"||(c[4]==="wo"&&p.wo)||(c[4]==="ext"&&!p.wo)),key=G&&!GKEYS.includes(it.key)?"wfl":it.key,note="";const gk=GRP[it.art];
+    const b=N(it.b);let part=G?P:P.filter(p=>c[4]==="alle"||(c[4]==="wo"&&p.wo)||(c[4]==="ext"&&!p.wo)),key=G&&!GKEYS.includes(it.key)?"we":it.key,note="";const gk=GRP[it.art];
     if(key==="verbr"){if(!gk){key="wfl";note="n_nom";}
       else{if(gk==="gas")part=part.filter(p=>!p.zs[gk]);const tv=sum(part.map(p=>N(p.zm[gk])));if(tv<=0){key=FB[gk];note=key==="pers"?"n_nsp":"n_nsw";}}}
     // Heizkostenverordnung: 50–70 % nach Verbrauch, Rest nach Fläche
@@ -919,16 +919,16 @@ function calc(o,y){if(!y)return null;const items=y.items,G=y.kind==="gar";
     return[dist(it,b,part,key,gk,note,"")];});
   P.forEach(p=>{p.vzJ=p.vz*(12-p.vm);p.vzOff=p.vz*p.vm;p.kmOff=p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;});
   const umlTot=sum(res.filter(r=>r.uml).map(r=>r.b)),verm=sum(res.filter(r=>!r.uml).map(r=>r.b)),wfl=sum(P.filter(p=>G||p.wo).map(p=>p.fl))||1;
-  return{P,res,umlTot,verm,wfl,m2:umlTot/wfl/12};}
+  return{P,res,umlTot,verm,wfl,G,m2:umlTot/wfl/12};}
 
 // ---------- Listen ----------
 const LISTS={
-  units:{rows:()=>O().units,id:"lUnits",cols:[{f:"art",mi:"home",t:"sel",h:()=>T("c_art"),opts:()=>["Wohnung","Gewerbe","Garage","Stellplatz"].map(a=>[a,T("a_"+a)]),w:120},{f:"n",t:"sel",h:()=>hu(T("c_unit"),T("u_pos")),opts:POS_OPTS,w:160,keep:true},{f:"mieter",mi:"user",t:"text",h:()=>hu(T("c_tenant"),T("u_name")),w:170},
+  units:{rows:()=>O().units,id:"lUnits",cols:[{f:"art",mi:"home",t:"sel",h:()=>T("c_art"),opts:()=>["Wohnung","Gewerbe","Garage","Stellplatz","TG"].map(a=>[a,T("a_"+a)]),w:150},{f:"n",t:"sel",h:()=>hu(T("c_unit"),T("u_pos")),opts:POS_OPTS,w:160,keep:true},{f:"mieter",mi:"user",t:"text",h:()=>hu(T("c_tenant"),T("u_name")),w:170},
     {f:"fl",mi:"area",t:"num",h:()=>hu(T("c_area"),"m²")},{f:"mea",mi:"layers",t:"num",h:()=>hu(T("c_mea"),T("u_share"))},{f:"pers",mi:"users",t:"num",h:()=>hu(T("c_pers"),T("u_hh"))},{f:"km",mi:"euro",t:"num",h:()=>hu(T("c_km"),T("u_eurM"))},{f:"vz",mi:"cal",t:"num",h:()=>hu(T("c_vz"),T("u_eurM"))},{f:"nk",mi:"list",t:"chk",h:()=>hu(T("c_nk"),T("u_part"))},{f:"verz",mi:"alert",t:"chk",def:false,h:()=>hu(T("c_verz"),T("u_open"))}],
     add:()=>({id:uid(),art:"Wohnung",n:"",mieter:"",fl:60,pers:1,km:"",vz:150,nk:true})},
   itemsU:{rows:()=>Y().items,id:"lU",filter:it=>!!cat(it.art)[2],
     cols:[{f:"art",t:"cb",h:()=>T("c_cost"),w:280},{f:"b",t:"num",h:()=>hu(T("c_costs"),T("u_eurY"))},{f:"bm",t:"calc",h:()=>hu(T("c_costs"),T("u_eurM")),fn:(it,x)=>eur(ib(it,x)/12,2)},
-      {f:"key",t:"sel",h:()=>hu(T("c_key"),T("u_by")),opts:KEYO,w:160},{f:"m2m",t:"calc",h:()=>hu(T("c_m2"),T("u_eurM")),fn:(it,x)=>eur(ib(it,x)/x.wfl/12,2)},{f:"m2j",t:"calc",h:()=>hu(T("c_m2"),T("u_eurY")),fn:(it,x)=>eur(ib(it,x)/x.wfl,2)},{f:"ant",t:"calc",h:()=>hu(T("c_ant"),"%"),fn:(it,x)=>x.umlTot?pct(ib(it,x)/x.umlTot*100):"–"}],
+      {f:"key",t:"sel",h:()=>hu(T("c_key"),T("u_by")),opts:KEYO,w:160},{f:"m2m",t:"calc",h:()=>hu(T(SC==="gar"?"c_we1":"c_m2"),T("u_eurM")),fn:(it,x)=>eur(ib(it,x)/(x.G?Math.max(1,x.P.length):x.wfl)/12,2)},{f:"m2j",t:"calc",h:()=>hu(T(SC==="gar"?"c_we1":"c_m2"),T("u_eurY")),fn:(it,x)=>eur(ib(it,x)/(x.G?Math.max(1,x.P.length):x.wfl),2)},{f:"ant",t:"calc",h:()=>hu(T("c_ant"),"%"),fn:(it,x)=>x.umlTot?pct(ib(it,x)/x.umlTot*100):"–"}],
     add:()=>{const y=Y(),g=y.groups[y.groups.length-1];return{id:uid(),art:"eigen",name:"",b:0,key:"wfl",g:g&&g.id};}},};
 const hh=c=>typeof c.h==="function"?c.h():c.h;
 function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz")){const u=LISTS.units.rows()[i],y=Y();if(y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];}
@@ -940,6 +940,7 @@ function cell(L,i,c,v){if(L==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz"))
       return `<span class="vpw">${h}<input type="number" class="vp" data-l="${L}" data-i="${i}" data-f="vp" value="${vp}" step="1" title="${T("t_vp")}" style="width:58px;margin-left:6px${bad?";border-color:#B3261E":""}"><span style="margin-left:3px">%</span></span>`;}
     return h;}
   if(c.t==="chk")return `<input type="checkbox" ${a}${L==="units"&&c.f==="nk"&&isGarU(LISTS.units.rows()[i])?` title="${T("t_garown")}"`:""}${(v===undefined?c.def!==false:!!v)?" checked":""} style="width:18px;height:18px;vertical-align:middle;margin:0">`;
+  if(c.t==="num"&&L==="units"&&(c.f==="fl"||c.f==="pers")&&isGarU(LISTS.units.rows()[i]))return `<input type="number" ${a} value="" placeholder="–" disabled title="${T("t_garoff")}" ${w}>`;
   if(c.t==="num")return `<input type="number" ${a} value="${v??""}" step="any" ${w}>`;
   if(c.t==="calc")return `<span class="calc" id="${L}-${i}-${c.f}"></span>`;
   if(c.t==="cb"){const it=LISTS[L].rows()[i];return `<span class="cbw"><span class="hdl" title="${T("t_dragc")}">⠿</span><input type="text" class="cb" data-cb="art" data-i="${i}" value="${esc(artVal(it))}" placeholder="${T("ph_cost")}" autocomplete="off" style="width:${c.w}px"></span>`;}
@@ -1056,7 +1057,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   y.groups.forEach(g=>{const e=$("gs-"+g.id);if(e)e.textContent=eur(sum(y.items.filter(it=>it.g===g.id).map(it=>ib(it,x))))+" "+T("perY");});
   $("sumU").textContent=T("sumY",{v:eur(x.umlTot)});
   const sald=sum(x.P.map(p=>p.saldo));
-  kpis("kKpis",[[T("k_umlY"),eur(x.umlTot),eur(x.umlTot/12,2)+" "+T("perM"),"coins","teal"],[T("k_umlM2"),eur(x.m2,2)+" "+T("perM"),eur(x.m2*12,2)+" "+T("perY"),"chart","blue"],
+  kpis("kKpis",[[T("k_umlY"),eur(x.umlTot),eur(x.umlTot/12,2)+" "+T("perM"),"coins","teal"],(x.G?[T("k_umlWe"),eur(x.umlTot/Math.max(1,x.P.length)/12,2)+" "+T("perM"),eur(x.umlTot/Math.max(1,x.P.length),2)+" "+T("perY"),"chart","blue"]:[T("k_umlM2"),eur(x.m2,2)+" "+T("perM"),eur(x.m2*12,2)+" "+T("perY"),"chart","blue"]),
     [T("k_vz"),eur(sum(x.P.map(p=>p.vzJ))),T("k_perYear"),"cal","purple"],[T("k_res"),sgn(sald,0),sald>=0?T("k_cred"):T("k_due"),"scale",sald>=0?"green":"red"],
      ...(x.P.some(p=>p.rueck>0)?[[T("k_arr"),`<span class="neg">${eur(sum(x.P.map(p=>p.rueck)),2)}</span>`,x.P.filter(p=>p.rueck>0).map(p=>esc(p.n)).join(", "),"alert","red"]]:[])]);
   // Angaben-Summe
@@ -1065,9 +1066,10 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
    if(e)e.innerHTML=`<td>${T("sum")}</td>${inCols().map(c=>{if(c.t==="z"){const v=z(c.k);return `<td>${v?`<span class="${Math.abs(v-100)>0.5?"neg":"pos"}">${pct(v,1)}</span>${Math.abs(v-100)>0.5?`<div class="note" style="margin:0">${T("should100")}</div>`:""}`:"–"}</td>`;}
      if(c.t==="mea")return `<td>${fm(sum(x.P.map(p=>N(p.u.mea))))}</td>`;return `<td>${eur(sum(x.P.map(p=>N(p.dz[c.it.id]))),2)}</td>`;}).join("")}`;}
   // Verteilung
-  tbl("tDist",[T("c_unit"),hu(T("c_tenant"),T("u_name")),hu(T("c_area"),"m²"),hu(T("c_pers"),T("u_count")),hu(T("c_uml"),T("u_eurY")),hu(T("c_vz"),T("u_eurY")),hu(T("c_res"),T("u_res")),hu(T("c_nv"),T("u_eurM"))],
-    x.P.map(p=>({c:[`<span class="ri">${ic(UIC(p.u.art))}</span>${esc(p.n)}`,esc(p.mieter||"–"),fmt(p.fl),p.wo?fmt(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo).replace('<span class="','<span class="pill '),eur(vzNeu(p),0)]}))
-    .concat([{cls:"b h",c:[T("sum"),"",fmt(sum(x.P.map(p=>p.fl))),fmt(sum(x.P.filter(p=>p.wo).map(p=>p.pers))),eur(sum(x.P.map(p=>p.uml)),2),eur(sum(x.P.map(p=>p.vzJ)),2),sgn(sald),""]}]));
+  const dG=x.G,dC=a=>dG?a.filter((_,j)=>j!==2&&j!==3):a;
+  tbl("tDist",dC([T("c_unit"),hu(T("c_tenant"),T("u_name")),hu(T("c_area"),"m²"),hu(T("c_pers"),T("u_count")),hu(T("c_uml"),T("u_eurY")),hu(T("c_vz"),T("u_eurY")),hu(T("c_res"),T("u_res")),hu(T("c_nv"),T("u_eurM"))]),
+    x.P.map(p=>({c:dC([`<span class="ri">${ic(UIC(p.u.art))}</span>${esc(p.n)}`,esc(p.mieter||"–"),fmt(p.fl),p.wo?fmt(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo).replace('<span class="','<span class="pill '),eur(vzNeu(p),0)])}))
+    .concat([{cls:"b h",c:dC([T("sum"),"",fmt(sum(x.P.map(p=>p.fl))),fmt(sum(x.P.filter(p=>p.wo).map(p=>p.pers))),eur(sum(x.P.map(p=>p.uml)),2),eur(sum(x.P.map(p=>p.vzJ)),2),sgn(sald),""])}]));
   kpis("aKpis",[[T("c_gk"),eur(x.umlTot,2),T("k_perYear"),"coins","blue"],[T("k_vz"),eur(sum(x.P.map(p=>p.vzJ)),2),T("k_perYear"),"bld","green"],[T("k_res"),sgn(sald,2),sald>=0?T("k_cred"):T("k_due"),"scale",sald>=0?"green":"red"],[T("k_fl"),fmt(sum(x.P.map(p=>p.fl)))+" m²","","home","purple"]]);
   renderInInfo();
   // Häkchen an den Schritt-Reitern: was ist schon vollständig?
@@ -1149,7 +1151,7 @@ function vorjahr(x){const o=O(),pj=String(N(o.curYear)-1),py=o.years[pj];
 
 // ---------- Druck ----------
 const heroSub=(p,V)=>V?"Nebenkosten und offene Mietzahlungen verrechnet":p.saldo>=0?"Wird Ihnen erstattet":"Bitte innerhalb von 30 Tagen überweisen";
-const infoRows=(p,dt,y)=>[["Datum",dt],["Abrechnungsjahr",y],["Einheit",p.n],[p.u.art==="Wohnung"?"Wohnfläche":"Fläche",fmt(p.fl)+" m²"],...(p.u.art==="Wohnung"?[["Personen",fmt(p.pers)]]:[])];
+const infoRows=(p,dt,y)=>[["Datum",dt],["Abrechnungsjahr",y],["Einheit",p.n],...(isGarU(p.u)?[]:[[p.u.art==="Wohnung"?"Wohnfläche":"Fläche",fmt(p.fl)+" m²"]]),...(p.u.art==="Wohnung"?[["Personen",fmt(p.pers)]]:[])];
 const kmL=p=>isGarU(p.u)?"Miete":"Kaltmiete",wmL=p=>isGarU(p.u)?"Gesamt – Ihr Überweisungsbetrag":"Warmmiete – Ihr Überweisungsbetrag";
 const retLine=o=>[o.vermieter,o.vermAdr].map(v=>(v||"").trim()).filter(Boolean).join(" · ");
 const closeTxt=(o,p,V,m)=>((V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank.replace(/ /g,"\u00A0"):"")+"."))+(m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${eur(m.nv,0)} (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer ${kmL(p)}.`)).trim();
@@ -1274,7 +1276,7 @@ function fitSel(){fitInp();const s=$("objSel");s.style.fontSize="";if(!MOB())ret
   const cs=getComputedStyle(s),c=fitSel.c||(fitSel.c=document.createElement("canvas").getContext("2d")),av=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;let f=parseFloat(cs.fontSize);
   while(f>11){c.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;if(c.measureText(o.text).width<=av)break;f-=0.5;}s.style.fontSize=f+"px";}
 addEventListener("resize",()=>requestAnimationFrame(fitSel));
-function load(){const o=O();o.units.forEach(u=>{if(u.nk===undefined)u.nk=u.art==="Wohnung";});Object.values(o.years).forEach(y=>{y.items=y.items.filter(it=>cat(it.art)[2]);migY(y);if(y.gar){y.gar.items=y.gar.items.filter(it=>cat(it.art)[2]);migY(y.gar);}});if(!o.years[o.curYear])o.curYear=Object.keys(o.years).sort().pop();
+function load(){const o=O();o.units.forEach(u=>{if(u.nk===undefined)u.nk=u.art==="Wohnung";if(isGarU(u)){u.fl="";u.pers="";}});Object.values(o.years).forEach(y=>{y.items=y.items.filter(it=>cat(it.art)[2]);migY(y);if(y.gar){y.gar.items=y.gar.items.filter(it=>cat(it.art)[2]);y.gar.items.forEach(it=>{if(!GKEYS.includes(it.key))it.key="we";});migY(y.gar);}});if(!o.years[o.curYear])o.curYear=Object.keys(o.years).sort().pop();
   if(!o.curYear){o.years[YNOW-1]={items:[],u:{}};o.curYear=String(YNOW-1);}
   document.querySelectorAll("[data-k]").forEach(e=>e.value=o[e.dataset.k]??"");
   $("posList").innerHTML=WE_POS.map(p=>`<option value="${p}">`).join("");
@@ -1294,7 +1296,7 @@ document.addEventListener("input",e=>{const el=e.target,o=O();HK=el;
     if(el.dataset.l==="itemsU"&&c.f==="key")it.ks=Date.now();
     if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz")&&Y())yu(it)[c.f]=it[c.f];
     if(el.dataset.l==="units"&&c.f==="verz")renderList("units");
-    if(el.dataset.l==="units"&&c.f==="art"){it.nk=!isGarU(it);renderList("units");}
+    if(el.dataset.l==="units"&&c.f==="art"){it.nk=!isGarU(it);if(isGarU(it)){it.fl="";it.pers="";Object.values(O().years).forEach(y=>{if(y.u&&y.u[it.id])y.u[it.id].pers="";});}renderList("units");}
     if(el.dataset.l==="itemsU"&&c.f==="key")renderList("itemsU");
     if(c.f==="art"&&el.dataset.l!=="units"){it.key=dk(it.art);normItems();renderList("itemsU");}
     if(el.dataset.l==="units"&&c.f!=="mieter"&&c.f!=="n")renderIn();
