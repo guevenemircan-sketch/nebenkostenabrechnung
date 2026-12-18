@@ -366,6 +366,9 @@
     .sb-nav button{justify-content:center;padding:0}
     .sb-lang{justify-content:center;padding:0}
   }
+  @media (min-width:761px) and (max-width:1499px){
+    .tabs button{gap:6px;padding-left:10px;padding-right:10px} .tabs .sn{width:22px;height:22px;font-size:12px} .tabs .sc{width:18px;height:18px} .tabs .sc .ic{width:12px;height:12px}
+  }
   @media (min-width:761px) and (max-width:1099px){
     .ylb{display:none} #objSel{width:220px}
     .tabs{gap:8px} .tabs button{padding:6px 10px;gap:8px;font-size:13px}
@@ -564,7 +567,7 @@
     <button data-tab="angaben"><i class="sn">3</i><span data-i18n="st3">Angaben je Einheit</span><i class="sc"><i data-ic="check"></i></i></button>
     <button data-tab="abr"><i class="sn">4</i><span data-i18n="st4">Abrechnung</span><i class="sc"><i data-ic="check"></i></i></button>
     <button data-tab="ausw"><i class="sn">5</i><span data-i18n="st5">Report</span><i class="sc"><i data-ic="check"></i></i></button>
-    <button data-tab="gar"><i class="sn">6</i><span data-i18n="st6">Garagen &amp; Stellplätze</span><i class="sc"><i data-ic="check"></i></i></button>
+    <button data-tab="gar"><i class="sn">6</i><span data-i18n="st6">Garagen&nbsp;&amp; Stellplätze</span><i class="sc"><i data-ic="check"></i></i></button>
   </nav>
 </header>
 <div id="lTitle"><span id="lTitleT">Objekt</span><button id="bHelpM" type="button" data-i18n-a="t_help" data-i18n-t="t_help" aria-label="Anleitung zu dieser Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg></button></div>
@@ -746,7 +749,7 @@ tr:{app_sb:"Yan Gider Hesab\u0131",app:"Yan Gider Hesabı",st1:"Mülk ve birimle
 const UI_LS="nk-ui-v1";let UI={};try{UI=JSON.parse(localStorage.getItem(UI_LS))||{};}catch(e){}
 let LANG=I18N[UI.lang]?UI.lang:((navigator.languages||[navigator.language||""]).map(s=>String(s).slice(0,2).toLowerCase()).find(s=>I18N[s])||"de");
 // v31: Gewerbe und separat abgerechnete Garagen/Stellplätze
-Object.assign(I18N.de,{st6:"Garagen & Stellplätze",tab_gar:"Garagen",tab6:"6 Garagen & Stellplätze",sub_gar:"Garagen und Stellplätze mit eigenem Mietvertrag separat abrechnen.",a_Gewerbe:"Gewerbe",g_com:"Gewerbe",
+Object.assign(I18N.de,{st6:"Garagen\u00a0& Stellplätze",tab_gar:"Garagen",tab6:"6 Garagen & Stellplätze",sub_gar:"Garagen und Stellplätze mit eigenem Mietvertrag separat abrechnen.",a_Gewerbe:"Gewerbe",g_com:"Gewerbe",
  gar_h:"Separat abgerechnete Garagen und Stellplätze",gar_s:"Eigener Mietvertrag mit eigener Vorauszahlung: eigene Kosten, eigene Verteilung, eigene Briefe.",
  gar_none:"Noch keine Garage und kein Stellplatz mit eigenem Mietvertrag. Setze im Reiter 1 bei der Garage oder dem Stellplatz den Haken „Nebenkosten beteiligt“, wenn ein eigener Mietvertrag mit eigener Vorauszahlung besteht.",
  gar_note:"Diese Kosten werden nur auf die separat vermieteten Garagen und Stellplätze verteilt (nach Fläche, Einheiten oder Miteigentumsanteil), nicht auf die Wohnungen. Garagen und Stellplätze ohne Haken gehören zum Mietvertrag der Wohnung und werden nicht gesondert abgerechnet.",
