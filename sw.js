@@ -1,4 +1,4 @@
-const CACHE = 'nebenkosten-v34';
+const CACHE = 'nebenkosten-v35';
 // Bausteine zum Auslesen der Belege: erst beim ersten Beleg laden, dann dauerhaft behalten (Nummer nur erhöhen, wenn sich lib ändert)
 const LIB = 'nebenkosten-lib-1';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.ico',

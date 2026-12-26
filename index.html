@@ -1517,6 +1517,7 @@ const BKW=[["grundsteuer",/grundsteuer|wohngrundst/],["muell",/abfall(?!e\b)|\bm
   ["wartung_heiz",/wartung.{0,40}(heiz|therme|kessel|brenn)|(heiz|therme|kessel|brennwert)\S*.{0,30}wartung/],["heizkosten",/erdgas|gaslieferung|gasverbrauch|\bgas\b|fernwarme|nahwarme|heizol|warmelieferung|heizkosten|holzpellets/],
   ["strom",/strom(?!ung)|elektrizitat/],["versicherung",/versicherung|haftpflicht/],["schornstein",/schornstein|kaminkehr|feuerstatten|kehrarbeit|kehrgebuhr|abgaswege/],["aufzug",/aufzug|\blift\b/],
   ["reinigung",/gebaudereinigung|treppenhausreinigung|treppenreinigung|hausreinigung|unterhaltsreinigung|glasreinigung/],["ungeziefer",/ungeziefer|schadlingsbek/],["garten",/gartenpflege|gartenarbeit|rasen|hecke|baumschnitt|grunpflege|grunanlage/],["hauswart",/hausmeister|hauswart|objektbetreuung/]];
+const artOf=s=>{const c=BKW.find(([,re])=>re.test(s));return c&&c[0];};
 const BNEG=/abschlag|vorauszahlung|vorausleistung|anzahlung|geleistet|bereits gezahlt|guthaben|nachzahlung|erstattung|restbetrag|restforderung|noch offen|\bfallig\b|\brate\b|vorjahr/,
   BT1=/rechnungsbetrag|rechnungssumme|rechnungsendbetrag|gesamtbetrag|gesamtsumme|gesamtbeitrag|gesamtkosten|endbetrag|endsumme|jahresbetrag|jahresbeitrag|jahrespramie|bruttobetrag|bruttosumme|summe brutto|summe der (abgaben|gebuhren)|summe abgaben|festgesetzt|beitrag.*in hohe von|nunmehr sind von ihnen/,
   BT2=/zu zahlen|zahlbetrag|zahlungsbetrag|\bsumme\b|\bgesamt\b|\btotal\b|\bbetrag\b|\bbeitrag\b|zu uberweisen/;
@@ -1529,9 +1530,8 @@ function belParse(text,o,year,fname){
   const am=i=>{let a=bAmts(L[i]);if(!a.length&&L[i+1]&&(L[i+1].match(/[a-zäöü]/gi)||[]).length<=6)a=bAmts(L[i+1]);return a.filter(v=>v>0);},last=a=>a[a.length-1];
   const tot=(re)=>F.flatMap((s,i)=>{if(!re.test(s)||BNEG.test(s)||(/netto/.test(s)&&!/brutto/.test(s))||(/mwst|ust\b|umsatzsteuer|mehrwertsteuer/.test(s)&&!/ink|einschl|brutto/.test(s)))return[];const a=am(i);return a.length?[last(a)]:[];});
   const t1=tot(BT1),t2=tot(BT2);let total=t1.length?Math.max(...t1):t2.length?Math.max(...t2):0;const T0=[...new Set([...t1,...t2])];
-  const artOf=s=>{const c=BKW.find(([,re])=>re.test(s));return c&&c[0];};
   const C=[];F.forEach((s,i)=>{if(BT1.test(s)||BNEG.test(s)||/steuer(?!.*grund)/.test(s)&&!/grundsteuer/.test(s))return;const a=artOf(s);if(!a)return;const v=am(i),z=bAmts(L[i]);while(z.length&&last(z)<0)z.pop();if(v.length&&!(z.length>2&&last(z)===0))C.push({a,b:last(v),src:L[i]});});
-  const S=a=>c2(sum(a.map(x=>x.b))),hit=a=>a.length>1&&T0.some(t=>Math.abs(t-S(a))<0.015),merge=a=>{const m=[];a.forEach(x=>{const y=m.find(q=>q.a===x.a);if(y){y.b=c2(y.b+x.b);y.src+="\n"+x.src;}else m.push({...x});});return m;};
+  const S=a=>c2(sum(a.map(x=>x.b))),hit=a=>a.length>1&&T0.some(t=>Math.abs(t-S(a))<0.015),merge=a=>{const m=[];a.forEach(x=>{const y=m.find(q=>q.a===x.a);if(y){y.b=c2(y.b+x.b);y.src+="\n"+x.src;y.parts.push(x);}else m.push({...x,parts:[x]});});return m;};
   const uniq=C.filter((x,i)=>!C.some((y,j)=>j<i&&y.a===x.a&&y.b===x.b)),arts=new Set(uniq.map(x=>x.a));
   // Gegenprobe: netto + Steuer = Gesamtbetrag
   const tax=t=>{const A=[...new Set(L.flatMap(bAmts).filter(v=>v>0&&v<t))];return A.some(n=>A.some(m=>{const q=m/n;return Math.abs(n+m-t)<.015&&(q>.13&&q<.195||q>.065&&q<.075);}));};
@@ -1572,8 +1572,14 @@ function belParse(text,o,year,fname){
   if(!ys.length){const m=all.match(/(?:jahr|abrechnung|bescheid|dezember|fur)\s+(20\d\d)/);if(m)ys=[+m[1]];}
   if(!ys.length&&dt)ys=[+dt.slice(-4)];
   if(ys.length&&!ys.includes(+year)){h.push("year");}
-  return{sup,nr:nrm?nrm[1].replace(/[.\-\/]+$/,""):"",date:dt,per,yrs:ys,pos:pos.map(p=>({a:p.a,b:c2(p.b),src:(p.src||"").slice(0,300)})),ok:ok&&!h.includes("sum"),h};}
+  return{sup,nr:nrm?nrm[1].replace(/[.\-\/]+$/,""):"",date:dt,per,yrs:ys,pos:pos.map(p=>({a:p.a,b:c2(p.b),src:(p.src||"").slice(0,300),parts:p.parts})),ok:ok&&!h.includes("sum"),h};}
 
+// Eigene Kostenarten des Nutzers (z. B. „Schmutzwasser“, „Restmüll“) vor den Standardarten bedienen, sonst zählt derselbe Posten doppelt
+function belTarget(pos,items,text){const all=fold(text),E=items.filter(i=>i.art==="eigen"&&String(i.name||"").trim().length>3).map(i=>({i,n:fold(i.name).trim()})),out=[];
+  const find=(a,src)=>{if(!a)return null;const f=fold(src||""),same=E.filter(e=>artOf(e.n)===a),by=l=>l.sort((x,y)=>y.n.length-x.n.length)[0];
+    return(by(E.filter(e=>f.includes(e.n)&&(artOf(e.n)||a)===a))||{}).i||items.find(i=>i.art===a)||(by(same.filter(e=>all.includes(e.n)))||same[0]||{}).i||null;};
+  pos.forEach(p=>(p.parts||[p]).forEach(q=>{const it=find(p.a,q.src),k=it?it.id:p.a,o=out.find(o=>o.k===k);if(o){o.b=c2(o.b+q.b);o.src+="\n"+q.src;}else out.push({k,a:it?it.art:p.a,it:it?it.id:"",b:c2(q.b),src:q.src||""});}));
+  return out.map(({k,...o})=>({...o,src:o.src.slice(0,300)}));}
 const BL={pdf:null,ocr:null,busy:[],q:Promise.resolve(),dlg:null,run:0};
 async function belPdf(blob){if(!BL.pdf)BL.pdf=import(LIBU("pdf.min.mjs")).then(m=>{m.GlobalWorkerOptions.workerSrc=LIBU("pdf.worker.min.mjs");return m;}).catch(e=>{BL.pdf=null;throw e;});
   const m=await BL.pdf;return m.getDocument({data:new Uint8Array(await blob.arrayBuffer()),wasmUrl:LIBU("wasm/"),useSystemFonts:true,isEvalSupported:false}).promise;}
@@ -1606,7 +1612,7 @@ async function belRead(f,type,j){const msg=s=>bMsg([$("blMsg").textContent,s].fi
   try{const blob=new Blob([await f.arrayBuffer()],{type}),hash=await sha(blob),Y0=()=>{const o=DB.objs[j.oid];return o&&o.years[j.yr];};
     if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash)){msg(T("bl_dup",{n:f.name}));return;}
     const rec={id:"b"+uid()+uid(),fn:f.name,type,size:f.size,hash,sc:j.sc,at:new Date().toISOString().slice(0,10),sup:"",nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false};
-    try{const r=await belText(blob,type,step,t=>{const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
+    try{const r=await belText(blob,type,step,t=>{const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&(j.sc==="gar"?gy(y0):y0).items)||[],r.t+"\n"+f.name);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
     try{await BDB.put({id:rec.id,name:f.name,type,blob});}catch(e){msg(T("bl_store",{n:f.name}));return;}
     const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();
   }finally{BL.busy=BL.busy.filter(x=>x!==j);renderBel();}}
@@ -1627,8 +1633,8 @@ function belApply(b){belUndo(b);const y=Y();b.pos.forEach(p=>{if(!p.a&&!p.it)ret
 function belTidy(){const y=Y();y.items=y.items.filter(it=>!(it.rnew&&!itCnt(it.id)&&!N(it.b)));}
 const belSave=()=>{HK=null;save();renderList("itemsU");renderIn();recalc();};
 
-// Ohne Einzelprüfung übernehmbar: Summe eindeutig, kein Scan, richtiges Jahr, keine Reparatur
-const belSure=b=>b.ok&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
+// Ohne Einzelprüfung übernehmbar: Summe eindeutig, kein Scan, richtiges Jahr, keine Reparatur, nichts „Direkt je Einheit“
+const belSure=b=>b.ok&&!b.pos.some(p=>(posIt(p)||{}).key==="dir")&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
 // ----- Anzeige -----
 const posName=p=>{const it=posIt(p);return it?itName(it):p.a?catName(p.a):T("bl_only");};
 function renderBel(){const e=$("blList");if(!e)return;const B=curBel(),J=BL.busy.filter(j=>j.oid===DB.cur&&j.yr===O().curYear&&j.sc===SC),open=B.filter(b=>!belOk(b));
