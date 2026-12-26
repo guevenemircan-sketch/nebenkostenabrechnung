@@ -544,34 +544,43 @@
   .blk{min-width:0;font-size:13.5px;overflow-wrap:anywhere;line-height:1.35} .bla{text-align:right;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .bls{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:13px} .bls .ic{width:16px;height:16px;flex:0 0 auto}
   .bls.ok{background:var(--okbg);color:var(--okfg)} .bls.fil{background:var(--fill2);color:var(--mut)} .bls.warn{background:var(--acc);color:var(--on-acc)} .bls.warn:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
-  #blAll[hidden]{display:none} #blDlg:focus{outline:none} .bdel{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:var(--neg);justify-self:center} .bdel svg{width:19px;height:19px} .bdel:hover{background:var(--warnbg)}
+  #blAll[hidden]{display:none} :is(#blDlg,#dvDlg):focus{outline:none} .bdel{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:var(--neg);justify-self:center} .bdel svg{width:19px;height:19px} .bdel:hover{background:var(--warnbg)}
   .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--acc) 25%,transparent);border-top-color:var(--acc);animation:bspin .9s linear infinite} @keyframes bspin{to{transform:rotate(1turn)}}
   @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
   .hasclip{position:relative} .clip{position:absolute;left:calc(50% + 20px);top:0;display:inline-flex;align-items:center;gap:1px;height:17px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--surface));border-radius:9px;background:color-mix(in srgb,var(--acc) 12%,var(--surface));color:var(--acc);padding:0 5px 0 3px;font-size:11px;font-weight:700;line-height:1} .clip .ic{width:12px;height:12px} .clip::after{content:"";position:absolute;inset:-4px}
-  #blDlg{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--txt);width:min(1180px,calc(100vw - 40px));height:min(860px,calc(100dvh - 40px));max-width:none;max-height:none;box-shadow:0 24px 80px rgba(0,0,0,.35)} #blDlg::backdrop{background:rgba(10,16,28,.5)}
-  #blDlg[open]{display:flex;flex-direction:column}
+  :is(#blDlg,#dvDlg){border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--txt);width:min(1180px,calc(100vw - 40px));height:min(860px,calc(100dvh - 40px));max-width:none;max-height:none;box-shadow:0 24px 80px rgba(0,0,0,.35)} :is(#blDlg,#dvDlg)::backdrop{background:rgba(10,16,28,.5)}
+  :is(#blDlg,#dvDlg)[open]{display:flex;flex-direction:column}
   .bd-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--bd)} .bd-h h2{flex:1;min-width:0;margin:0;font-size:17px;color:var(--txt);overflow-wrap:anywhere;line-height:1.3}
-  #blX{width:36px;height:36px;padding:0;border-radius:18px;border:0;background:var(--fill2);color:var(--txt);display:grid;place-items:center;flex:0 0 auto} #blX svg{width:18px;height:18px}
+  :is(#blX,#dvX){width:36px;height:36px;padding:0;border-radius:18px;border:0;background:var(--fill2);color:var(--txt);display:grid;place-items:center;flex:0 0 auto} :is(#blX,#dvX) svg{width:18px;height:18px}
   #blBody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
   #blView{overflow:auto;background:var(--fill2);padding:14px} #blView canvas,#blView img{display:block;width:100%;height:auto;margin:0 0 12px;background:#fff;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
   .bd-f{overflow:auto;padding:16px 18px} .bd-f h3{margin:16px 0 8px;font-size:14px;color:var(--txt)}
   .bd-g{display:grid;grid-template-columns:1fr 1fr;gap:10px} .bd-g label:first-child{grid-column:1/-1} .bd-f label>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
-  #blDlg .bd-f input,#blDlg .bd-f select{width:100%;height:40px;border-radius:10px;border:1px solid var(--bd);font-size:14px;padding:4px 10px;background-color:var(--input-bg);color:var(--txt)}
+  #blDlg .bd-f input,#blDlg .bd-f select,#dvDlg select{width:100%;height:40px;border-radius:10px;border:1px solid var(--bd);font-size:14px;padding:4px 10px;background-color:var(--input-bg);color:var(--txt)}
   .bh{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.45;background:var(--info-bg);color:var(--txt)} .bh .ic{width:18px;height:18px;flex:0 0 auto;color:var(--info-fg)} .bh.warn{background:var(--warnbg);color:var(--warnfg)} .bh.warn .ic{color:inherit} .bh.ok{background:var(--okbg);color:var(--okfg)} .bh.ok .ic{color:inherit}
   .bp{display:grid;grid-template-columns:minmax(0,1fr) 130px 36px;gap:4px 10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--bd)} .bp .bdel{height:40px;width:36px;padding:0} .bp .bdel:disabled{opacity:.3;cursor:not-allowed} .bpn,.bps{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--mut)} .bpn{color:var(--txt)} .bps{overflow-wrap:anywhere}
   .bd-s{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-weight:700} .bd-s button{height:36px;border-radius:10px;border:1px solid var(--bd);color:var(--txt);font-weight:600}
-  .bd-b{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)} .bd-b button{height:42px;border-radius:10px;font-weight:600;font-size:14px} .bd-b .ghost{justify-content:center;border:1px solid var(--bd);color:var(--txt)} .bd-b button:disabled{opacity:.4} #blOk{margin-left:auto;padding:0 20px}
+  .bd-b{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)} .bd-b button{height:42px;border-radius:10px;font-weight:600;font-size:14px} .bd-b .ghost{justify-content:center;border:1px solid var(--bd);color:var(--txt)} .bd-b button:disabled{opacity:.4} :is(#blOk,#dvOk){margin-left:auto;padding:0 20px}
+  #dvDlg{width:min(780px,calc(100vw - 40px))} #dvBody{flex:1;min-height:0;overflow:auto;padding:16px 18px} #dvBody h3{margin:20px 0 4px;font-size:14px;color:var(--txt)} .bd-h>.ic{width:20px;height:20px}
+  .dvbar{display:flex;align-items:center;gap:10px;margin-top:10px} .dvbar span.t{flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--mut)} .dvbar .ghost{height:38px;border:1px solid var(--bd);border-radius:10px;font-weight:600;color:var(--txt)}
+  .dvi{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.4} .bd-g.dvs{margin-top:12px} .bd-g.dvs label:first-child{grid-column:auto} .dvs label:only-child{grid-column:1/-1} .dvs label>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+  .dvg{padding:12px 0;border-bottom:1px solid var(--bd)} .dvh{display:flex;gap:12px;justify-content:space-between;margin-bottom:8px;line-height:1.35} .dvh>div{min-width:0;overflow-wrap:anywhere} .dvh b{display:block;font-size:14px;font-weight:600} .dvh small{display:block;font-size:12.5px;color:var(--mut)} .dva{font-weight:700;font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums} .dvg.off .dva{color:var(--mut);font-weight:500}
+  .dvn span{display:block;font-size:12.5px;line-height:1.45;margin-top:5px;color:var(--mut)} .dvn .w,.dvr .w,.bpn.w{color:var(--warnfg)} .dvg details{margin-top:6px} .dvg summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--acc);padding:4px 0;line-height:1.4}
+  .dvr{display:grid;grid-template-columns:20px 78px minmax(0,1fr) auto;gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--bd);font-size:13px;line-height:1.4;cursor:pointer} .dvr input{width:18px;height:18px;margin:0} .dvr small{display:block;font-size:12px;color:var(--mut)} .dvt{overflow-wrap:anywhere} .dvd,.dvb{font-variant-numeric:tabular-nums;white-space:nowrap}
+  #dvSum{padding:10px 18px;border-top:1px solid var(--bd);font-weight:700;font-size:14px;text-align:right} #dvSum:empty{display:none} #dvOk[hidden]{display:none}
   @media (max-width:760px){
+    #dvDlg{width:100vw} #dvBody{padding:14px} #dvDlg select{height:46px;font-size:16px} .bd-g.dvs{grid-template-columns:1fr} .dvi,.dvn span,.dvg summary,.dvh small,.dvs label>span{font-size:14px} .dvh b,.dva{font-size:16px} .dvr{grid-template-columns:24px minmax(0,1fr) auto;font-size:15px;padding:10px 0} .dvr input{width:22px;height:22px;grid-row:1/3} .dvd{grid-column:2;grid-row:1;color:var(--mut)} .dvt{grid-column:2;grid-row:2} .dvb{grid-column:3;grid-row:1} .dvr small{font-size:14px}
+    .dvbar{flex-wrap:wrap} .dvbar span.t{flex:1 0 100%;font-size:14px} .dvbar .ghost{flex:1 1 auto;height:46px;font-size:15px;justify-content:center;background:var(--card);padding:0 6px;gap:6px;white-space:nowrap} #dvSum{padding:10px 14px;font-size:16px}
     #blPanel{background:transparent;scroll-margin-top:64px} #blPanel .pt{flex:1} #blPanel .ph .pr{width:100%} #blPanel .ph .pr button{flex:1;height:46px;font-size:16px;justify-content:center} #blPanel .pr:has(#blAll[hidden]){display:none} #blTop{height:42px} #blDrop{font-size:16px;border-radius:14px;padding:18px 12px;background:var(--card)} #blDrop small{font-size:14px}
     #blList:not(:empty){background:var(--card);border-radius:14px;padding:2px 14px;margin-top:12px}
     .blr{grid-template-columns:36px minmax(0,1fr) auto 40px;gap:4px 10px;padding:12px 0} .blr>.ri{grid-row:1/3} .bln{grid-column:2/4;grid-row:1} .bln b{font-size:16px} .bln small,.blk{font-size:14px} .blk{grid-column:2;grid-row:2;color:var(--sec)} .bla{grid-column:3;grid-row:2;font-size:16px;align-self:start}
     .bls{grid-column:2/4;grid-row:3;height:42px;font-size:15px;margin-top:6px} .blr .bdel{grid-column:4;grid-row:1}
     .hasclip{position:static} .hasclip>.ml{order:0} .hasclip>input,.hasclip>.calc{order:2;margin-left:0!important} .clip{order:1;position:relative;left:auto;top:auto;height:auto;border:0;background:none;padding:4px 3px;transform:none;margin-left:auto;margin-right:8px;font-size:14px;min-height:32px} .clip .ic{width:18px;height:18px}
-    #blDlg{width:100vw;height:100dvh;border-radius:0} .bd-h{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+    :is(#blDlg,#dvDlg){width:100vw;height:100dvh;border-radius:0} .bd-h{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
     #blBody{display:block;overflow:auto} #blView{max-height:38vh;padding:10px} .bd-f{overflow:visible;padding:14px}
-    #blDlg .bd-f input,#blDlg .bd-f select{height:46px;font-size:16px} .bp{grid-template-columns:minmax(0,1fr) 40px} .bpk{grid-column:1/-1} .bp .bdel{height:46px;width:40px} .bh,.bpn,.bps,.bd-f label>span{font-size:14px}
-    .bd-b{flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom))} .bd-b .ghost{justify-content:center;flex:1} #blOk{order:-1;flex:1 0 100%;margin:0;height:48px;font-size:16px}}
-  @media print{#blDlg{display:none!important}}
+    #blDlg .bd-f input,#blDlg .bd-f select,#dvDlg select{height:46px;font-size:16px} .bp{grid-template-columns:minmax(0,1fr) 40px} .bpk{grid-column:1/-1} .bp .bdel{height:46px;width:40px} .bh,.bpn,.bps,.bd-f label>span{font-size:14px}
+    .bd-b{flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom))} .bd-b .ghost{justify-content:center;flex:1} :is(#blOk,#dvOk){order:-1;flex:1 0 100%;margin:0;height:48px;font-size:16px}}
+  @media print{:is(#blDlg,#dvDlg){display:none!important}}
 </style>
 </head>
 <body>
@@ -641,7 +650,8 @@
     <div class="row"><button data-add="itemsU" data-i18n="add_cost">+ Kostenart</button><button id="bGrpAdd" data-i18n="add_grp">+ Kostengruppe</button><span id="sumU" style="margin-left:auto;font-weight:700"></span></div>
     <p class="note info" data-i18n="note_costs"></p></div>
   <div class="panel" id="blPanel"><div class="ph"><span class="pi"><i data-ic="doc"></i></span><div class="pt"><h2 data-i18n="bl_h">Belege</h2><div class="ps" data-i18n="bl_ps"></div></div><div class="pr"><button type="button" class="ghost" id="blAll" hidden><i data-ic="check"></i><span></span></button></div></div>
-    <button type="button" id="blDrop"><i data-ic="up"></i><span data-i18n="bl_drop"></span><small data-i18n="bl_drop2"></small></button><input type="file" id="blFile" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden>
+    <button type="button" id="blDrop"><i data-ic="up"></i><span data-i18n="bl_drop"></span><small data-i18n="bl_drop2"></small></button><input type="file" id="blFile" accept="application/pdf,.csv,image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="dvbar"><span class="t" data-i18n="dv_ps"></span><button type="button" class="ghost" id="dvAdd"><i data-ic="up"></i><span data-i18n="dv_add"></span></button><button type="button" class="ghost" id="dvDemo"><i data-ic="doc"></i><span data-i18n="dv_demo"></span></button></div><input type="file" id="dvFile" accept=".csv,.txt,text/csv" hidden>
     <p class="note" id="blMsg" role="status" hidden></p><div id="blList"></div>
     <p class="note info" data-i18n="bl_note"></p></div>
 </div></section>
@@ -690,6 +700,11 @@
     <div class="bd-g"><label><span data-i18n="bl_sup"></span><input type="text" id="bf-sup"></label><label><span data-i18n="bl_date"></span><input type="text" id="bf-date" data-i18n-p="p_dateph"></label><label><span data-i18n="bl_nr"></span><input type="text" id="bf-nr"></label></div>
     <h3 data-i18n="bl_pos"></h3><div id="blPos"></div><div class="bd-s"><button type="button" id="blPAdd" data-i18n="bl_padd"></button><span id="blSum"></span></div></div></div>
   <div class="bd-b"><button type="button" class="ghost" id="blOrig" data-i18n="bl_orig"></button><button type="button" class="ghost" id="blDl" data-i18n="bl_dl"></button><button type="button" class="prim" id="blOk" data-i18n="bl_take"></button></div>
+</dialog>
+<dialog id="dvDlg" aria-labelledby="dvT">
+  <div class="bd-h"><h2 id="dvT"></h2><button type="button" id="dvX" data-i18n-a="t_close" data-i18n-t="t_close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="dvBody"><div id="dvMeta"></div><div id="dvList"></div></div><div id="dvSum"></div>
+  <div class="bd-b"><button type="button" class="ghost" id="dvDl"><span></span></button><button type="button" class="prim" id="dvOk" data-i18n="bl_take"></button></div>
 </dialog>
 <dialog id="setDlg" aria-labelledby="sdT" tabindex="-1">
   <div class="sd-g" aria-hidden="true"></div>
@@ -868,6 +883,23 @@ Object.assign(I18N.tr,{bl_h:"Belgeler",bl_ps:"Fatura veya bildirim yükleyin –
  bl_per:"Dönem: {p}",bl_load:"Belge yükleniyor",bl_gone:"Belgenin aslı bu cihazda değil. „Veri yükle“ ile bir yedek yüklerseniz geri gelir.",bl_noview:"Önizleme yapılamıyor. Lütfen aslını açın.",bl_pages:"Diğer sayfalar asıl belgede, toplam {n}.",
  bl_big:"„{n}“ boş veya 25 MB'tan büyük.",bl_type:"„{n}“: Lütfen PDF, JPG, PNG veya WebP kullanın.",bl_dup:"„{n}“ bu yılda zaten var.",bl_store:"„{n}“ kaydedilemedi. Tarayıcı belleği muhtemelen dolu.",bl_del:"„{n}“ silindi. Geri al ile belge geri gelir.",bl_impbad:"{n} belge yüklenemedi.",
  g_k9:"Faturaları ve bildirimleri burada PDF, fotoğraf veya tarama olarak yükleyin. Uygulama düzenleyeni, gider türünü ve tutarı okur. Kontrol edip giderlere aktarırsınız. Tutarın yanındaki ataş, arkasında bir belge olduğunu gösterir."});
+// v36: DATEV
+Object.assign(I18N.de,{dv_add:"DATEV importieren",dv_demo:"Beispiel ansehen",dv_ps:"Buchungsstapel vom Steuerberater (CSV-Datei)",dv_sup:"DATEV-Import",dv_demo_t:"DATEV-Beispiel",dv_demo_dl:"Beispieldatei speichern",dv_no:"Nicht übernehmen",dv_konto:"Konto {k}",dv_n:"{n} Buchungen",dv_n1:"1 Buchung",dv_show:"{n} Buchungen ansehen",dv_show1:"1 Buchung ansehen",dv_take:"Wird übernommen",dv_skip:"Wird nicht übernommen",dv_skr:"Kontenrahmen",dv_other:"Anderer",dv_ks:"Kostenstelle",dv_choose:"Bitte wählen",dv_all:"Alle zusammen",dv_none:"Keine Kostenbuchungen gefunden. Bitte Kontenrahmen und Kostenstelle prüfen.",dv_done:"{n} DATEV-Buchungen übernommen, zusammen {v}.",
+ dv_bad:"„{n}“ ist kein DATEV-Buchungsstapel. Bitte den Export „Buchungsstapel“ als CSV-Datei verwenden.",dv_kat:"„{n}“ enthält „{k}“ und keine Buchungen. Bitte den Export „Buchungsstapel“ verwenden.",dv_empty:"„{n}“ enthält keine Buchungen.",
+ dv_h_demo:"Alle Buchungen hier sind erfunden. Es wird nichts gespeichert, deine Abrechnung bleibt unverändert.",dv_h_demo2:"Das ist die Beispieldatei mit erfundenen Buchungen. Bitte nicht in eine echte Abrechnung übernehmen.",dv_h_year:"Die Buchungen gehören zu {y}, geöffnet ist das Abrechnungsjahr {c}.",dv_h_ks:"Die Datei enthält {n} Kostenstellen. Bitte die Kostenstelle dieses Hauses wählen.",dv_h_noks:"{n} Buchungen ohne Kostenstelle sind ausgeblendet. Unter „Alle zusammen“ sind sie sichtbar.",dv_h_skr:"Unbekannter Kontenrahmen: Angezeigt werden alle Sachkonten. Bitte die Kostenkonten selbst zuordnen.",dv_h_guess:"Der Kontenrahmen steht nicht in der Datei und wurde aus den Kontonummern geschätzt. Bitte prüfen.",dv_h_bad:"{n} Zeilen waren nicht lesbar und fehlen hier.",dv_h_bu:"Einige Buchungen haben einen Steuerschlüssel. Bitte prüfen, ob die Beträge die Umsatzsteuer enthalten.",
+ dv_w_rep:"Instandhaltung und Reparatur sind nicht umlagefähig.",dv_w_nu:"Verwaltung, Bank und Beratung sind nicht umlagefähig.",dv_w_gb:"Sammelbuchung: Bitte den Abgabenbescheid als Beleg hochladen, dann werden die Kostenarten getrennt.",dv_w_unk:"Kostenart nicht erkannt. Bitte auswählen, falls umlagefähig.",dv_w_off:"Von dir abgewählt.",dv_abs:"Enthält Abschläge. Bitte mit der Jahresabrechnung vergleichen.",
+ dv_dup1:"{n} Buchung(en) abgewählt: schon als Beleg übernommen.",dv_dup2:"{n} Buchung(en) abgewählt: schon aus einer früheren DATEV-Datei übernommen.",dv_dup1r:"Schon als Beleg übernommen",dv_dup2r:"Schon früher importiert",bl_n_mix1:"Achtung: {v} sind schon über Belege eingetragen und werden addiert. Bitte doppelte Kosten abwählen.",bl_n_mix2:"Achtung: {v} sind schon über DATEV eingetragen und werden addiert. Bitte nicht doppelt übernehmen."});
+Object.assign(I18N.en,{dv_add:"Import DATEV",dv_demo:"View example",dv_ps:"Posting batch from the tax adviser (CSV file)",dv_sup:"DATEV import",dv_demo_t:"DATEV example",dv_demo_dl:"Save example file",dv_no:"Do not apply",dv_konto:"Account {k}",dv_n:"{n} postings",dv_n1:"1 posting",dv_show:"View {n} postings",dv_show1:"View 1 posting",dv_take:"Will be applied",dv_skip:"Will not be applied",dv_skr:"Chart of accounts",dv_other:"Other",dv_ks:"Cost centre",dv_choose:"Please choose",dv_all:"All together",dv_none:"No cost postings found. Please check the chart of accounts and cost centre.",dv_done:"{n} DATEV postings applied, {v} in total.",
+ dv_bad:"“{n}” is not a DATEV posting batch. Please use the “Buchungsstapel” export as a CSV file.",dv_kat:"“{n}” contains “{k}” and no postings. Please use the “Buchungsstapel” export.",dv_empty:"“{n}” contains no postings.",
+ dv_h_demo:"All postings here are invented. Nothing is saved and your statement stays unchanged.",dv_h_demo2:"This is the example file with invented postings. Please do not apply it to a real statement.",dv_h_year:"The postings belong to {y}, the open billing year is {c}.",dv_h_ks:"The file contains {n} cost centres. Please choose the one for this building.",dv_h_noks:"{n} postings without a cost centre are hidden. Choose “All together” to see them.",dv_h_skr:"Unknown chart of accounts: all general ledger accounts are shown. Please assign the cost accounts yourself.",dv_h_guess:"The file does not name the chart of accounts; it was estimated from the account numbers. Please check.",dv_h_bad:"{n} lines could not be read and are missing here.",dv_h_bu:"Some postings have a tax key. Please check whether the amounts include VAT.",
+ dv_w_rep:"Maintenance and repairs are not allocable.",dv_w_nu:"Management, bank and advisory costs are not allocable.",dv_w_gb:"Collective posting: please upload the municipal notice as a receipt so the cost types are separated.",dv_w_unk:"Cost type not recognised. Please choose one if it is allocable.",dv_w_off:"Deselected by you.",dv_abs:"Includes instalments. Please compare with the annual bill.",
+ dv_dup1:"{n} posting(s) deselected: already applied as a receipt.",dv_dup2:"{n} posting(s) deselected: already applied from an earlier DATEV file.",dv_dup1r:"Already applied as a receipt",dv_dup2r:"Already imported",bl_n_mix1:"Note: {v} is already entered from receipts and will be added. Please deselect duplicate costs.",bl_n_mix2:"Note: {v} is already entered from DATEV and will be added. Please do not apply it twice."});
+Object.assign(I18N.tr,{dv_add:"DATEV içe aktar",dv_demo:"Örneği göster",dv_ps:"Mali müşavirden kayıt dosyası (CSV)",dv_sup:"DATEV aktarımı",dv_demo_t:"DATEV örneği",dv_demo_dl:"Örnek dosyayı kaydet",dv_no:"Aktarma",dv_konto:"Hesap {k}",dv_n:"{n} kayıt",dv_n1:"1 kayıt",dv_show:"{n} kaydı göster",dv_show1:"1 kaydı göster",dv_take:"Aktarılacak",dv_skip:"Aktarılmayacak",dv_skr:"Hesap planı",dv_other:"Diğer",dv_ks:"Masraf yeri",dv_choose:"Lütfen seçin",dv_all:"Hepsi birlikte",dv_none:"Gider kaydı bulunamadı. Lütfen hesap planını ve masraf yerini kontrol edin.",dv_done:"{n} DATEV kaydı aktarıldı, toplam {v}.",
+ dv_bad:"„{n}“ bir DATEV kayıt dosyası değil. Lütfen „Buchungsstapel“ dışa aktarımını CSV olarak kullanın.",dv_kat:"„{n}“ dosyası „{k}“ içeriyor, kayıt içermiyor. Lütfen „Buchungsstapel“ dışa aktarımını kullanın.",dv_empty:"„{n}“ kayıt içermiyor.",
+ dv_h_demo:"Buradaki tüm kayıtlar uydurmadır. Hiçbir şey kaydedilmez, hesabınız değişmez.",dv_h_demo2:"Bu, uydurma kayıtlar içeren örnek dosyadır. Lütfen gerçek bir hesaba aktarmayın.",dv_h_year:"Kayıtlar {y} yılına ait, açık olan hesap yılı {c}.",dv_h_ks:"Dosyada {n} masraf yeri var. Lütfen bu binanın masraf yerini seçin.",dv_h_noks:"Masraf yeri olmayan {n} kayıt gizlendi. „Hepsi birlikte“ seçilince görünürler.",dv_h_skr:"Bilinmeyen hesap planı: tüm hesaplar gösteriliyor. Lütfen gider hesaplarını kendiniz eşleştirin.",dv_h_guess:"Hesap planı dosyada yok, hesap numaralarından tahmin edildi. Lütfen kontrol edin.",dv_h_bad:"{n} satır okunamadı ve burada eksik.",dv_h_bu:"Bazı kayıtlarda vergi anahtarı var. Lütfen tutarların KDV içerip içermediğini kontrol edin.",
+ dv_w_rep:"Bakım ve onarım giderleri yansıtılamaz.",dv_w_nu:"Yönetim, banka ve danışmanlık giderleri yansıtılamaz.",dv_w_gb:"Toplu kayıt: gider türlerinin ayrılması için lütfen belediye bildirimini belge olarak yükleyin.",dv_w_unk:"Gider türü tanınamadı. Yansıtılabiliyorsa lütfen seçin.",dv_w_off:"Seçimi siz kaldırdınız.",dv_abs:"Avans içeriyor. Lütfen yıllık faturayla karşılaştırın.",
+ dv_dup1:"{n} kaydın seçimi kaldırıldı: belge olarak zaten aktarılmış.",dv_dup2:"{n} kaydın seçimi kaldırıldı: önceki bir DATEV dosyasından aktarılmış.",dv_dup1r:"Belge olarak zaten aktarıldı",dv_dup2r:"Daha önce aktarıldı",bl_n_mix1:"Dikkat: {v} belgelerle zaten girilmiş ve üzerine eklenecek. Lütfen çift giderlerin seçimini kaldırın.",bl_n_mix2:"Dikkat: {v} DATEV ile zaten girilmiş ve üzerine eklenecek. Lütfen iki kez aktarmayın."});
+I18N.de.g_k9+=" Über „DATEV importieren“ liest du den Buchungsstapel deines Steuerberaters ein, „Beispiel ansehen“ zeigt es mit erfundenen Buchungen.";I18N.en.g_k9+=" “Import DATEV” reads your tax adviser’s posting batch; “View example” shows it with invented postings.";I18N.tr.g_k9+=" „DATEV içe aktar“ mali müşavirinizin kayıt dosyasını okur; „Örneği göster“ bunu uydurma kayıtlarla gösterir.";
 const T=(k,p)=>{let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1499,7 +1531,7 @@ document.addEventListener("keydown",e=>{if(!$("tour").hidden){if(e.key==="Escape
     if(k==="z"&&!e.shiftKey){e.preventDefault();histGo(-1);}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();histGo(1);}}});
 // ---------- v34: Belege hochladen, lokal auslesen, in die Kosten übernehmen ----------
 // Alles bleibt im Gerät: PDF-Text über pdf.js, Scans und Fotos über Tesseract (beides liegt im Ordner lib), Originale in IndexedDB.
-const BMAX=25*1024*1024,BTYP={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","image/webp":"webp"},LIBU=p=>new URL("lib/"+p,location.href).href;
+const BMAX=25*1024*1024,BTYP={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","image/webp":"webp","text/csv":"csv"},LIBU=p=>new URL("lib/"+p,location.href).href;
 const BDB={db:null,open(){return BDB.db||(BDB.db=new Promise((ok,no)=>{const r=indexedDB.open("nk-belege",1);r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>{BDB.db=null;no(r.error);};}));},
   async tx(mode,f){const d=await BDB.open();return new Promise((ok,no)=>{const t=d.transaction("files",mode),q=f(t.objectStore("files"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error("Speicher"));});},
   put:r=>BDB.tx("readwrite",s=>s.put(r)),get:id=>BDB.tx("readonly",s=>s.get(id)),all:()=>BDB.tx("readonly",s=>s.getAll()),del:id=>BDB.tx("readwrite",s=>s.delete(id))};
@@ -1603,7 +1635,7 @@ async function belText(blob,type,note,enough){if(type!=="application/pdf"){note(
 const sha=async b=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return"";}};
 const bMsg=s=>{const e=$("blMsg");if(e){e.textContent=s||"";e.hidden=!s;}};
 function belAdd(files){const oid=DB.cur,yr=O().curYear,sc=SC;bMsg("");const bad=[];
-  [...files].forEach(f=>{const type=BTYP[f.type]?f.type:/\.pdf$/i.test(f.name)?"application/pdf":"";if(!type||f.size>BMAX||!f.size){bad.push(T(type?"bl_big":"bl_type",{n:f.name}));return;}
+  [...files].forEach(f=>{const type=/\.(csv|txt)$/i.test(f.name)?"text/csv":BTYP[f.type]?f.type:/\.pdf$/i.test(f.name)?"application/pdf":"";if(!type||f.size>BMAX||!f.size){bad.push(T(type?"bl_big":"bl_type",{n:f.name}));return;}
     const j={id:uid(),n:f.name,oid,yr,sc,s:"wait"};BL.busy.push(j);BL.q=BL.q.then(()=>belRead(f,type,j)).catch(()=>{});});
   if(bad.length)bMsg(bad.join(" "));renderBel();{const r=$("blPanel").getBoundingClientRect();if(r.top>innerHeight-260||r.bottom<120)$("blPanel").scrollIntoView({behavior:"smooth",block:"start"});}
   BL.q=BL.q.then(async()=>{if(!BL.busy.length&&BL.ocr){const w=BL.ocr;BL.ocr=null;(await w).terminate();}}).catch(()=>{});}
@@ -1612,9 +1644,10 @@ async function belRead(f,type,j){const msg=s=>bMsg([$("blMsg").textContent,s].fi
   try{const blob=new Blob([await f.arrayBuffer()],{type}),hash=await sha(blob),Y0=()=>{const o=DB.objs[j.oid];return o&&o.years[j.yr];};
     if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash)){msg(T("bl_dup",{n:f.name}));return;}
     const rec={id:"b"+uid()+uid(),fn:f.name,type,size:f.size,hash,sc:j.sc,at:new Date().toISOString().slice(0,10),sup:"",nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false};
-    try{const r=await belText(blob,type,step,t=>{const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&(j.sc==="gar"?gy(y0):y0).items)||[],r.t+"\n"+f.name);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
+    if(type==="text/csv"){const y0=Y0();if(!y0)return;rec.yr=j.yr;const er=await dvRead(blob,f.name,rec,y0,j.sc,DB.objs[j.oid]);if(er){msg(er);return;}}
+    else try{const r=await belText(blob,type,step,t=>{const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&(j.sc==="gar"?gy(y0):y0).items)||[],r.t+"\n"+f.name);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
     try{await BDB.put({id:rec.id,name:f.name,type,blob});}catch(e){msg(T("bl_store",{n:f.name}));return;}
-    const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();
+    const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();if(rec.dv&&DB.cur===j.oid&&O().curYear===j.yr&&SC===j.sc&&!document.querySelector("dialog[open]"))dvOpen(rec).catch(()=>{});
   }finally{BL.busy=BL.busy.filter(x=>x!==j);renderBel();}}
 
 // ----- Übernahme in die Kosten -----
@@ -1634,30 +1667,31 @@ function belTidy(){const y=Y();y.items=y.items.filter(it=>!(it.rnew&&!itCnt(it.i
 const belSave=()=>{HK=null;save();renderList("itemsU");renderIn();recalc();};
 
 // Ohne Einzelprüfung übernehmbar: Summe eindeutig, kein Scan, richtiges Jahr, keine Reparatur, nichts „Direkt je Einheit“
-const belSure=b=>b.ok&&!b.pos.some(p=>(posIt(p)||{}).key==="dir")&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
+const inDv=p=>{const it=posIt(p);return it&&curBel().some(x=>x.dv&&x.pos.some(q=>q.on&&q.it===it.id));};
+const belSure=b=>b.ok&&!b.dv&&!b.pos.some(p=>(posIt(p)||{}).key==="dir"||inDv(p))&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
 // ----- Anzeige -----
 const posName=p=>{const it=posIt(p);return it?itName(it):p.a?catName(p.a):T("bl_only");};
 function renderBel(){const e=$("blList");if(!e)return;const B=curBel(),J=BL.busy.filter(j=>j.oid===DB.cur&&j.yr===O().curYear&&j.sc===SC),open=B.filter(b=>!belOk(b));
   e.innerHTML=J.map(j=>`<div class="blr busy"><span class="ri big"><i class="spin"></i></span><div class="bln"><b>${esc(j.n)}</b><small>${T("bl_s_"+j.s)}${j.p?" · "+T("bl_page",{p:j.p}):""}</small></div></div>`).join("")+
     B.map(b=>{const ok=belOk(b),n=b.pos.length,st=!ok?["warn","alert","bl_open"]:b.pos.some(p=>p.on)?["ok","check","bl_done"]:["fil","doc","bl_filed"];
       return `<div class="blr"><span class="ri big">${ic("doc")}</span><button type="button" class="bln" data-blo="${b.id}"><b>${esc(b.sup||b.fn)}</b><small>${esc([b.date,b.nr&&T("bl_no",{n:b.nr})].filter(Boolean).join(" · ")||b.fn)}</small></button>
-        <div class="blk">${esc(n>2?T("bl_multi",{n}):b.pos.map(posName).join(", "))}</div><div class="bla">${eur(sum(b.pos.map(p=>N(p.b))),2)}</div>
+        <div class="blk">${esc(n>2?T("bl_multi",{n:new Set(b.pos.map(posName)).size}):b.pos.map(posName).join(", "))}</div><div class="bla">${eur(sum(b.pos.map(p=>N(p.b))),2)}</div>
         <button type="button" class="bls ${st[0]}" data-blo="${b.id}">${ic(st[1])}<span>${T(st[2])}</span></button><button type="button" class="bdel" data-bld="${b.id}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></div>`;}).join("");
   const ready=open.filter(belSure);$("blAll").hidden=ready.length<2;$("blAll").querySelector("span").textContent=T("bl_all",{n:ready.length});
   document.querySelectorAll("#lU tr[data-it]").forEach(tr=>{const n=itBel(tr.dataset.it).length,i=tr.querySelector('[data-f="b"],[id$="-b"].calc');let c=tr.querySelector(".clip");if(!n||!i){if(c)c.remove();return;}
     if(!c){c=document.createElement("button");c.type="button";c.className="clip";i.parentNode.classList.add("hasclip");i.after(c);}c.dataset.bli=tr.dataset.it;const h=ic("clip")+n;if(c.dataset.n!==String(n)){c.innerHTML=h;c.dataset.n=n;}c.title=T("bl_clip",{n});c.setAttribute("aria-label",c.title);});}
 IC.clip='<path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>';
-function posOpts(p){const I=Y().items,cur=posIt(p),v=cur?"i:"+cur.id:p.a?"a:"+p.a:"",has=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`;
-  return op("",T("bl_only"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itName(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!has.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup>`;}
+function posOpts(p,none){const I=Y().items,cur=posIt(p),v=cur?"i:"+cur.id:p.a?"a:"+p.a:"",has=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`;
+  return op("",none||T("bl_only"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itName(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!has.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup>`;}
 function belPosHtml(){const d=BL.dlg.d;$("blPos").innerHTML=d.pos.map((p,i)=>`<div class="bp"><label class="bpk"><span>${T("c_cost")}</span><select data-bp="${i}" data-pf="a">${posOpts(p)}</select></label><label class="bpb"><span>${T("c_betrag")} €</span><input type="number" step="any" data-bp="${i}" data-pf="b" value="${p.b}"></label><button type="button" class="bdel" data-bpd="${i}" title="${T("remove")}" aria-label="${T("remove")}"${d.pos.length<2?" disabled":""}>${TRASH}</button>
     <div class="bpn" id="bpn-${i}"></div>${p.src?`<div class="bps">${T("bl_src")}<br>${esc(p.src).replace(/\n/g,"<br>")}</div>`:""}</div>`).join("");belInfo();}
 // Zeigt je Zeile, was mit dem bisherigen Betrag passiert
-function belInfo(){const D=BL.dlg,d=D.d;const seen={};d.pos.forEach((p,i)=>{const it=posIt(p),e=$("bpn-"+i);if(!p.a&&!p.it){e.textContent=T("bl_n_only");return;}if(!it){e.textContent=T("bl_n_new");return;}
-    if(it.key==="dir"){e.textContent=T("bl_n_dir");return;}
-    const oth=sum(curBel().filter(b=>b.id!==d.id).flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),more=curBel().some(b=>b.id!==d.id&&b.pos.some(q=>q.on&&q.it===it.id)),own=d.pos.some(q=>q.on&&q.it===it.id),bef=own&&!more?N(it.rb0):N(it.b);
-    e.textContent=more||seen[it.id]?T("bl_n_add",{v:eur(more?oth:seen[it.id],2)}):bef?T("bl_n_rep",{v:eur(bef,2)}):T("bl_n_set");seen[it.id]=(seen[it.id]||0)+N(p.b);});
+function posNote(p,d,seen){const it=posIt(p);if(!p.a&&!p.it)return[T("bl_n_only"),0];if(!it)return[T("bl_n_new"),0];if(it.key==="dir")return[T("bl_n_dir"),1];
+  const O1=curBel().filter(b=>b.id!==d.id&&b.pos.some(q=>q.on&&q.it===it.id)),s1=l=>sum(l.flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),mix=O1.filter(b=>!b.dv!==!d.dv),more=O1.length>0,oth=s1(O1),own=d.pos.some(q=>q.on&&q.it===it.id),bef=own&&!more?N(it.rb0):N(it.b);
+  const o=mix.length?[T(d.dv?"bl_n_mix1":"bl_n_mix2",{v:eur(s1(mix),2)}),1]:more||(seen[it.id]&&!d.dv)?[T("bl_n_add",{v:eur(more?oth:seen[it.id],2)}),0]:bef?[T("bl_n_rep",{v:eur(bef,2)}),0]:[T("bl_n_set"),0];seen[it.id]=(seen[it.id]||0)+N(p.b);return o;}
+function belInfo(){const d=BL.dlg.d,seen={};d.pos.forEach((p,i)=>{const[t,w]=posNote(p,d,seen),e=$("bpn-"+i);e.textContent=t;e.classList.toggle("w",!!w);});
   $("blSum").textContent=T("bl_sum",{v:eur(sum(d.pos.map(p=>N(p.b))),2)});}
-async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};const run=++BL.run;
+async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;if(b.dv)return dvOpen(b);const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};const run=++BL.run;
   $("blT").textContent=b.fn;["sup","date","nr"].forEach(k=>$("bf-"+k).value=b[k]||"");
   const hs=[...b.h];$("blHints").innerHTML=(b.ok&&!hs.includes("year")?`<p class="bh ok">${ic("check")}<span>${T(b.pos.length>1?"bl_h_ok2":"bl_h_ok")}</span></p>`:"")+hs.map(k=>`<p class="bh${k==="abs"||k==="ocr"?"":" warn"}">${ic(k==="abs"||k==="ocr"?"info":"alert")}<span>${T("bl_h_"+k,{y:(b.yrs||[]).join(", "),c:O().curYear})}</span></p>`).join("")+(b.per?`<p class="bh">${ic("cal")}<span>${T("bl_per",{p:b.per})}</span></p>`:"");
   belPosHtml();const v=$("blView");v.innerHTML=`<p class="note">${T("bl_load")}</p>`;$("blDl").disabled=$("blOrig").disabled=true;const dl=$("blDlg");cbClose();if(!dl.open)dl.showModal();dl.focus();$("blBody").scrollTop=0;
@@ -1681,7 +1715,7 @@ document.addEventListener("click",e=>{const t=e.target;if(t.id==="blDlg"){belClo
   else if(b.dataset.bli){const l=itBel(b.dataset.bli);if(l.length===1)belOpen(l[0].id);else $("blPanel").scrollIntoView({behavior:"smooth",block:"start"});}
   else if(b.dataset.bld){const y=O().years[O().curYear],x=y.belege.find(q=>q.id===b.dataset.bld);if(x){belUndo(x);y.belege=y.belege.filter(q=>q!==x);belTidy();belSave();bMsg(T("bl_del",{n:x.fn}));}}
   else if(b.dataset.bpd!==undefined&&BL.dlg){BL.dlg.d.pos.splice(+b.dataset.bpd,1);belPosHtml();}
-  else if(b.id==="blPAdd"){BL.dlg.d.pos.push({a:"",b:0,src:""});belPosHtml();}
+  else if(b.id==="blPAdd"&&BL.dlg){BL.dlg.d.pos.push({a:"",b:0,src:""});belPosHtml();}
   else if(b.id==="blX")belClose();
   else if(b.id==="blOk")belTake();
   else if(b.id==="blOrig"&&BL.dlg.url)window.open(BL.dlg.url,"_blank");
@@ -1698,6 +1732,108 @@ async function belExport(){const s=JSON.stringify(DB),used=new Set(allBel().map(
   parts.push("]}");return new Blob(n?parts:[JSON.stringify(DB,null,1)],{type:"application/json"});}
 async function belImport(files){let bad=0;for(const f of Array.isArray(files)?files:[]){try{if(!f||!BTYP[f.type]||typeof f.id!=="string")continue;if(await BDB.get(f.id))continue;
     const s=atob(f.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await BDB.put({id:f.id,name:String(f.name||"Beleg"),type:f.type,blob:new Blob([u],{type:f.type})});}catch(e){bad++;}}if(bad)alert(T("bl_impbad",{n:bad}));}
+// ---------- v36: DATEV-Buchungsstapel (EXTF/DTVF, Kategorie 21) importieren ----------
+const dvNum=s=>{const t=String(s||"").trim();return t?parseFloat(/,/.test(t)?t.replace(/\./g,"").replace(",","."):t):NaN;};
+// Übliche Konten: Kostenart, "-" = nicht umlagefähig, "" = nur Name
+const DVK={"03":{2100:["-","Zinsen"],2375:["grundsteuer","Grundsteuer"],4230:["heizkosten","Heizung"],4240:["","Gas, Strom, Wasser"],4250:["reinigung","Reinigung"],4260:["-","Instandhaltung"],4280:["","Sonstige Raumkosten"],4360:["versicherung","Versicherungen"],4390:["","Sonstige Abgaben"],4800:["-","Reparaturen"],4805:["-","Reparaturen"],4830:["-","Abschreibungen"],4900:["","Sonstige Aufwendungen"],4950:["-","Rechts- und Beratungskosten"],4955:["-","Buchführungskosten"],4957:["-","Abschlusskosten"],4970:["-","Kosten des Geldverkehrs"]},
+  "04":{6220:["-","Abschreibungen"],6300:["","Sonstige Aufwendungen"],6320:["heizkosten","Heizung"],6325:["","Gas, Strom, Wasser"],6330:["reinigung","Reinigung"],6335:["-","Instandhaltung"],6345:["","Sonstige Raumkosten"],6400:["versicherung","Versicherungen"],6430:["","Sonstige Abgaben"],6825:["-","Rechts- und Beratungskosten"],6827:["-","Abschlusskosten"],6830:["-","Buchführungskosten"],6855:["-","Kosten des Geldverkehrs"],7310:["-","Zinsen"],7320:["-","Zinsen"],7680:["grundsteuer","Grundsteuer"]}};
+const DVX={"03":/^(4|2[0-4])/,"04":/^([56]|7[3-6])/},DVREP=/reparatur|instandsetz|instandhalt|austausch|erneuer|ersatzteil|sanierung|modernisier/,DVNU=/rechtsanw|anwalt|steuerber|buchfuhr|kontofuhr|bankgebuhr|zinsen|darlehen|tilgung|abschreib|\bafa\b|(haus|miet|weg-?|objekt)verwalt|verwalterg|verwalterv|\bkfz|maklerprov/;
+async function dvText(blob){const u=await blob.arrayBuffer();try{return new TextDecoder("utf-8",{fatal:true}).decode(u);}catch(e){return new TextDecoder("windows-1252").decode(u);}}
+function dvCsv(t){const R=[];let r=[],s="",q=false;t=t.replace(/^\ufeff/,"");for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){s+='"';i++;}else q=false;}else s+=c;}else if(c==='"'&&!s)q=true;else if(c===";"){r.push(s);s="";}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(s);s="";if(r.length>1||r[0])R.push(r);r=[];}else s+=c;}
+  r.push(s);if(r.length>1||r[0])R.push(r);return R;}
+// Liefert {rows,...} oder {err}
+function dvParse(text,year){const R=dvCsv(text),H=R[0]||[],hd=/^(EXTF|DTVF)$/.test(H[0]);if(hd&&+H[2]!==21)return{err:"dv_kat",n:H[3]||H[2]};
+  const hi=R.findIndex((r,i)=>i<5&&r.some(x=>/^umsatz/i.test(x.trim()))&&r.some(x=>/^konto$/i.test(x.trim())));if(!hd&&hi<0)return{err:"dv_bad"};
+  const h=hi<0?[]:R[hi].map(x=>fold(x).trim()),col=(re,d)=>{const i=h.findIndex(x=>re.test(x));return i<0?(hi<0||hd?d:-1):i;};
+  const C={u:col(/^umsatz/,0),sh:col(/^soll/,1),w:col(/^wkz umsatz/,2),bu2:col(/^basis-?\s?umsatz/,4),k:col(/^konto$/,6),g:col(/^gegenkonto/,7),bu:col(/^bu-?\s?schlussel/,8),d:col(/^belegdatum/,9),nr:col(/^belegfeld 1/,10),t:col(/^buchungstext/,13),ks:col(/^kost ?1\b/,36),gu:col(/^generalumkehr/,117)};
+  const wj=hd&&/^20\d{6}$/.test(H[12])?H[12]:"",wy=wj?+wj.slice(0,4):+year,wm=wj?wj.slice(4):"0101";let bad=0;const rows=[];
+  R.slice(hi<0?(hd?1:0):hi+1).forEach(r=>{const v=i=>i<0?"":String(r[i]??"").trim(),k=v(C.k).replace(/\D/g,""),g=v(C.g).replace(/\D/g,"");let u=dvNum(v(C.u));const w=v(C.w).toUpperCase();if(w&&w!=="EUR"&&dvNum(v(C.bu2)))u=dvNum(v(C.bu2));
+    if(!isFinite(u)||!k||!g){if(r.some(x=>x.trim()))bad++;return;}
+    const dd=v(C.d).replace(/\D/g,""),d=dd.length===3||dd.length===7?"0"+dd:dd,mm=d.slice(2,4),y=d.length===8?+d.slice(4):wy+(mm+d.slice(0,2)<wm?1:0);
+    if(/^(g|1)$/i.test(v(C.gu)))u=-u;rows.push({i:rows.length,u:c2(/^h/i.test(v(C.sh))?-u:u),k,g,bu:!!v(C.bu).replace(/^0+$/,""),d:d.length>=4?d.slice(0,2)+"."+mm+"."+y:"",y,nr:v(C.nr),t:v(C.t),ks:v(C.ks)});});
+  if(!rows.length)return{err:"dv_empty"};
+  const lens=rows.flatMap(r=>[r.k.length,r.g.length]),skl=hd&&+H[13]>=4?+H[13]:Math.max(4,Math.min(...lens));
+  const n4=k=>k.length>skl?"":k.padStart(skl,"0").slice(0,4),all=rows.flatMap(r=>[n4(r.k),n4(r.g)]),cnt=re=>all.filter(k=>re.test(k)).length;rows.forEach(r=>{r.k4=n4(r.k);r.g4=n4(r.g);});
+  const s=hd?String(H[26]||"").trim():"",skr=s==="03"||s==="04"?s:s?"x":cnt(/^(4[2-9]|1[0-2]|8)/)>=cnt(/^(6|18|4[0-1]|7[3-6])/)?"03":"04";
+  const dt=x=>/^\d{8}$/.test(x||"")?x.slice(6)+"."+x.slice(4,6)+"."+x.slice(0,4):"",ks=[...new Set(rows.map(r=>r.ks).filter(Boolean))].sort();
+  return{rows,skr,guess:!s,ks,bad,name:H[16]&&hd?H[16]:"",von:hd?dt(H[14]):"",bis:hd?dt(H[15]):"",yrs:[...new Set(rows.map(r=>r.y))].sort(),demo:hd&&/^beispiel/i.test(H[16]||"")};}
+const dvSig=r=>{let h=5381;for(const c of [r.d,r.k,r.g,r.u,r.nr,r.t].join("|"))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36);};
+// Buchungen eines Kontenrahmens nach Konto und erkannter Kostenart bündeln
+function dvGroups(P,skr,ks,items,mem){const G=new Map(),X=DVX[skr],nm=DVK[skr]||{};
+  P.rows.forEach(r=>{if(ks&&r.ks!==ks)return;[[r.k4,r.u],[r.g4,-r.u]].forEach(([k,u],side)=>{if(!k||(X&&!X.test(k)))return;
+    const f=fold(r.t),d=nm[k]||["",""],kw=artOf(f);let a="",why="";
+    if(DVREP.test(f))why="rep";else if(DVNU.test(f)&&kw!=="grundsteuer")why="nu";else if(kw)a=kw;else if(/grundbesitzabgab|grundabgab|abgabenbescheid|stadtkasse/.test(f))why="gb";else if(d[0]==="-")why=/Instand|Repar/.test(d[1])?"rep":"nu";else if(d[0])a=d[0];else why="unk";
+    if(!X&&!kw)why="unk";
+    const t=a?belTarget([{a,b:0,src:r.t}],items,r.t)[0]:{a:"",it:""},it=t.it&&items.find(i=>i.id===t.it),key=[k,why||a,it&&it.art==="eigen"?fold(it.name).trim():""].join("|");
+    let g=G.get(key);if(!g){g={key,k,name:d[1],why,a:t.a,it:t.it||"",rows:[],abs:false};const m=(mem||{})[key];if(m){const mi=m.a==="eigen"?items.find(i=>i.art==="eigen"&&fold(i.name||"")===m.n):null;if(m.a!=="eigen"||mi){g.a=m.a;g.it=mi?mi.id:(items.find(i=>i.art===m.a)||{}).id||"";g.mem=true;}}G.set(key,g);}
+    if(/abschlag|vorauszahl/.test(f))g.abs=true;g.rows.push({r,u:c2(u),id:r.i+(side?"g":"")});});});
+  return[...G.values()].sort((x,y)=>(x.a||x.it?0:1)-(y.a||y.it?0:1)||x.k.localeCompare(y.k)||y.rows.length-x.rows.length);}
+// Schon über einen Beleg oder einen früheren Stapel enthaltene Buchungen
+function dvDup(b,G,bel){const S=new Map(),nn=s=>fold(String(s||"")).replace(/[^a-z0-9]/g,""),R=bel.filter(x=>!x.dv&&x.pos.some(p=>p.on)),nrs=new Set(R.map(x=>nn(x.nr)).filter(s=>s.length>3)),out=new Map();
+  bel.filter(x=>x.dv&&x.id!==b.id).forEach(x=>(x.dv.s||[]).forEach(s=>S.set(s,(S.get(s)||0)+1)));
+  G.forEach(g=>g.rows.forEach(({r,u,id})=>{const s=dvSig(r)+(id.endsWith("g")?"g":""),n=S.get(s);if(n){S.set(s,n-1);out.set(id,"dv_dup2");return;}
+    if(nn(r.nr).length>3&&nrs.has(nn(r.nr))||u>=1&&R.some(x=>x.pos.some(p=>p.on&&Math.abs(N(p.b)-u)<.005&&(g.it?p.it===g.it:p.a===g.a))))out.set(id,"dv_dup1");}));return out;}
+const DV={d:null};
+// Gemeinsamer Anfang mehrerer Buchungstexte als Überschrift
+const dvTitle=l=>{if(l.length<2)return l[0]||"";const W=l.map(s=>s.split(/\s+/));let n=0;while(W[0][n]&&W.every(w=>w[n]===W[0][n]))n++;return W[0].slice(0,n).join(" ").replace(/[\s,;:\-–]+$/,"");};
+const dvBuild=()=>{const D=DV.d,m=(O().datev||{}).map;D.G=dvGroups(D.P,D.skr,D.ks==="*"?"":D.ks,Y().items,m);D.G.forEach(g=>{const s=D.sel[g.key];if(s!==undefined){if(s.startsWith("i:")&&itById(s.slice(2))){g.it=s.slice(2);g.a=itById(g.it).art;}else if(s.startsWith("a:")){g.a=s.slice(2);g.it="";}else if(!s){g.a=g.it="";}}});
+  D.dup=D.demo?new Map():dvDup(D.b,D.G,curBel());};
+const dvOn=id=>{const D=DV.d;return D.ov[id]!==undefined?!!D.ov[id]:!D.dup.has(id);},dvSum=g=>c2(sum(g.rows.filter(x=>dvOn(x.id)).map(x=>x.u)));
+const dvPos=()=>DV.d.G.filter(g=>(g.a||g.it)&&g.rows.some(x=>dvOn(x.id))).map(g=>{const n=g.rows.filter(x=>dvOn(x.id)).length;return{a:g.a,it:g.it,b:dvSum(g),src:T("dv_konto",{k:g.k})+(g.name?" "+g.name:"")+" · "+T(n===1?"dv_n1":"dv_n",{n})};});
+const dvBlock=()=>{const D=DV.d;return D.P.ks.length>1&&!D.ks;};
+function dvNotes(){const D=DV.d,seen={},own={id:D.b.id,dv:1,pos:D.b.pos||[]};let tot=0,cnt=0;D.G.forEach((g,i)=>{const s=dvSum(g),n=g.rows.filter(x=>dvOn(x.id)).length,on=(g.a||g.it)&&n>0,du=g.rows.filter(x=>!dvOn(x.id)&&D.dup.has(x.id));if(on){tot+=s;cnt+=n;}
+    $("dva-"+i).textContent=eur(s,2);$("dvg-"+i).classList.toggle("off",!on);
+    const L=[];if(on){const [t,w]=posNote({a:g.a,it:g.it,b:s},own,seen);L.push([t,w]);if(g.abs)L.push([T("dv_abs"),1]);}else if(!(g.a||g.it))L.push([T("dv_w_"+(g.why||"off")),g.why==="unk"||g.why==="gb"]);
+    if(du.length)L.push([T(D.dup.get(du[0].id),{n:du.length}),1]);
+    $("dvn-"+i).innerHTML=L.map(([t,w])=>`<span class="${w?"w":""}">${esc(t)}</span>`).join("");});
+  $("dvSum").textContent=T(cnt===1?"dv_n1":"dv_n",{n:cnt})+" · "+eur(tot,2);$("dvOk").disabled=D.demo||dvBlock();}
+function dvRender(){const D=DV.d,P=D.P,y=O().curYear,op=(v,l,c)=>`<option value="${esc(v)}"${v===c?" selected":""}>${esc(l)}</option>`,hs=[];
+  if(D.demo)hs.push(["info","dv_h_demo"]);else if(P.demo)hs.push(["warn","dv_h_demo2"]);if(!P.yrs.includes(+y)||P.yrs.length>1)hs.push(["warn","dv_h_year",{y:P.yrs.join(", "),c:y}]);if(dvBlock())hs.push(["warn","dv_h_ks",{n:P.ks.length}]);
+  if(D.skr==="x")hs.push(["warn","dv_h_skr"]);else if(P.guess)hs.push(["info","dv_h_guess"]);if(P.bad)hs.push(["warn","dv_h_bad",{n:P.bad}]);if(P.rows.some(r=>r.bu))hs.push(["info","dv_h_bu"]);
+  if(D.ks&&D.ks!=="*"){const n=P.rows.filter(r=>!r.ks).length;if(n)hs.push(["info","dv_h_noks",{n}]);}
+  $("dvT").textContent=D.demo?T("dv_demo_t"):D.b.fn;
+  $("dvMeta").innerHTML=`<p class="dvi">${esc([P.name,P.von&&P.bis?P.von+" – "+P.bis:"",T("dv_n",{n:P.rows.length})].filter(Boolean).join(" · "))}</p>`+hs.map(([c,k,p])=>`<p class="bh${c==="warn"?" warn":""}">${ic(c==="warn"?"alert":"info")}<span>${T(k,p)}</span></p>`).join("")+
+    `<div class="bd-g dvs"><label><span>${T("dv_skr")}</span><select id="dvSkr">${op("03","SKR 03",D.skr)}${op("04","SKR 04",D.skr)}${op("x",T("dv_other"),D.skr)}</select></label>${P.ks.length?`<label><span>${T("dv_ks")}</span><select id="dvKs">${P.ks.length>1?op("",T("dv_choose"),D.ks):""}${P.ks.map(k=>op(k,k,D.ks)).join("")}${op("*",T("dv_all"),D.ks)}</select></label>`:""}</div>`;
+  if(dvBlock()||!D.G.length){$("dvList").innerHTML=dvBlock()?"":`<p class="note">${T("dv_none")}</p>`;$("dvSum").textContent="";$("dvOk").disabled=true;return;}
+  let sec="";$("dvList").innerHTML=D.G.map((g,i)=>{const s=g.a||g.it?"dv_take":"dv_skip",hh=s!==sec?`<h3>${T(s)}</h3>`:"";sec=s;const ex=[...new Set(g.rows.map(x=>x.r.t).filter(Boolean))];
+    return hh+`<div class="dvg" id="dvg-${i}"><div class="dvh"><div><b>${esc(dvTitle(ex)||(g.it||g.a?posName(g):"")||g.name||ex[0]||T("dv_konto",{k:g.k}))}</b><small>${esc(T("dv_konto",{k:g.k})+(g.name?" · "+g.name:""))}</small></div><span class="dva" id="dva-${i}"></span></div>
+      <select data-dvs="${i}" aria-label="${T("c_cost")}">${posOpts({a:g.a,it:g.it},T("dv_no"))}</select><div class="dvn" id="dvn-${i}"></div>
+      <details><summary>${T(g.rows.length===1?"dv_show1":"dv_show",{n:g.rows.length})}</summary>${g.rows.map(x=>`<label class="dvr"><input type="checkbox" data-dvr="${x.id}"${dvOn(x.id)?" checked":""}><span class="dvd">${esc(x.r.d)}</span><span class="dvt">${esc(x.r.t||"–")}${x.r.nr?`<small>${esc(T("bl_no",{n:x.r.nr}))}</small>`:""}${D.dup.has(x.id)?`<small class="w">${T(D.dup.get(x.id)+"r")}</small>`:""}</span><span class="dvb">${eur(x.u,2)}</span></label>`).join("")}</details></div>`;}).join("");dvNotes();}
+function dvShow(b,P,demo){const v=b.dv||{},m=O().datev||{},ks=v.ks||(P.ks.length===1?P.ks[0]:P.ks.includes(m.ks)?m.ks:"");DV.d={b,P,demo,skr:v.skr||P.skr,ks:demo?P.ks[0]:ks,sel:{...(v.sel||{})},ov:{...(v.ov||{})}};dvBuild();dvRender();
+  $("dvOk").hidden=!!demo;$("dvDl").querySelector("span").textContent=T(demo?"dv_demo_dl":"bl_dl");const dl=$("dvDlg");cbClose();if(!dl.open)dl.showModal();dl.focus();$("dvBody").scrollTop=0;}
+async function dvOpen(b){const f=await BDB.get(b.id).catch(()=>null);if(!f){bMsg(T("bl_gone"));$("blMsg").scrollIntoView({block:"center"});return;}const P=dvParse(await dvText(f.blob),O().curYear);if(P.err||!curBel().includes(b))return;dvShow(b,P);}
+function dvClose(){DV.d=null;if($("dvDlg").open)$("dvDlg").close();}
+function dvTake(){const D=DV.d,b=curBel().find(x=>x.id===D.b.id);if(!b||D.demo||dvBlock()){return;}const pos=dvPos(),o=O(),mem={...((o.datev||{}).map||{})};
+  D.G.forEach(g=>g.rows.forEach(x=>{if(D.dup.has(x.id))D.ov[x.id]=dvOn(x.id)?1:0;}));
+  Object.entries(D.sel).forEach(([k,s])=>{const it=s.startsWith("i:")?itById(s.slice(2)):null,a=it?it.art:s.slice(2);mem[k]=a==="eigen"?{a,n:fold(it.name||"")}:{a};});
+  const s=D.G.filter(g=>g.a||g.it).flatMap(g=>g.rows.filter(x=>dvOn(x.id)).map(x=>dvSig(x.r)+(x.id.endsWith("g")?"g":"")));
+  belUndo(b);b.pos=pos.length?pos:[{a:"",it:"",b:0,src:""}];b.dv={skr:D.skr,ks:D.ks,sel:D.sel,ov:D.ov,s};o.datev={map:mem,ks:D.ks||""};belApply(b);belSave();dvClose();bMsg(T("dv_done",{n:s.length,v:eur(sum(pos.map(p=>p.b)),2)}));}
+// Aus belRead: Datei prüfen und als Beleg ablegen; Fehler werden als Text gemeldet
+async function dvRead(blob,name,rec,y,sc,o){const P=dvParse(await dvText(blob),rec.yr);delete rec.yr;if(P.err)return T(P.err,{n:name,k:P.n});const m=o.datev||{},ks=P.ks.length===1?P.ks[0]:P.ks.includes(m.ks)?m.ks:"";
+  const G=dvGroups(P,P.skr,ks==="*"?"":ks,(sc==="gar"?gy(y):y).items,m.map).filter(g=>g.a||g.it);Object.assign(rec,{sup:T("dv_sup"),date:P.bis||"",nr:"",ok:false,yrs:P.yrs,dv:{skr:P.skr,ks,s:[]},pos:G.length&&!(P.ks.length>1&&!ks)?G.map(g=>({a:g.a,it:g.it,b:c2(sum(g.rows.map(x=>x.u))),src:""})):[{a:"",b:0,src:""}]});return"";}
+// Erfundene Beispieldatei für das geöffnete Jahr im Aufbau des DATEV-Buchungsstapels
+function dvDemo(){const y=O().curYear,H=["Umsatz","Soll-/Haben-Kennzeichen","WKZ Umsatz","Kurs","Basisumsatz","WKZ Basisumsatz","Konto","Gegenkonto (ohne BU-Schlüssel)","BU-Schlüssel","Belegdatum","Belegfeld 1","Belegfeld 2","Skonto","Buchungstext","Postensperre","Diverse Adressnummer","Geschäftspartnerbank","Sachverhalt","Zinssperre","Beleglink"];
+  for(let i=1;i<9;i++)H.push("Beleginfo - Art "+i,"Beleginfo - Inhalt "+i);H.push("KOST1 - Kostenstelle","KOST2 - Kostenstelle","KOST-Menge","EU-Mitgliedstaat u. UStID (Bestimmung)","EU-Steuersatz (Bestimmung)","Abw. Versteuerungsart","Sachverhalt L+L","Funktionsergänzung L+L","BU 49 Hauptfunktiontyp","BU 49 Hauptfunktionsnummer","BU 49 Funktionsergänzung");for(let i=1;i<21;i++)H.push("Zusatzinformation - Art "+i,"Zusatzinformation - Inhalt "+i);
+  H.push(..."Stück|Gewicht|Zahlweise|Forderungsart|Veranlagungsjahr|Zugeordnete Fälligkeit|Skontotyp|Auftragsnummer|Buchungstyp|USt-Schlüssel (Anzahlungen)|EU-Mitgliedstaat (Anzahlungen)|Sachverhalt L+L (Anzahlungen)|EU-Steuersatz (Anzahlungen)|Erlöskonto (Anzahlungen)|Herkunft-Kz|Leerfeld|KOST-Datum|SEPA-Mandatsreferenz|Skontosperre|Gesellschaftername|Beteiligtennummer|Identifikationsnummer|Zeichnernummer|Postensperre bis|Bezeichnung SoBil-Sachverhalt|Kennzeichen SoBil-Buchung|Festschreibung|Leistungsdatum|Datum Zuord. Steuerperiode|Fälligkeit|Generalumkehr|Steuersatz|Land|Abrechnungsreferenz|BVV-Position (Betriebsvermögensvergleich)|EU-Mitgliedstaat u. UStID (Ursprung)|EU-Steuersatz (Ursprung)|Abw. Skontokonto".split("|"));
+  const B=[];const add=(u,k,d,nr,t,x)=>B.push({u,k,d,nr,t,g:"1200",sh:"S",ks:"100",...x});
+  ["1502","1505","1508","1511"].forEach((d,i)=>add(144.11,"2375",d,"GST-"+(i+1),"Grundsteuer "+(i+1)+". Quartal"));["1003","1006","1009","1012"].forEach((d,i)=>add(188.4,"4240",d,"W-"+(410+i),"Abwasser Musterwerke "+(i+1)+". Quartal"));
+  for(let m=1;m<=12;m++)add(85,"4250","28"+String(m).padStart(2,"0"),"TR-"+(200+m),"Treppenhausreinigung "+String(m).padStart(2,"0"));for(let m=1;m<=4;m++)add(95.2,"4280","20"+String(m*2+2).padStart(2,"0"),"GA-"+(70+m),"Gartenpflege Beispielgrün");
+  add(684.3,"4360","0501","VS-88120","Gebäudeversicherung Musterversicherung",{g:"70010"});add(96.5,"4360","0501","VS-88121","Haus- und Grundbesitzerhaftpflicht",{g:"70010"});add(3120.45,"4240","1512","G-55210","Erdgas Jahresabrechnung",{g:"70011"});add(278.9,"4240","1612","S-55211","Allgemeinstrom Treppenhaus",{g:"70011"});
+  add(74.6,"4280","1204","K-311","Schornsteinfeger Kehrarbeiten");add(165,"4260","0310","H-901","Wartung Heizung");add(842.75,"4260","1810","H-944","Reparatur Heizungspumpe");add(58,"4280","2205","D-17","Dienstleistung laut Rechnung");
+  add(74.6,"4280","1404","K-311","Schornsteinfeger Kehrarbeiten doppelt");add(74.6,"4280","1504","K-311","Storno Schornsteinfeger",{gu:"1"});for(let q=1;q<=4;q++)add(17.7,"4970","30"+String(q*3).padStart(2,"0"),"","Kontoführung Quartal "+q);
+  add(312.4,"4390","1502","GB-2001","Grundbesitzabgaben Musterstadt");add(1450,"1200","0301","","Miete Januar",{g:"8100"});add(455,"4360","0501","VS-77001","Gebäudeversicherung zweites Haus",{ks:"200"});
+  const q=s=>'"'+s+'"',L=B.map(b=>{const r=Array(125).fill("");r[0]=b.u.toFixed(2).replace(".",",");r[1]=q(b.sh);r[2]=q("EUR");r[6]=b.k;r[7]=b.g;r[9]=b.d;r[10]=q(b.nr);r[13]=q(b.t);r[36]=q(b.ks);r[113]="0";r[117]=q(b.gu||"0");return r.join(";");});
+  const HD=['"EXTF"',700,21,'"Buchungsstapel"',13,y+"1231120000000","",'"RE"','""','""',1001,1,y+"0101",4,y+"0101",y+"1231",'"BEISPIEL erfundene Daten"','""',1,0,0,'"EUR"',"",'""',"","",'"03"',"","",'""','""'].join(";");
+  return new Blob([[HD,H.join(";"),...L].join("\r\n")+"\r\n"],{type:"text/csv"});}
+async function dvDemoOpen(){const bl=dvDemo();dvShow({id:"demo",fn:"",pos:[]},dvParse(await dvText(bl),O().curYear),true);}
+$("dvDlg").addEventListener("close",()=>{if(!$("dvDlg").open)DV.d=null;});
+$("dvDlg").addEventListener("change",e=>{const D=DV.d,t=e.target;if(!D)return;if(t.id==="dvSkr"||t.id==="dvKs"){D[t.id==="dvSkr"?"skr":"ks"]=t.value;dvBuild();dvRender();}
+  else if(t.dataset.dvs!==undefined){const g=D.G[+t.dataset.dvs],v=t.value;D.sel[g.key]=v;g.it=v.startsWith("i:")?v.slice(2):"";g.a=v.startsWith("a:")?v.slice(2):g.it?itById(g.it).art:"";if(!v)g.why="off";dvNotes();}
+  else if(t.dataset.dvr!==undefined){D.ov[t.dataset.dvr]=t.checked?1:0;dvNotes();}});
+document.addEventListener("click",async e=>{if(e.target.id==="dvDlg"){dvClose();return;}const b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.id==="dvAdd")$("dvFile").click();else if(b.id==="dvDemo")dvDemoOpen();else if(b.id==="dvX")dvClose();else if(b.id==="dvOk")dvTake();
+  else if(b.id==="dvDl"&&DV.d){if(DV.d.demo)deliver(dvDemo(),"EXTF_Buchungsstapel_Beispiel.csv");else{const f=await BDB.get(DV.d.b.id).catch(()=>null);if(f)deliver(f.blob,f.name);}}});
+$("dvFile").onchange=e=>{belAdd([...e.target.files]);e.target.value="";};
 document.querySelectorAll("i[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 applyLook();applyI18n();
 initDrag();initDragUnits();load();belClean();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
