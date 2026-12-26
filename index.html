@@ -532,6 +532,47 @@
 </style>
 <script>(function(){var u={};try{u=JSON.parse(localStorage.getItem("nk-ui-v1"))||{}}catch(e){}var d=document.documentElement,m=u.mode||"auto";d.setAttribute("data-theme",/^(petrol|plum|bordeaux|bronze)$/.test(u.theme)?u.theme:"marine");d.setAttribute("data-mode",m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");})();</script>
 <style>.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}.gchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc);font-weight:600;font-size:14px;line-height:1.3}.gchip .ic{width:18px;height:18px;flex:0 0 auto}#lUnits input:disabled{opacity:.45;cursor:not-allowed}</style>
+<style>
+  #blPanel.over{outline:2px dashed var(--acc);outline-offset:-6px}
+  #blDrop{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:16px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--acc) 4%,var(--surface));color:var(--acc);font-weight:600;font-size:14px;line-height:1.4}
+  #blDrop:hover{background:color-mix(in srgb,var(--acc) 9%,var(--surface))} #blDrop .ic{width:24px;height:24px} #blDrop small{font-weight:400;font-size:12.5px;color:var(--mut)}
+  #blMsg{margin:10px 0 0} #blList{margin-top:6px}
+  .blr{display:grid;grid-template-columns:40px minmax(0,1.5fr) minmax(0,1.2fr) 120px 150px 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)} .blr:last-child{border-bottom:0}
+  .blr .ri{margin:0;width:36px;height:36px} .blr .ri .ic{width:20px;height:20px}
+  .bln{min-width:0;text-align:left;border:0;background:none;padding:0;color:var(--txt);line-height:1.35;overflow-wrap:anywhere} .bln:hover{background:none} button.bln:hover b{text-decoration:underline}
+  .bln b{display:block;font-size:14px;font-weight:600} .bln small{display:block;font-size:12.5px;color:var(--mut)}
+  .blk{min-width:0;font-size:13.5px;overflow-wrap:anywhere;line-height:1.35} .bla{text-align:right;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bls{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:13px} .bls .ic{width:16px;height:16px;flex:0 0 auto}
+  .bls.ok{background:var(--okbg);color:var(--okfg)} .bls.fil{background:var(--fill2);color:var(--mut)} .bls.warn{background:var(--acc);color:var(--on-acc)} .bls.warn:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
+  #blAll[hidden]{display:none} #blDlg:focus{outline:none} .bdel{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:var(--neg);justify-self:center} .bdel svg{width:19px;height:19px} .bdel:hover{background:var(--warnbg)}
+  .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--acc) 25%,transparent);border-top-color:var(--acc);animation:bspin .9s linear infinite} @keyframes bspin{to{transform:rotate(1turn)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+  .hasclip{position:relative} .clip{position:absolute;left:calc(50% + 20px);top:0;display:inline-flex;align-items:center;gap:1px;height:17px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--surface));border-radius:9px;background:color-mix(in srgb,var(--acc) 12%,var(--surface));color:var(--acc);padding:0 5px 0 3px;font-size:11px;font-weight:700;line-height:1} .clip .ic{width:12px;height:12px} .clip::after{content:"";position:absolute;inset:-4px}
+  #blDlg{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--txt);width:min(1180px,calc(100vw - 40px));height:min(860px,calc(100dvh - 40px));max-width:none;max-height:none;box-shadow:0 24px 80px rgba(0,0,0,.35)} #blDlg::backdrop{background:rgba(10,16,28,.5)}
+  #blDlg[open]{display:flex;flex-direction:column}
+  .bd-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--bd)} .bd-h h2{flex:1;min-width:0;margin:0;font-size:17px;color:var(--txt);overflow-wrap:anywhere;line-height:1.3}
+  #blX{width:36px;height:36px;padding:0;border-radius:18px;border:0;background:var(--fill2);color:var(--txt);display:grid;place-items:center;flex:0 0 auto} #blX svg{width:18px;height:18px}
+  #blBody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+  #blView{overflow:auto;background:var(--fill2);padding:14px} #blView canvas,#blView img{display:block;width:100%;height:auto;margin:0 0 12px;background:#fff;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+  .bd-f{overflow:auto;padding:16px 18px} .bd-f h3{margin:16px 0 8px;font-size:14px;color:var(--txt)}
+  .bd-g{display:grid;grid-template-columns:1fr 1fr;gap:10px} .bd-g label:first-child{grid-column:1/-1} .bd-f label>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+  #blDlg .bd-f input,#blDlg .bd-f select{width:100%;height:40px;border-radius:10px;border:1px solid var(--bd);font-size:14px;padding:4px 10px;background-color:var(--input-bg);color:var(--txt)}
+  .bh{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.45;background:var(--info-bg);color:var(--txt)} .bh .ic{width:18px;height:18px;flex:0 0 auto;color:var(--info-fg)} .bh.warn{background:var(--warnbg);color:var(--warnfg)} .bh.warn .ic{color:inherit} .bh.ok{background:var(--okbg);color:var(--okfg)} .bh.ok .ic{color:inherit}
+  .bp{display:grid;grid-template-columns:minmax(0,1fr) 130px 36px;gap:4px 10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--bd)} .bp .bdel{height:40px;width:36px;padding:0} .bp .bdel:disabled{opacity:.3;cursor:not-allowed} .bpn,.bps{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--mut)} .bpn{color:var(--txt)} .bps{overflow-wrap:anywhere}
+  .bd-s{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-weight:700} .bd-s button{height:36px;border-radius:10px;border:1px solid var(--bd);color:var(--txt);font-weight:600}
+  .bd-b{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)} .bd-b button{height:42px;border-radius:10px;font-weight:600;font-size:14px} .bd-b .ghost{justify-content:center;border:1px solid var(--bd);color:var(--txt)} .bd-b button:disabled{opacity:.4} #blOk{margin-left:auto;padding:0 20px}
+  @media (max-width:760px){
+    #blPanel{background:transparent;scroll-margin-top:64px} #blPanel .pt{flex:1} #blPanel .ph .pr{width:100%} #blPanel .ph .pr button{flex:1;height:46px;font-size:16px;justify-content:center} #blPanel .pr:has(#blAll[hidden]){display:none} #blTop{height:42px} #blDrop{font-size:16px;border-radius:14px;padding:18px 12px;background:var(--card)} #blDrop small{font-size:14px}
+    #blList:not(:empty){background:var(--card);border-radius:14px;padding:2px 14px;margin-top:12px}
+    .blr{grid-template-columns:36px minmax(0,1fr) auto 40px;gap:4px 10px;padding:12px 0} .blr>.ri{grid-row:1/3} .bln{grid-column:2/4;grid-row:1} .bln b{font-size:16px} .bln small,.blk{font-size:14px} .blk{grid-column:2;grid-row:2;color:var(--sec)} .bla{grid-column:3;grid-row:2;font-size:16px;align-self:start}
+    .bls{grid-column:2/4;grid-row:3;height:42px;font-size:15px;margin-top:6px} .blr .bdel{grid-column:4;grid-row:1}
+    .hasclip{position:static} .hasclip>.ml{order:0} .hasclip>input,.hasclip>.calc{order:2;margin-left:0!important} .clip{order:1;position:relative;left:auto;top:auto;height:auto;border:0;background:none;padding:4px 3px;transform:none;margin-left:auto;margin-right:8px;font-size:14px;min-height:32px} .clip .ic{width:18px;height:18px}
+    #blDlg{width:100vw;height:100dvh;border-radius:0} .bd-h{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+    #blBody{display:block;overflow:auto} #blView{max-height:38vh;padding:10px} .bd-f{overflow:visible;padding:14px}
+    #blDlg .bd-f input,#blDlg .bd-f select{height:46px;font-size:16px} .bp{grid-template-columns:minmax(0,1fr) 40px} .bpk{grid-column:1/-1} .bp .bdel{height:46px;width:40px} .bh,.bpn,.bps,.bd-f label>span{font-size:14px}
+    .bd-b{flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom))} .bd-b .ghost{justify-content:center;flex:1} #blOk{order:-1;flex:1 0 100%;margin:0;height:48px;font-size:16px}}
+  @media print{#blDlg{display:none!important}}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -596,9 +637,13 @@
 
 <section class="tab" id="tab-kosten"><div class="full">
   <div class="kpis" id="kKpis"></div>
-  <div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><h2 data-i18n="h_costs">Umlagefähige Kosten</h2></div><table id="lU"></table>
+  <div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><h2 data-i18n="h_costs">Umlagefähige Kosten</h2><div class="pr"><button type="button" class="ghost" id="blTop"><i data-ic="up"></i><span data-i18n="bl_add">Beleg hochladen</span></button></div></div><table id="lU"></table>
     <div class="row"><button data-add="itemsU" data-i18n="add_cost">+ Kostenart</button><button id="bGrpAdd" data-i18n="add_grp">+ Kostengruppe</button><span id="sumU" style="margin-left:auto;font-weight:700"></span></div>
     <p class="note info" data-i18n="note_costs"></p></div>
+  <div class="panel" id="blPanel"><div class="ph"><span class="pi"><i data-ic="doc"></i></span><div class="pt"><h2 data-i18n="bl_h">Belege</h2><div class="ps" data-i18n="bl_ps"></div></div><div class="pr"><button type="button" class="ghost" id="blAll" hidden><i data-ic="check"></i><span></span></button></div></div>
+    <button type="button" id="blDrop"><i data-ic="up"></i><span data-i18n="bl_drop"></span><small data-i18n="bl_drop2"></small></button><input type="file" id="blFile" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden>
+    <p class="note" id="blMsg" role="status" hidden></p><div id="blList"></div>
+    <p class="note info" data-i18n="bl_note"></p></div>
 </div></section>
 
 <section class="tab" id="tab-angaben"><div class="full">
@@ -639,6 +684,13 @@
   <button data-tab="gar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2.2-5.2A1.5 1.5 0 0 1 7.6 6h8.8a1.5 1.5 0 0 1 1.4.8L20 12v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 12h16M6.5 17v2M17.5 17v2"/></svg><span data-i18n="tab_gar">Garagen</span></button>
 </nav>
 <div id="tour" hidden><div id="tSpot"></div><div id="tCard" role="dialog" aria-modal="true" aria-labelledby="tTi"><div class="t-h"><b id="tTi"></b><span id="tNo"></span></div><p id="tTx"></p><div class="t-b"><button type="button" id="tEnd" data-i18n="t_end">Anleitung beenden</button><span class="t-nav"><button type="button" id="tPrev" data-i18n="t_prev">Zurück</button><button type="button" id="tNext" class="prim" data-i18n="t_next">Weiter</button></span></div><button type="button" id="tX" data-i18n-a="t_close" aria-label="Schließen">✕</button></div></div>
+<dialog id="blDlg" aria-labelledby="blT">
+  <div class="bd-h"><h2 id="blT"></h2><button type="button" id="blX" data-i18n-a="t_close" data-i18n-t="t_close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="blBody"><div id="blView"></div><div class="bd-f"><div id="blHints"></div>
+    <div class="bd-g"><label><span data-i18n="bl_sup"></span><input type="text" id="bf-sup"></label><label><span data-i18n="bl_date"></span><input type="text" id="bf-date" data-i18n-p="p_dateph"></label><label><span data-i18n="bl_nr"></span><input type="text" id="bf-nr"></label></div>
+    <h3 data-i18n="bl_pos"></h3><div id="blPos"></div><div class="bd-s"><button type="button" id="blPAdd" data-i18n="bl_padd"></button><span id="blSum"></span></div></div></div>
+  <div class="bd-b"><button type="button" class="ghost" id="blOrig" data-i18n="bl_orig"></button><button type="button" class="ghost" id="blDl" data-i18n="bl_dl"></button><button type="button" class="prim" id="blOk" data-i18n="bl_take"></button></div>
+</dialog>
 <dialog id="setDlg" aria-labelledby="sdT" tabindex="-1">
   <div class="sd-g" aria-hidden="true"></div>
   <div class="sd-h"><h2 id="sdT" data-i18n="settings">Einstellungen</h2><button id="sdDone" type="button" data-i18n="done">Fertig</button></div>
@@ -785,6 +837,37 @@ Object.assign(I18N.tr,{st6:"Garaj ve park yerleri",tab_gar:"Garajlar",tab6:"6 Ga
  g_g4:"Ayrı kiralanan tüm garaj ve park yerlerinin mektuplarını tek bir PDF'te oluşturur.",
  g_o7:"Her satır bir birimdir: türü (daire, işyeri, garaj, otopark, kapalı otopark), konumu ve kiracısı. Garaj ve park yerlerinde alan ve kişi sayısı kilitlidir. Konum mektupta „birim“ olarak görünür. İşyerleri dağıtıma daireler gibi katılır.",
  g_o10:"„Yan giderler dahil“: yalnızca işaretli daireler ve işyerleri hesaplanır. Garaj ve park yerlerinde işaret şu anlama gelir: kendi kira sözleşmesi – bunlar 6. sekmede „Garaj ve park yerleri“ ayrı hesaplanır. „Kira borcu açık“: işaretleyince ödenmeyen aylar ve diğer borç için alanlar çıkar; borç mektupta mahsup edilir."});
+// v34: Belege
+Object.assign(I18N.de,{bl_h:"Belege",bl_ps:"Rechnung oder Bescheid hochladen – die App liest Kostenart und Betrag aus.",bl_add:"Beleg hochladen",bl_drop:"Belege auswählen oder hierher ziehen",bl_drop2:"PDF, Foto oder Scan · mehrere auf einmal möglich",
+ bl_note:"Die Belege werden nur auf diesem Gerät gelesen und gespeichert, nichts wird ins Internet übertragen. „Daten sichern“ nimmt die Originale mit. Bitte jeden Betrag vor der Übernahme kurz prüfen.",
+ bl_s_wait:"Wartet",bl_s_read:"Wird gelesen",bl_s_ocr:"Texterkennung läuft",bl_page:"Seite {p}",bl_open:"Prüfen",bl_done:"Übernommen",bl_filed:"Abgelegt",bl_no:"Nr. {n}",bl_multi:"{n} Kostenarten",bl_all:"{n} sichere übernehmen",bl_clip:"{n} Beleg(e) ansehen",
+ bl_only:"Nur ablegen (nicht umlagefähig)",bl_g1:"In dieser Abrechnung",bl_g2:"Weitere Kostenarten",bl_sup:"Aussteller",bl_date:"Belegdatum",bl_nr:"Belegnummer",bl_pos:"Kosten laut Beleg",bl_padd:"+ Position",bl_take:"In Kosten übernehmen",bl_orig:"Original öffnen",bl_dl:"Herunterladen",bl_src:"Gefunden in:",
+ bl_sum:"Summe: {v}",bl_n_only:"Der Beleg wird gespeichert, aber nicht abgerechnet.",bl_n_new:"Kostenart wird neu angelegt.",bl_n_dir:"Verteilung „Direkt je Einheit“: Beträge bitte im Reiter 3 eintragen.",bl_n_add:"Wird zu {v} aus anderen Belegen addiert.",bl_n_rep:"Ersetzt den bisherigen Betrag von {v}.",bl_n_set:"Wird als Jahresbetrag eingetragen.",
+ bl_h_ok:"Gesamtbetrag auf dem Beleg gefunden.",bl_h_ok2:"Die Positionen ergeben zusammen genau die Summe auf dem Beleg.",bl_h_sum:"Die Positionen passen nicht zur Summe auf dem Beleg. Bitte vergleichen.",bl_h_art:"Kostenart nicht erkannt. Bitte auswählen.",bl_h_nu:"Verwaltungs- und Kontokosten sind nicht umlagefähig. Der Beleg wird nur abgelegt.",bl_h_max:"Kein eindeutiger Gesamtbetrag gefunden. Vorgeschlagen ist der wahrscheinlichste Betrag.",bl_h_mon:"Der Beleg nennt Monatsbeträge. Bitte den Betrag auf das ganze Jahr hochrechnen.",bl_h_mess:"Mess- oder Wertbescheid des Finanzamts: Er enthält keine umlagefähigen Kosten und wird nur abgelegt. Die Grundsteuer steht im Bescheid der Stadt.",bl_h_aend:"Änderungsbescheid mit neuem Jahresbetrag. Ist der erste Bescheid schon übernommen, dort die Zeile ändern und diesen Beleg nur ablegen – sonst zählt der Betrag doppelt.",bl_h_no:"Kein Betrag gefunden. Bitte eintragen.",
+ bl_h_abs:"Eingetragen sind die vollen Kosten, nicht die Nachzahlung nach Abzug der Abschläge.",bl_h_rep:"Der Beleg enthält vermutlich eine Reparatur oder einen Austausch. Dieser Teil ist nicht umlagefähig – Betrag bitte kürzen.",bl_h_ocr:"Aus einem Scan oder Foto gelesen. Zahlen bitte mit dem Original vergleichen.",bl_h_year:"Der Beleg gehört zu {y}, geöffnet ist das Abrechnungsjahr {c}.",bl_h_empty:"Auf dem Beleg war kein Text lesbar. Bitte von Hand eintragen.",bl_h_fail:"Der Beleg konnte nicht ausgelesen werden. Er wird trotzdem gespeichert, Angaben bitte von Hand eintragen.",
+ bl_per:"Zeitraum: {p}",bl_load:"Beleg wird geladen",bl_gone:"Das Original liegt nicht auf diesem Gerät. Über „Daten laden“ mit einer Sicherung kommt es zurück.",bl_noview:"Vorschau nicht möglich. Bitte das Original öffnen.",bl_pages:"Weitere Seiten im Original, insgesamt {n}.",
+ bl_big:"„{n}“ ist leer oder größer als 25 MB.",bl_type:"„{n}“: Bitte PDF, JPG, PNG oder WebP verwenden.",bl_dup:"„{n}“ ist in diesem Jahr schon vorhanden.",bl_store:"„{n}“ konnte nicht gespeichert werden. Der Speicher des Browsers ist vermutlich voll.",bl_del:"„{n}“ gelöscht. Mit Rückgängig kommt der Beleg zurück.",bl_impbad:"{n} Beleg(e) konnten nicht geladen werden.",
+ g_k9:"Hier lädst du Rechnungen und Bescheide als PDF, Foto oder Scan hoch. Die App liest Aussteller, Kostenart und Betrag aus. Du prüfst und übernimmst sie in die Kosten. Die Büroklammer neben einem Betrag zeigt, dass ein Beleg dahintersteht."});
+Object.assign(I18N.en,{bl_h:"Receipts",bl_ps:"Upload an invoice or notice – the app reads the cost type and amount.",bl_add:"Upload receipt",bl_drop:"Choose receipts or drag them here",bl_drop2:"PDF, photo or scan · several at once possible",
+ bl_note:"Receipts are read and stored on this device only; nothing is sent to the internet. “Back up data” includes the originals. Please check every amount before applying it.",
+ bl_s_wait:"Waiting",bl_s_read:"Reading",bl_s_ocr:"Recognising text",bl_page:"page {p}",bl_open:"Check",bl_done:"Applied",bl_filed:"Filed",bl_no:"No. {n}",bl_multi:"{n} cost types",bl_all:"Apply {n} reliable",bl_clip:"View {n} receipt(s)",
+ bl_only:"File only (not allocable)",bl_g1:"In this statement",bl_g2:"More cost types",bl_sup:"Issuer",bl_date:"Receipt date",bl_nr:"Receipt number",bl_pos:"Costs on the receipt",bl_padd:"+ Item",bl_take:"Apply to costs",bl_orig:"Open original",bl_dl:"Download",bl_src:"Found in:",
+ bl_sum:"Total: {v}",bl_n_only:"The receipt is stored but not billed.",bl_n_new:"The cost type will be added.",bl_n_dir:"Distribution “Direct per unit”: please enter the amounts in tab 3.",bl_n_add:"Added to {v} from other receipts.",bl_n_rep:"Replaces the current amount of {v}.",bl_n_set:"Entered as the annual amount.",
+ bl_h_ok:"Total amount found on the receipt.",bl_h_ok2:"The items add up exactly to the total on the receipt.",bl_h_sum:"The items do not match the total on the receipt. Please compare.",bl_h_art:"Cost type not recognised. Please choose one.",bl_h_nu:"Management and bank costs are not allocable. The receipt is only filed.",bl_h_max:"No clear total found. The most likely amount is suggested.",bl_h_mon:"The receipt shows monthly amounts. Please convert the amount to the full year.",bl_h_mess:"Assessment notice from the tax office: it contains no allocable costs and is only filed. The property tax is in the city’s notice.",bl_h_aend:"Amended notice with a new annual amount. If the first notice has already been applied, change the line there and only file this receipt – otherwise the amount counts twice.",bl_h_no:"No amount found. Please enter it.",
+ bl_h_abs:"The full cost is entered, not the balance after deducting instalments.",bl_h_rep:"The receipt probably includes a repair or replacement. That part is not allocable – please reduce the amount.",bl_h_ocr:"Read from a scan or photo. Please compare the figures with the original.",bl_h_year:"The receipt belongs to {y}, the open billing year is {c}.",bl_h_empty:"No readable text on the receipt. Please enter the details by hand.",bl_h_fail:"The receipt could not be read. It is stored anyway; please enter the details by hand.",
+ bl_per:"Period: {p}",bl_load:"Loading receipt",bl_gone:"The original is not on this device. Loading a backup with “Load data” brings it back.",bl_noview:"No preview available. Please open the original.",bl_pages:"More pages in the original, {n} in total.",
+ bl_big:"“{n}” is empty or larger than 25 MB.",bl_type:"“{n}”: please use PDF, JPG, PNG or WebP.",bl_dup:"“{n}” already exists in this year.",bl_store:"“{n}” could not be stored. The browser storage is probably full.",bl_del:"“{n}” deleted. Undo brings the receipt back.",bl_impbad:"{n} receipt(s) could not be loaded.",
+ g_k9:"Upload invoices and notices here as PDF, photo or scan. The app reads the issuer, cost type and amount. You check them and apply them to the costs. The paper clip next to an amount shows that a receipt backs it up."});
+Object.assign(I18N.tr,{bl_h:"Belgeler",bl_ps:"Fatura veya bildirim yükleyin – uygulama gider türünü ve tutarı okur.",bl_add:"Belge yükle",bl_drop:"Belgeleri seçin veya buraya sürükleyin",bl_drop2:"PDF, fotoğraf veya tarama · birden fazla seçilebilir",
+ bl_note:"Belgeler yalnızca bu cihazda okunur ve saklanır, internete hiçbir şey gönderilmez. „Verileri yedekle“ asıl belgeleri de içerir. Lütfen her tutarı aktarmadan önce kontrol edin.",
+ bl_s_wait:"Bekliyor",bl_s_read:"Okunuyor",bl_s_ocr:"Metin tanınıyor",bl_page:"sayfa {p}",bl_open:"Kontrol et",bl_done:"Aktarıldı",bl_filed:"Saklandı",bl_no:"No. {n}",bl_multi:"{n} gider türü",bl_all:"{n} güvenilir belgeyi aktar",bl_clip:"{n} belgeyi göster",
+ bl_only:"Yalnızca sakla (yansıtılamaz)",bl_g1:"Bu hesapta",bl_g2:"Diğer gider türleri",bl_sup:"Düzenleyen",bl_date:"Belge tarihi",bl_nr:"Belge numarası",bl_pos:"Belgedeki giderler",bl_padd:"+ Kalem",bl_take:"Giderlere aktar",bl_orig:"Aslını aç",bl_dl:"İndir",bl_src:"Bulunduğu satır:",
+ bl_sum:"Toplam: {v}",bl_n_only:"Belge saklanır ama hesaba katılmaz.",bl_n_new:"Gider türü yeni eklenir.",bl_n_dir:"Dağıtım „Birim başına doğrudan“: tutarları lütfen 3. sekmede girin.",bl_n_add:"Diğer belgelerdeki {v} tutarına eklenir.",bl_n_rep:"Şu anki {v} tutarının yerine geçer.",bl_n_set:"Yıllık tutar olarak girilir.",
+ bl_h_ok:"Belgede toplam tutar bulundu.",bl_h_ok2:"Kalemlerin toplamı belgedeki toplamla tam olarak aynı.",bl_h_sum:"Kalemler belgedeki toplamla uyuşmuyor. Lütfen karşılaştırın.",bl_h_art:"Gider türü tanınamadı. Lütfen seçin.",bl_h_nu:"Yönetim ve banka giderleri yansıtılamaz. Belge yalnızca saklanır.",bl_h_max:"Net bir toplam bulunamadı. En olası tutar önerildi.",bl_h_mon:"Belgede aylık tutarlar var. Lütfen tutarı tüm yıla çevirin.",bl_h_mess:"Vergi dairesinin matrah bildirimi: yansıtılabilir gider içermez, yalnızca saklanır. Emlak vergisi belediyenin bildiriminde yer alır.",bl_h_aend:"Yeni yıllık tutarı içeren değişiklik bildirimi. İlk bildirim zaten aktarıldıysa satırı orada değiştirin ve bu belgeyi yalnızca saklayın – aksi halde tutar iki kez sayılır.",bl_h_no:"Tutar bulunamadı. Lütfen girin.",
+ bl_h_abs:"Avanslar düşüldükten sonraki fark değil, giderin tamamı girilir.",bl_h_rep:"Belge muhtemelen onarım veya değişim içeriyor. Bu kısım yansıtılamaz – lütfen tutarı azaltın.",bl_h_ocr:"Tarama veya fotoğraftan okundu. Lütfen rakamları asıl belgeyle karşılaştırın.",bl_h_year:"Belge {y} yılına ait, açık olan hesap yılı {c}.",bl_h_empty:"Belgede okunabilir metin yok. Lütfen elle girin.",bl_h_fail:"Belge okunamadı. Yine de saklanır, bilgileri lütfen elle girin.",
+ bl_per:"Dönem: {p}",bl_load:"Belge yükleniyor",bl_gone:"Belgenin aslı bu cihazda değil. „Veri yükle“ ile bir yedek yüklerseniz geri gelir.",bl_noview:"Önizleme yapılamıyor. Lütfen aslını açın.",bl_pages:"Diğer sayfalar asıl belgede, toplam {n}.",
+ bl_big:"„{n}“ boş veya 25 MB'tan büyük.",bl_type:"„{n}“: Lütfen PDF, JPG, PNG veya WebP kullanın.",bl_dup:"„{n}“ bu yılda zaten var.",bl_store:"„{n}“ kaydedilemedi. Tarayıcı belleği muhtemelen dolu.",bl_del:"„{n}“ silindi. Geri al ile belge geri gelir.",bl_impbad:"{n} belge yüklenemedi.",
+ g_k9:"Faturaları ve bildirimleri burada PDF, fotoğraf veya tarama olarak yükleyin. Uygulama düzenleyeni, gider türünü ve tutarı okur. Kontrol edip giderlere aktarırsınız. Tutarın yanındaki ataş, arkasında bir belge olduğunu gösterir."});
 const T=(k,p)=>{let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1076,7 +1159,7 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   if(SC==="main"){const C=inCols(),s1=!!String(o.name||"").trim()&&o.units.length>0,s2=y.items.some(it=>ib(it,x)>0),zz=k=>sum(x.P.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));
    const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?sum(x.P.map(p=>N(p.dz[c.it.id])))>0:true),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3,ausw:s1&&s2&&s3};
    document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.classList.toggle("done",!!D[b.dataset.tab]));}
-  garMark();renderGarInfo();
+  garMark();renderGarInfo();renderBel();
   // Einzelabrechnung
   const ds=$("detSel"),cur=ds.value;ds.innerHTML=x.P.map(p=>`<option value="${p.id}">${esc(p.n)}${p.mieter?" – "+esc(p.mieter):""}</option>`).join("");if(cur&&x.P.some(p=>p.id===cur))ds.value=cur;
   const p=x.P.find(q=>q.id===ds.value)||x.P[0];
@@ -1096,7 +1179,7 @@ const MOB=()=>matchMedia("(max-width:760px)").matches;
 const TAB_T=k=>T("tab_"+k);let CUR_TAB="objekt";
 function setHead(k){$("hSub").textContent=T("sub_"+k);$("hTile").innerHTML=ic(TAB_IC[k]);}
 // Reiter 6 nutzt dieselben Bausteine wie Kosten und Abrechnung – sie wandern hierher und rechnen mit dem Garagen-Kostentopf
-const GMV=["kKpis","lU","tDist","tDet","bPdfAll"];let GMH=null;
+const GMV=["kKpis","lU","blFile","tDist","tDet","bPdfAll"];let GMH=null;
 function swapPanels(){if(!GMH)GMH=GMV.map(id=>{const el=id==="kKpis"?$(id):$(id).closest(".panel");return{el,par:el.parentNode,nx:el.nextSibling};});
   if(SC==="gar"){const s=$("garSlot");GMH.forEach(h=>s.appendChild(h.el));}else GMH.slice().reverse().forEach(h=>h.par.insertBefore(h.el,h.nx));}
 function garMark(){const o=O(),y=o.years[o.curYear];if(!y)return;const n=o.units.filter(inGar).length,ok=!n||(y.gar&&y.gar.items.some(it=>cat(it.art)[2]&&N(it.b)>0));
@@ -1341,7 +1424,7 @@ async function preview(){const w=window.open("","_blank"),msg=$("pdfMsg");try{aw
   const url=URL.createObjectURL(withDE(()=>makePdf([$("detSel").value])).output("blob"));if(w)w.location.href=url;else window.open(url,"_blank");setTimeout(()=>URL.revokeObjectURL(url),120000);}
 $("bPdfAll").onclick=()=>savePdf(X.P.map(p=>p.id));
 $("bPdfOne").onclick=()=>savePdf([$("detSel").value]);
-$("bExp").onclick=()=>deliver(new Blob([JSON.stringify(DB,null,1)],{type:"application/json"}),`nebenkosten-${new Date().toISOString().slice(0,10)}.json`);
+$("bExp").onclick=async()=>deliver(await belExport(),`nebenkosten-${new Date().toISOString().slice(0,10)}.json`);
 $("bImp").onclick=()=>$("impFile").click();
 // Import: eigene Sicherung oder Objekte aus dem Immobilien-Rechner übernehmen
 $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);let n=0;
@@ -1351,12 +1434,12 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
       [...(src.m.units||[]),...(src.m.ext||[])].forEach((u,k)=>{y.u[units[k].id]={pers:N(u.pers),vz:N(u.vz),zm:{...(u.zm||{})},zs:{...(u.zs||{})}};});
       o={name:src.name,strasse:(src.lage2&&src.lage2.strasse)||"",ort:(src.lage2&&src.lage2.stadt)||"",vermieter:"",vermAdr:"",bank:"",printDate:"",units,years:{[YNOW-1]:y},curYear:String(YNOW-1)};}
     if(!o.years||!o.units)return;DB.objs[DB.objs[id]?id+"_"+uid():id]=o;n++;});
-  if(!n)throw 0;save();load();alert(T("i_loaded",{n}));}catch(x){alert(T("e_file"));}e.target.value="";};rd.readAsText(f);};
+  if(!n)throw 0;save();load();belImport(d.files);alert(T("i_loaded",{n}));}catch(x){alert(T("e_file"));}e.target.value="";};rd.readAsText(f);};
 
 // ---------- Anleitung je Seite (geführte Tour) ----------
 const TOUR={objekt:[[null,"g_o0"],["#objSel","g_o1"],["#yearSel","g_o2"],["[data-k=name]","g_o3"],["[data-k=strasse]","g_o4"],["[data-k=vermieter]","g_o5"],["[data-k=bank]","g_o6"],
     ["#lUnits","g_o7"],["#lUnits","g_o8"],["#lUnits","g_o9"],["#lUnits","g_o10"],["[data-add=units]","g_o11"],["#hist","g_o12"],["#bMore","g_o13"],["#side","g_o15"],["#bHelp","g_o14"],["#bHelpM","g_o14"]],
-  kosten:[[null,"g_k0"],["#kKpis","g_k1"],["#lU","g_k2"],["#lU","g_k3"],["#lU","g_k4"],["#lU","g_k5"],["[data-add=itemsU]","g_k6"],["#bGrpAdd","g_k7"],["#sumU","g_k8"]],
+  kosten:[[null,"g_k0"],["#kKpis","g_k1"],["#lU","g_k2"],["#lU","g_k3"],["#lU","g_k4"],["#lU","g_k5"],["[data-add=itemsU]","g_k6"],["#bGrpAdd","g_k7"],["#sumU","g_k8"],["#blPanel","g_k9"]],
   angaben:[[null,"g_a0"],["#tIn","g_a1"],["#tIn","g_a2"],["#tIn","g_a3"],["#inInfo","g_a5"],["#inNote","g_a4"]],
   abr:[[null,"g_r0"],["#tDist","g_r1"],["#tDist","g_r2"],["#detSel","g_r3"],["#bPrev","g_r8"],["#tDet","g_r4"],["[data-k=printDate]","g_r5"],["#bPdfAll","g_r6"],["#bPdfOne","g_r7"]],
   ausw:[[null,"g_s0"],["#dD","g_s1"],["#dA","g_s2"],["#dB","g_s3"],["#dH","g_s6"],["#dC","g_s4"],["#tVj","g_s5"]],
@@ -1414,9 +1497,204 @@ document.addEventListener("keydown",e=>{if(!$("tour").hidden){if(e.key==="Escape
   if(e.key==="Escape"&&!$("moreMenu").hidden){moreMenu(false);$("bMore").focus();return;}
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){const k=e.key.toLowerCase();
     if(k==="z"&&!e.shiftKey){e.preventDefault();histGo(-1);}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();histGo(1);}}});
+// ---------- v34: Belege hochladen, lokal auslesen, in die Kosten übernehmen ----------
+// Alles bleibt im Gerät: PDF-Text über pdf.js, Scans und Fotos über Tesseract (beides liegt im Ordner lib), Originale in IndexedDB.
+const BMAX=25*1024*1024,BTYP={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","image/webp":"webp"},LIBU=p=>new URL("lib/"+p,location.href).href;
+const BDB={db:null,open(){return BDB.db||(BDB.db=new Promise((ok,no)=>{const r=indexedDB.open("nk-belege",1);r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>{BDB.db=null;no(r.error);};}));},
+  async tx(mode,f){const d=await BDB.open();return new Promise((ok,no)=>{const t=d.transaction("files",mode),q=f(t.objectStore("files"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error("Speicher"));});},
+  put:r=>BDB.tx("readwrite",s=>s.put(r)),get:id=>BDB.tx("readonly",s=>s.get(id)),all:()=>BDB.tx("readonly",s=>s.getAll()),del:id=>BDB.tx("readwrite",s=>s.delete(id))};
+const allBel=()=>Object.values(DB.objs).flatMap(o=>Object.values(o.years||{}).flatMap(y=>y.belege||[]));
+// Gelöschte Belege bleiben 30 Tage liegen, damit „Rückgängig“ das Original wiederfindet
+async function belClean(){try{const used=new Set(allBel().map(b=>b.id)),now=Date.now();for(const f of await BDB.all()){
+  if(used.has(f.id)){if(f.del){delete f.del;await BDB.put(f);}}else if(!f.del){f.del=now;await BDB.put(f);}else if(now-f.del>30*864e5)await BDB.del(f.id);}}catch(e){}}
+
+// ----- Auslesen -----
+const c2=x=>Math.round(x*100)/100;
+const fold=s=>s.toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss");
+const bAmts=s=>[...s.replace(/(?<![\d.,] ?|\d)(\d{1,3}) (?=\d{3},\d\d(\D|$))/g,"$1.").replace(/(\d)\s?\.\s?(?=\d{3}(\D|$))/g,"$1.").replace(/(\d) ?, ?(?=\d\d(\D|$))/g,"$1,").matchAll(/(?<![\d.,])(-\s?)?(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})(?![\d,])(?!\s?(?:%|ct\b|cent|m²|m³|m2|m3|qm|kwh|cbm))(-(?!\s?\d))?/gi)].map(m=>(m[1]||m[4]?-1:1)*parseFloat(m[2].replace(/\./g,"")+"."+m[3]));
+const BKW=[["grundsteuer",/grundsteuer|wohngrundst/],["muell",/abfall(?!e\b)|\bmull\b|mull(abfuhr|beseitig|gebuhr|entsorg|behalter|tonne|gefass)|restmull|biomull|hausmull|sperrmull|biotonne|papiertonne|restabfall|wertstoff/],["strassen",/strassenreinigung|(an|hinter)lieger.*reinigung|reinigungsklasse/],["winter",/winterdienst|winterwartung|streudienst|schneeraum/],
+  ["abwasser",/abwasser|schmutzwasser|niederschlagswasser|regenwasser|entwasserung|kanalgebuhr|kanalbenutzung/],["wasser",/trinkwasser|frischwasser|wasserversorgung|wasserverbrauch|wasserlieferung|wassergeld|wasserpreis|\bwasser\b/],
+  ["wartung_heiz",/wartung.{0,40}(heiz|therme|kessel|brenn)|(heiz|therme|kessel|brennwert)\S*.{0,30}wartung/],["heizkosten",/erdgas|gaslieferung|gasverbrauch|\bgas\b|fernwarme|nahwarme|heizol|warmelieferung|heizkosten|holzpellets/],
+  ["strom",/strom(?!ung)|elektrizitat/],["versicherung",/versicherung|haftpflicht/],["schornstein",/schornstein|kaminkehr|feuerstatten|kehrarbeit|kehrgebuhr|abgaswege/],["aufzug",/aufzug|\blift\b/],
+  ["reinigung",/gebaudereinigung|treppenhausreinigung|treppenreinigung|hausreinigung|unterhaltsreinigung|glasreinigung/],["ungeziefer",/ungeziefer|schadlingsbek/],["garten",/gartenpflege|gartenarbeit|rasen|hecke|baumschnitt|grunpflege|grunanlage/],["hauswart",/hausmeister|hauswart|objektbetreuung/]];
+const BNEG=/abschlag|vorauszahlung|vorausleistung|anzahlung|geleistet|bereits gezahlt|guthaben|nachzahlung|erstattung|restbetrag|restforderung|noch offen|\bfallig\b|\brate\b|vorjahr/,
+  BT1=/rechnungsbetrag|rechnungssumme|rechnungsendbetrag|gesamtbetrag|gesamtsumme|gesamtbeitrag|gesamtkosten|endbetrag|endsumme|jahresbetrag|jahresbeitrag|jahrespramie|bruttobetrag|bruttosumme|summe brutto|summe der (abgaben|gebuhren)|summe abgaben|festgesetzt|beitrag.*in hohe von|nunmehr sind von ihnen/,
+  BT2=/zu zahlen|zahlbetrag|zahlungsbetrag|\bsumme\b|\bgesamt\b|\btotal\b|\bbetrag\b|\bbeitrag\b|zu uberweisen/;
+const BFIRM=/\b(gmbh|ag|kg|ohg|gbr|ug|e\.? ?k\.?|eg|mbh|aor|a\.?o\.?r\.?|e\. ?v\.|se)(?![\w-])|^(stadt|gemeinde|markt|landkreis|kreis|stadtwerke|stadtverwaltung|zweckverband|abfallwirtschaft|finanzamt)\b|stadtwerke|versicherung(en)?$|(?<!rger)meister\b|provinzial|allianz|devk|\bhuk\b|\baxa\b|\bergo\b|gothaer|\blvm\b|signal iduna|r\+v|zurich|generali|debeka|barmenia/i;
+const MON=["januar","februar","marz","april","mai","juni","juli","august","september","oktober","november","dezember"];
+const bDates=s=>[...fold(s).matchAll(/(\d{1,2})\. ?(\d{1,2})\. ?(20\d\d|\d\d)(?!\d)|(\d{1,2})\. ?([a-z]+) (20\d\d)/g)].map(m=>{const d=+(m[1]||m[4]),mo=m[2]?+m[2]:MON.indexOf(m[5])+1,y=+(m[3]||m[6]);return d>0&&d<32&&mo>0&&mo<13?{i:m.index,s:String(d).padStart(2,"0")+"."+String(mo).padStart(2,"0")+"."+(y<100?2000+y:y),y:y<100?2000+y:y}:null;}).filter(Boolean);
+function belParse(text,o,year,fname){
+  const L=text.split(/\n/).map(s=>s.replace(/\u00a0/g," ").replace(/\bG ?m ?b ?H\b/g,"GmbH").trim()).filter(Boolean),F=L.map(fold),all=F.join("\n"),h=[];
+  // Beträge einer Zeile; steht dort keiner, zählt die nächste Zeile, wenn sie fast nur aus Zahlen besteht
+  const am=i=>{let a=bAmts(L[i]);if(!a.length&&L[i+1]&&(L[i+1].match(/[a-zäöü]/gi)||[]).length<=6)a=bAmts(L[i+1]);return a.filter(v=>v>0);},last=a=>a[a.length-1];
+  const tot=(re)=>F.flatMap((s,i)=>{if(!re.test(s)||BNEG.test(s)||(/netto/.test(s)&&!/brutto/.test(s))||(/mwst|ust\b|umsatzsteuer|mehrwertsteuer/.test(s)&&!/ink|einschl|brutto/.test(s)))return[];const a=am(i);return a.length?[last(a)]:[];});
+  const t1=tot(BT1),t2=tot(BT2);let total=t1.length?Math.max(...t1):t2.length?Math.max(...t2):0;const T0=[...new Set([...t1,...t2])];
+  const artOf=s=>{const c=BKW.find(([,re])=>re.test(s));return c&&c[0];};
+  const C=[];F.forEach((s,i)=>{if(BT1.test(s)||BNEG.test(s)||/steuer(?!.*grund)/.test(s)&&!/grundsteuer/.test(s))return;const a=artOf(s);if(!a)return;const v=am(i),z=bAmts(L[i]);while(z.length&&last(z)<0)z.pop();if(v.length&&!(z.length>2&&last(z)===0))C.push({a,b:last(v),src:L[i]});});
+  const S=a=>c2(sum(a.map(x=>x.b))),hit=a=>a.length>1&&T0.some(t=>Math.abs(t-S(a))<0.015),merge=a=>{const m=[];a.forEach(x=>{const y=m.find(q=>q.a===x.a);if(y){y.b=c2(y.b+x.b);y.src+="\n"+x.src;}else m.push({...x});});return m;};
+  const uniq=C.filter((x,i)=>!C.some((y,j)=>j<i&&y.a===x.a&&y.b===x.b)),arts=new Set(uniq.map(x=>x.a));
+  // Gegenprobe: netto + Steuer = Gesamtbetrag
+  const tax=t=>{const A=[...new Set(L.flatMap(bAmts).filter(v=>v>0&&v<t))];return A.some(n=>A.some(m=>{const q=m/n;return Math.abs(n+m-t)<.015&&(q>.13&&q<.195||q>.065&&q<.075);}));};
+  let pos=null,ok=false;
+  if(arts.size>1){const mx=[...arts].map(a=>uniq.filter(x=>x.a===a).sort((p,q)=>q.b-p.b)[0]);
+    let best=hit(C)?C:hit(uniq)?uniq:hit(mx)?mx:null;
+    if(!best&&uniq.length<=10)for(let m=3;m<1<<uniq.length&&!best;m++){const a=uniq.filter((_,k)=>m>>k&1);if(new Set(a.map(x=>x.a)).size===arts.size&&hit(a))best=a;}
+    // Aufstellung ohne beschriftete Summe: zusammenhängende Zeilen, deren Summe irgendwo im Beleg steht
+    if(!best){const A=new Set(L.flatMap(bAmts).map(c2));for(let n=C.length;n>2&&!best;n--)for(let k=0;k+n<=C.length&&!best;k++){const a=C.slice(k,k+n);if(new Set(a.map(x=>x.a)).size>1&&A.has(S(a)))best=a;}}
+    if(best){pos=merge(best);ok=true;total=S(best);}
+    else if(/grundbesitzabgaben|abgabenbescheid|gebuhrenbescheid|heranziehungsbescheid/.test(all)){pos=merge(uniq);h.push("sum");}}
+  const mess=/grundsteuermessb|grundsteuerwertb/.test(all)&&/finanzamt/.test(all);
+  if(mess){pos=[{a:"",b:0,src:""}];ok=false;h.length=0;h.push("mess");}
+  if(!ok&&!mess&&uniq.length&&/erhohungsbetrag|ermassigung \(-|anderungsbescheid/.test(all)){pos=merge(uniq);h.length=0;h.push("aend");}
+  if(!pos){const sc={};BKW.forEach(([a,re])=>{const g=new RegExp(re.source,"g");F.forEach((s,i)=>{const n=(s.match(g)||[]).length;if(n)sc[a]=(sc[a]||0)+n*(i<14?2:1);});if(g.test(fold(fname||"")))sc[a]=(sc[a]||0)+4;});
+    if(sc.wartung_heiz)sc.wartung_heiz+=6;if(sc.schornstein)sc.schornstein+=5;if(sc.versicherung)sc.versicherung+=/versicherungsschein|versicherungsnummer|versicherungsteuer|beitragsrechnung|police/.test(all)?12:-1;
+    // „Leitungswasser“ und Ähnliches zählt nicht, Firmennamen wie „Heizungsbau“ auch nicht
+    const nu=/verwaltergebuhr|verwaltervergutung|verwaltungsgebuhr|kontofuhrung|^[\W\d]*(haus|weg-?|miet)verwaltung\b(?!.*(mbh|kg|\bag\b))/m.test(all),b=Object.entries(sc).filter(([,v])=>v>0).sort((p,q)=>q[1]-p[1])[0];
+    const a=nu&&(!b||b[1]<8)?"":b?b[0]:"";if(nu&&!a)h.push("nu");else if(!a)h.push("art");
+    if(!total){const v=L.flatMap(bAmts).filter(v=>v>0);total=v.length?Math.max(...v):0;h.push(total?"max":"no");}else if(t1.length||tax(total))ok=true;else h.push("max");
+    const si=F.findIndex((s,i)=>(BT1.test(s)||BT2.test(s))&&am(i).includes(total));pos=[{a,b:total,src:si<0?"":L[si]}];}
+  // Abgabenbescheid, aber nicht in Einzelkosten zerlegt: nie als sicher werten
+  if(!mess&&pos.length<2&&!h.includes("aend")&&!h.includes("sum")&&/grundbesitzabgaben|abgabenbescheid/.test(all)){ok=false;h.push("sum");}
+  if(/abschlag|vorauszahlung/.test(all)&&!mess&&!/abgabenbescheid|grundbesitzabgaben/.test(all))h.push("abs");
+  if(/jeden monats|monatlich(er)? (beitrag|betrag|zahl)/.test(all))h.push("mon");
+  if(/reparatur|instandsetzung|austausch|erneuer(ung|n)|ersatzteil/.test(all))h.push("rep");
+  // Aussteller: erste Zeile mit Firma oder Behörde, die nicht der Vermieter selbst ist
+  const me=[o.vermieter,o.name].map(s=>fold(String(s||"")).trim()).filter(s=>s.length>3);let sup="";
+  const im=L.slice(0,40).map(l=>l.match(/^\W*([^,·•|\d]{3,50}?)\s*[,·•|]\s*[^,·•|]{3,40}\d+ ?[a-z]?\s*[,·•|-]\s*(?:D-)?\d{5}\s/)).find(m=>m&&!me.some(q=>fold(m[1]).includes(q))),st=text.match(/Stadtverwaltung\b.{0,40}?\d{5} ([A-ZÄÖÜ][a-zäöüß]+)/);
+  if(st)sup="Stadt "+st[1];else if(im&&!/bank|iban|postfach/i.test(im[1]))sup=im[1].trim();
+  if(!sup)for(const l of [...L.slice(0,30),...L.filter(l=>/versicherung.* ag\b/i.test(l))]){const s=l.split(/\s{3,}|[·•|]|\s[-–]\s/).map(x=>x.trim()).find(x=>BFIRM.test(x)&&x.length<70&&!/@|www\.|bedingungen/i.test(x)&&!me.some(m=>fold(x).includes(m)));if(s){sup=s.replace(/^[^A-Za-zÄÖÜäöü0-9]+/,"");break;}}
+  const nrm=L.map(l=>l.match(/(?<![a-zäöüß])(?:Rech(?:nung)?s?\.?[- ]?(?:Nr\.?|Nummer)|Forderungskennzeichen|Rechnung(?:\s+Nr\.?)?|Kassenzeichen|Versicherungsschein-?\s?(?:Nr\.?|Nummer)?|Beleg-?\s?Nr\.?|Bescheid-?\s?Nr\.?|Aktenzeichen)[\s:.|\[\]>]{0,14}((?:[A-Z]{1,4}[ -])?[A-Z0-9][A-Z0-9\-\/.]*\d[A-Z0-9\-\/.]*)/i)).find(m=>m&&!/^(\d{1,2}\.\d{1,2}\.\d{2,4}|20\d\d)$/.test(m[1]));
+  let dt="";for(const re of [/rechnungsdatum|bescheiddatum|\bdatum/,/rechnung.* vom |bescheid.* vom |,\s*(den\s*)?\d{1,2}\./]){for(let i=0;i<L.length&&!dt;i++){const m=F[i].match(re);if(m){const d=bDates(L[i]).find(d=>d.i>=m.index);if(d)dt=d.s;}}if(dt)break;}
+  if(!dt){const d=bDates(L.slice(0,25).filter((l,i)=>!/zeitraum|\bbis\b|fallig/.test(F[i])).join("\n"))[0];if(d)dt=d.s;}
+  // Zeitraum: ausdrücklich genannt, sonst „für das Jahr“, sonst Belegdatum
+  let per="",ys=[];for(let i=0;i<L.length;i++){const d=bDates(L[i]);if(d.length!==2||!/20\d\d\s*(,?\s*\d{1,2}(:\d\d)? uhr)?\s*(-|–|bis( zum)?)\s*\d/.test(F[i]))continue;per=d[0].s+" – "+d[1].s;const e=/^01\.01\./.test(d[1].s)&&d[1].y>d[0].y?d[1].y-1:d[1].y;for(let y=d[0].y;y<=e&&ys.length<5;y++)ys.push(y);break;}
+  if(!ys.length){const m=L.map(l=>l.match(/^\W{0,4}(\d\d)[.,](2\d)[\s|]+(\d\d)[.,](2\d)\b/)).find(m=>m&&+m[1]>0&&+m[1]<13&&+m[3]>0&&+m[3]<13);if(m){per=m[1]+".20"+m[2]+" – "+m[3]+".20"+m[4];ys=[...new Set([2000+ +m[2],2000+ +m[4]])];}}
+  if(!ys.length){const m=all.match(/(?:jahr|abrechnung|bescheid|dezember|fur)\s+(20\d\d)/);if(m)ys=[+m[1]];}
+  if(!ys.length&&dt)ys=[+dt.slice(-4)];
+  if(ys.length&&!ys.includes(+year)){h.push("year");}
+  return{sup,nr:nrm?nrm[1].replace(/[.\-\/]+$/,""):"",date:dt,per,yrs:ys,pos:pos.map(p=>({a:p.a,b:c2(p.b),src:(p.src||"").slice(0,300)})),ok:ok&&!h.includes("sum"),h};}
+
+const BL={pdf:null,ocr:null,busy:[],q:Promise.resolve(),dlg:null,run:0};
+async function belPdf(blob){if(!BL.pdf)BL.pdf=import(LIBU("pdf.min.mjs")).then(m=>{m.GlobalWorkerOptions.workerSrc=LIBU("pdf.worker.min.mjs");return m;}).catch(e=>{BL.pdf=null;throw e;});
+  const m=await BL.pdf;return m.getDocument({data:new Uint8Array(await blob.arrayBuffer()),wasmUrl:LIBU("wasm/"),useSystemFonts:true,isEvalSupported:false}).promise;}
+async function pageText(p){const c=await p.getTextContent(),R=[];c.items.forEach(i=>{if(!i.str.trim())return;const x=i.transform[4],y=i.transform[5],hh=Math.abs(i.height||i.transform[3])||9;let r=R.find(r=>Math.abs(r.y-y)<Math.min(r.h,hh)*.5);if(!r)R.push(r={y,h:hh,it:[]});r.it.push({x,w:i.width,s:i.str,h:hh});});
+  return R.sort((a,b)=>b.y-a.y).map(r=>{let e=null,s="";r.it.sort((a,b)=>a.x-b.x).forEach(i=>{if(e!==null){const g=i.x-e;s+=g>i.h*1.2?"   ":g>i.h*.15?" ":"";}s+=i.s;e=i.x+i.w;});return s;}).join("\n");}
+async function pageCanvas(p,w){const v0=p.getViewport({scale:1}),v=p.getViewport({scale:w/v0.width}),c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);await p.render({canvas:c,viewport:v}).promise;return c;}
+async function imgCanvas(blob,max){const b=await createImageBitmap(blob,{imageOrientation:"from-image"}),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);b.close();return c;}
+// Tabellenlinien weiß übermalen: sonst verschluckt die Texterkennung die Zahlenspalten (typisch bei Grundabgabenbescheiden)
+function deline(c){const x=c.getContext("2d",{willReadFrequently:true}),w=c.width,h=c.height,D=x.getImageData(0,0,w,h),d=D.data,g=new Uint8Array(w*h),H=new Uint32Array(256);
+  for(let i=0,j=0;i<g.length;i++,j+=4)H[g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8]++;
+  let S=0,sB=0,wB=0,bs=0,th=128;for(let i=0;i<256;i++)S+=i*H[i];for(let i=0;i<256;i++){wB+=H[i];if(!wB)continue;const wF=g.length-wB;if(!wF)break;sB+=i*H[i];const m=sB/wB-(S-sB)/wF,v=wB*wF*m*m;if(v>bs){bs=v;th=i;}}th=Math.min(175,Math.max(90,th));
+  const M=new Uint8Array(w*h),run=(n,len,min,at)=>{for(let a=0;a<n;a++){let st=-1,la=-9;for(let b=0;b<=len;b++){const on=b<len&&g[at(a,b)]<=th;if(on){if(st<0||b-la>3){if(st>=0&&la-st>=min)for(let k=st;k<=la;k++)M[at(a,k)]=1;st=b;}la=b;}}if(st>=0&&la-st>=min)for(let k=st;k<=la;k++)M[at(a,k)]=1;}};
+  run(w,h,Math.round(w*.038),(a,b)=>b*w+a);run(h,w,Math.round(w*.055),(a,b)=>a*w+b);
+  const wt=k=>{d[k*4]=d[k*4+1]=d[k*4+2]=255;};for(let y=2;y<h-2;y++)for(let i=y*w+2,e=y*w+w-2;i<e;i++)if(M[i]){wt(i);wt(i-1);wt(i+1);wt(i-w);wt(i+w);wt(i-2);wt(i+2);}
+  x.putImageData(D,0,0);return c;}
+async function ocr(canvas){deline(canvas);if(!BL.ocr)BL.ocr=(async()=>{if(!window.Tesseract)await loadScript(LIBU("tesseract.min.js"));
+    const w=await Tesseract.createWorker("deu",1,{workerPath:LIBU("worker.min.js"),corePath:LIBU("tesseract-core-simd-lstm.wasm.js"),langPath:LIBU("").replace(/\/$/,""),gzip:true,cacheMethod:"none"});await w.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"});return w;})().catch(e=>{BL.ocr=null;throw e;});
+  return(await(await BL.ocr).recognize(canvas)).data.text;}
+async function belText(blob,type,note,enough){if(type!=="application/pdf"){note("ocr");return{t:await ocr(await imgCanvas(blob,2600)),ocr:true};}
+  const d=await belPdf(blob);try{let t="",o=false;const n=Math.min(d.numPages,20);for(let i=1;i<=n;i++){const p=await d.getPage(i);let s=await pageText(p);if(s.replace(/\s/g,"").length<40&&i<=6){if(o&&enough&&enough(t))break;note("ocr",n>1?i+"/"+n:"");s=await ocr(await pageCanvas(p,1900));o=true;}t+=s+"\n";p.cleanup();}return{t,ocr:o};}finally{d.loadingTask.destroy();}}
+const sha=async b=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return"";}};
+const bMsg=s=>{const e=$("blMsg");if(e){e.textContent=s||"";e.hidden=!s;}};
+function belAdd(files){const oid=DB.cur,yr=O().curYear,sc=SC;bMsg("");const bad=[];
+  [...files].forEach(f=>{const type=BTYP[f.type]?f.type:/\.pdf$/i.test(f.name)?"application/pdf":"";if(!type||f.size>BMAX||!f.size){bad.push(T(type?"bl_big":"bl_type",{n:f.name}));return;}
+    const j={id:uid(),n:f.name,oid,yr,sc,s:"wait"};BL.busy.push(j);BL.q=BL.q.then(()=>belRead(f,type,j)).catch(()=>{});});
+  if(bad.length)bMsg(bad.join(" "));renderBel();{const r=$("blPanel").getBoundingClientRect();if(r.top>innerHeight-260||r.bottom<120)$("blPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+  BL.q=BL.q.then(async()=>{if(!BL.busy.length&&BL.ocr){const w=BL.ocr;BL.ocr=null;(await w).terminate();}}).catch(()=>{});}
+async function belRead(f,type,j){const msg=s=>bMsg([$("blMsg").textContent,s].filter(Boolean).join(" "));
+  const step=(s,p)=>{j.s=s;j.p=p||"";renderBel();};step("read");
+  try{const blob=new Blob([await f.arrayBuffer()],{type}),hash=await sha(blob),Y0=()=>{const o=DB.objs[j.oid];return o&&o.years[j.yr];};
+    if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash)){msg(T("bl_dup",{n:f.name}));return;}
+    const rec={id:"b"+uid()+uid(),fn:f.name,type,size:f.size,hash,sc:j.sc,at:new Date().toISOString().slice(0,10),sup:"",nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false};
+    try{const r=await belText(blob,type,step,t=>{const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
+    try{await BDB.put({id:rec.id,name:f.name,type,blob});}catch(e){msg(T("bl_store",{n:f.name}));return;}
+    const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();
+  }finally{BL.busy=BL.busy.filter(x=>x!==j);renderBel();}}
+
+// ----- Übernahme in die Kosten -----
+const curBel=()=>{const o=O(),y=o.years[o.curYear];return((y&&y.belege)||[]).filter(b=>(b.sc||"main")===SC);};
+const itById=id=>Y().items.find(i=>i.id===id);
+const posIt=p=>p.it&&itById(p.it)||(p.a?Y().items.find(i=>i.art===p.a):null);
+const itBel=id=>curBel().filter(b=>b.pos.some(p=>p.on&&p.it===id));
+const itCnt=id=>sum(curBel().map(b=>b.pos.filter(p=>p.on&&p.it===id).length));
+const belOk=b=>b.done&&b.pos.every(p=>!p.on||itById(p.it))&&b.pos.every(p=>p.on||(!p.a&&!p.it));
+function belUndo(b){b.pos.forEach(p=>{if(!p.on)return;const it=itById(p.it);p.on=false;if(!it)return;if(itCnt(it.id))it.b=c2(N(it.b)-N(p.ab));else{it.b=it.rb0??0;delete it.rb0;}});b.done=false;}
+function belApply(b){belUndo(b);const y=Y();b.pos.forEach(p=>{if(!p.a&&!p.it)return;let it=posIt(p);
+    if(!it){if(!p.a||p.a==="eigen")return;const g=y.groups.find(g=>g.id===cat(p.a)[5])||y.groups.find(g=>g.n===NK_GRPN[cat(p.a)[5]])||y.groups[y.groups.length-1];it={...item(p.a,0),key:dk(p.a),g:g.id,rnew:1};y.items.push(it);normItems();}
+    if(itCnt(it.id))it.b=c2(N(it.b)+N(p.b));else{it.rb0=it.b;it.b=c2(N(p.b));}
+    p.it=it.id;p.a=it.art;p.ab=c2(N(p.b));p.on=true;});b.done=true;belTidy();}
+// Kostenarten, die nur durch einen Beleg entstanden sind, verschwinden mit ihm wieder
+function belTidy(){const y=Y();y.items=y.items.filter(it=>!(it.rnew&&!itCnt(it.id)&&!N(it.b)));}
+const belSave=()=>{HK=null;save();renderList("itemsU");renderIn();recalc();};
+
+// Ohne Einzelprüfung übernehmbar: Summe eindeutig, kein Scan, richtiges Jahr, keine Reparatur
+const belSure=b=>b.ok&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
+// ----- Anzeige -----
+const posName=p=>{const it=posIt(p);return it?itName(it):p.a?catName(p.a):T("bl_only");};
+function renderBel(){const e=$("blList");if(!e)return;const B=curBel(),J=BL.busy.filter(j=>j.oid===DB.cur&&j.yr===O().curYear&&j.sc===SC),open=B.filter(b=>!belOk(b));
+  e.innerHTML=J.map(j=>`<div class="blr busy"><span class="ri big"><i class="spin"></i></span><div class="bln"><b>${esc(j.n)}</b><small>${T("bl_s_"+j.s)}${j.p?" · "+T("bl_page",{p:j.p}):""}</small></div></div>`).join("")+
+    B.map(b=>{const ok=belOk(b),n=b.pos.length,st=!ok?["warn","alert","bl_open"]:b.pos.some(p=>p.on)?["ok","check","bl_done"]:["fil","doc","bl_filed"];
+      return `<div class="blr"><span class="ri big">${ic("doc")}</span><button type="button" class="bln" data-blo="${b.id}"><b>${esc(b.sup||b.fn)}</b><small>${esc([b.date,b.nr&&T("bl_no",{n:b.nr})].filter(Boolean).join(" · ")||b.fn)}</small></button>
+        <div class="blk">${esc(n>2?T("bl_multi",{n}):b.pos.map(posName).join(", "))}</div><div class="bla">${eur(sum(b.pos.map(p=>N(p.b))),2)}</div>
+        <button type="button" class="bls ${st[0]}" data-blo="${b.id}">${ic(st[1])}<span>${T(st[2])}</span></button><button type="button" class="bdel" data-bld="${b.id}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></div>`;}).join("");
+  const ready=open.filter(belSure);$("blAll").hidden=ready.length<2;$("blAll").querySelector("span").textContent=T("bl_all",{n:ready.length});
+  document.querySelectorAll("#lU tr[data-it]").forEach(tr=>{const n=itBel(tr.dataset.it).length,i=tr.querySelector('[data-f="b"],[id$="-b"].calc');let c=tr.querySelector(".clip");if(!n||!i){if(c)c.remove();return;}
+    if(!c){c=document.createElement("button");c.type="button";c.className="clip";i.parentNode.classList.add("hasclip");i.after(c);}c.dataset.bli=tr.dataset.it;const h=ic("clip")+n;if(c.dataset.n!==String(n)){c.innerHTML=h;c.dataset.n=n;}c.title=T("bl_clip",{n});c.setAttribute("aria-label",c.title);});}
+IC.clip='<path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>';
+function posOpts(p){const I=Y().items,cur=posIt(p),v=cur?"i:"+cur.id:p.a?"a:"+p.a:"",has=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`;
+  return op("",T("bl_only"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itName(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!has.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup>`;}
+function belPosHtml(){const d=BL.dlg.d;$("blPos").innerHTML=d.pos.map((p,i)=>`<div class="bp"><label class="bpk"><span>${T("c_cost")}</span><select data-bp="${i}" data-pf="a">${posOpts(p)}</select></label><label class="bpb"><span>${T("c_betrag")} €</span><input type="number" step="any" data-bp="${i}" data-pf="b" value="${p.b}"></label><button type="button" class="bdel" data-bpd="${i}" title="${T("remove")}" aria-label="${T("remove")}"${d.pos.length<2?" disabled":""}>${TRASH}</button>
+    <div class="bpn" id="bpn-${i}"></div>${p.src?`<div class="bps">${T("bl_src")}<br>${esc(p.src).replace(/\n/g,"<br>")}</div>`:""}</div>`).join("");belInfo();}
+// Zeigt je Zeile, was mit dem bisherigen Betrag passiert
+function belInfo(){const D=BL.dlg,d=D.d;const seen={};d.pos.forEach((p,i)=>{const it=posIt(p),e=$("bpn-"+i);if(!p.a&&!p.it){e.textContent=T("bl_n_only");return;}if(!it){e.textContent=T("bl_n_new");return;}
+    if(it.key==="dir"){e.textContent=T("bl_n_dir");return;}
+    const oth=sum(curBel().filter(b=>b.id!==d.id).flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),more=curBel().some(b=>b.id!==d.id&&b.pos.some(q=>q.on&&q.it===it.id)),own=d.pos.some(q=>q.on&&q.it===it.id),bef=own&&!more?N(it.rb0):N(it.b);
+    e.textContent=more||seen[it.id]?T("bl_n_add",{v:eur(more?oth:seen[it.id],2)}):bef?T("bl_n_rep",{v:eur(bef,2)}):T("bl_n_set");seen[it.id]=(seen[it.id]||0)+N(p.b);});
+  $("blSum").textContent=T("bl_sum",{v:eur(sum(d.pos.map(p=>N(p.b))),2)});}
+async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};const run=++BL.run;
+  $("blT").textContent=b.fn;["sup","date","nr"].forEach(k=>$("bf-"+k).value=b[k]||"");
+  const hs=[...b.h];$("blHints").innerHTML=(b.ok&&!hs.includes("year")?`<p class="bh ok">${ic("check")}<span>${T(b.pos.length>1?"bl_h_ok2":"bl_h_ok")}</span></p>`:"")+hs.map(k=>`<p class="bh${k==="abs"||k==="ocr"?"":" warn"}">${ic(k==="abs"||k==="ocr"?"info":"alert")}<span>${T("bl_h_"+k,{y:(b.yrs||[]).join(", "),c:O().curYear})}</span></p>`).join("")+(b.per?`<p class="bh">${ic("cal")}<span>${T("bl_per",{p:b.per})}</span></p>`:"");
+  belPosHtml();const v=$("blView");v.innerHTML=`<p class="note">${T("bl_load")}</p>`;$("blDl").disabled=$("blOrig").disabled=true;const dl=$("blDlg");cbClose();if(!dl.open)dl.showModal();dl.focus();$("blBody").scrollTop=0;
+  const f=await BDB.get(id).catch(()=>null);if(run!==BL.run)return;if(!f){v.innerHTML=`<p class="note">${T("bl_gone")}</p>`;return;}
+  D.f=f;D.url=URL.createObjectURL(f.blob);$("blDl").disabled=$("blOrig").disabled=false;
+  try{if(f.type!=="application/pdf"){v.innerHTML=`<img alt="" src="${D.url}">`;return;}
+    const pd=await belPdf(f.blob);try{for(let i=1;i<=Math.min(pd.numPages,6);i++){const c=await pageCanvas(await pd.getPage(i),MOB()?1000:1300);if(run!==BL.run)return;if(i===1)v.innerHTML="";v.appendChild(c);}
+      if(pd.numPages>6)v.insertAdjacentHTML("beforeend",`<p class="note">${T("bl_pages",{n:pd.numPages})}</p>`);}finally{pd.loadingTask.destroy();}
+  }catch(e){if(run===BL.run)v.innerHTML=`<p class="note">${T("bl_noview")}</p>`;}}
+function belClose(){const D=BL.dlg;BL.run++;BL.dlg=null;if(D&&D.url)setTimeout(()=>URL.revokeObjectURL(D.url),60000);$("blView").innerHTML="";if($("blDlg").open)$("blDlg").close();}
+function belTake(){const d=BL.dlg.d,b=curBel().find(x=>x.id===d.id);if(!b){belClose();return;}["sup","date","nr"].forEach(k=>d[k]=$("bf-"+k).value.trim());
+  belUndo(b);Object.assign(b,{sup:d.sup,date:d.date,nr:d.nr,pos:d.pos.map(p=>({a:p.a,it:p.it,b:c2(N(p.b)),src:p.src}))});belApply(b);belSave();
+  const nx=curBel().find(x=>!belOk(x));belClose();if(nx)belOpen(nx.id);}
+$("blDlg").addEventListener("close",()=>{if(BL.dlg&&!$("blDlg").open)belClose();});
+$("blDlg").addEventListener("input",e=>{const el=e.target;if(!BL.dlg||el.dataset.bp===undefined)return;const p=BL.dlg.d.pos[+el.dataset.bp];
+  if(el.dataset.pf==="b")p.b=el.value===""?0:parseFloat(el.value);else{const v=el.value;p.on=false;p.it=v.startsWith("i:")?v.slice(2):"";p.a=v.startsWith("a:")?v.slice(2):p.it?itById(p.it).art:"";}belInfo();});
+document.addEventListener("click",e=>{const t=e.target;if(t.id==="blDlg"){belClose();return;}const b=t.closest&&t.closest("button");if(!b)return;
+  if(b.id==="blAdd"||b.id==="blDrop"||b.id==="blTop"){$("blFile").click();}
+  else if(b.id==="blAll"){curBel().filter(x=>!belOk(x)&&belSure(x)).forEach(belApply);belSave();}
+  else if(b.dataset.blo)belOpen(b.dataset.blo);
+  else if(b.dataset.bli){const l=itBel(b.dataset.bli);if(l.length===1)belOpen(l[0].id);else $("blPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+  else if(b.dataset.bld){const y=O().years[O().curYear],x=y.belege.find(q=>q.id===b.dataset.bld);if(x){belUndo(x);y.belege=y.belege.filter(q=>q!==x);belTidy();belSave();bMsg(T("bl_del",{n:x.fn}));}}
+  else if(b.dataset.bpd!==undefined&&BL.dlg){BL.dlg.d.pos.splice(+b.dataset.bpd,1);belPosHtml();}
+  else if(b.id==="blPAdd"){BL.dlg.d.pos.push({a:"",b:0,src:""});belPosHtml();}
+  else if(b.id==="blX")belClose();
+  else if(b.id==="blOk")belTake();
+  else if(b.id==="blOrig"&&BL.dlg.url)window.open(BL.dlg.url,"_blank");
+  else if(b.id==="blDl"&&BL.dlg.f)deliver(BL.dlg.f.blob,BL.dlg.f.name);});
+$("blFile").onchange=e=>{belAdd([...e.target.files]);e.target.value="";};
+{const P=$("blPanel"),fl=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("Files");
+  document.addEventListener("dragover",e=>{if(!fl(e))return;e.preventDefault();const ok=!!e.target.closest&&!!e.target.closest("#tab-kosten,#tab-gar");e.dataTransfer.dropEffect=ok?"copy":"none";P.classList.toggle("over",ok);});
+  document.addEventListener("dragleave",e=>{if(!e.relatedTarget)P.classList.remove("over");});
+  document.addEventListener("drop",e=>{if(!fl(e))return;e.preventDefault();P.classList.remove("over");if(e.target.closest&&e.target.closest("#tab-kosten,#tab-gar"))belAdd([...e.dataTransfer.files]);});}
+// Sicherung: Originale wandern als Base64 mit in die JSON-Datei
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(b);});
+async function belExport(){const s=JSON.stringify(DB),used=new Set(allBel().map(b=>b.id)),parts=[s.slice(0,-1),',"files":['];let n=0;
+  for(const id of used){const f=await BDB.get(id).catch(()=>null);if(!f)continue;parts.push((n++?",":"")+JSON.stringify({id:f.id,name:f.name,type:f.type,data:await b64(f.blob)}));}
+  parts.push("]}");return new Blob(n?parts:[JSON.stringify(DB,null,1)],{type:"application/json"});}
+async function belImport(files){let bad=0;for(const f of Array.isArray(files)?files:[]){try{if(!f||!BTYP[f.type]||typeof f.id!=="string")continue;if(await BDB.get(f.id))continue;
+    const s=atob(f.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await BDB.put({id:f.id,name:String(f.name||"Beleg"),type:f.type,blob:new Blob([u],{type:f.type})});}catch(e){bad++;}}if(bad)alert(T("bl_impbad",{n:bad}));}
 document.querySelectorAll("i[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 applyLook();applyI18n();
-initDrag();initDragUnits();load();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
+initDrag();initDragUnits();load();belClean();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
 matchMedia("(max-width:760px)").addEventListener("change",()=>{moreMenu(false);cbClose();placeHist();recalc();fitSel();});
 if("serviceWorker" in navigator&&location.protocol==="https:"){const had=!!navigator.serviceWorker.controller;let rl=false;
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
