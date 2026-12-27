@@ -627,6 +627,17 @@
   #alBox:not(:empty){margin-top:14px} #tAl{width:auto;min-width:min(860px,100%)} #tAl th:first-child,#tAl td:first-child{text-align:left} #tAl input{width:110px;height:36px} #tAl select{width:210px;height:36px} .alw{display:inline-flex;align-items:center;gap:8px} .alw .ghost{height:36px;border:1px solid var(--bd);border-radius:10px;background:var(--surface);color:var(--txt);font-size:13px;font-weight:600;padding:0 12px} #tAl small.neg{display:block;font-size:12px} #tAl small:empty{display:none} #alPanel .pr .ghost{min-width:96px;justify-content:center}
   .lt-al td:nth-child(2),.lt-al th:nth-child(2){text-align:right} .lt-al td:first-child,.lt-al th:first-child{width:60%;text-align:left}
   @media (max-width:760px){#alPanel .ph{flex-wrap:wrap} #alPanel .ph .pt{flex:1 1 0} #alPanel .ph .pr{flex:1 0 100%;margin:10px 0 0} #alPanel .pr .ghost{width:100%;height:44px} #tAl{width:100%} #tAl input,#tAl select,.alw .ghost{height:44px;font-size:16px} #tAl select{width:auto;max-width:210px}}
+  /* v44: Kalender */
+  input[type=date]::-webkit-calendar-picker-indicator{display:none}
+  input[type=date]{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A8699' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:16px 16px!important;padding-right:28px!important}
+  #dp{position:fixed;z-index:400;width:min(308px,calc(100vw - 16px));padding:12px;border:1px solid var(--bd);border-radius:16px;background:var(--surface);color:var(--txt);box-shadow:0 16px 48px rgba(10,16,28,.28);font-size:14px;user-select:none} #dp[hidden]{display:none}
+  #dp button{border:0;background:none;color:inherit;font:inherit;padding:0;border-radius:10px;height:36px;min-width:0;display:grid;place-items:center;cursor:pointer;box-shadow:none} #dp button:hover:not(:disabled){background:var(--fill2)} #dp button:disabled{opacity:.28;cursor:default} #dp button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  #dp .dp-h{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-bottom:6px} #dp .dp-t{font-weight:700;font-size:15px} #dp .dp-n{color:var(--acc)} #dp .dp-n .ic{width:20px;height:20px;transform:rotate(90deg)} #dp .dp-n.r .ic{transform:rotate(-90deg)}
+  #dp .dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px} #dp .dp-g span{display:grid;place-items:center;height:26px;font-size:12px;color:var(--mut)} #dp .dp-g.mo{grid-template-columns:repeat(3,1fr);gap:6px} #dp .dp-g.mo button{height:44px}
+  #dp button.td{font-weight:700;color:var(--acc)} #dp button.on,#dp button.on:hover:not(:disabled){background:var(--acc);color:var(--on-acc);font-weight:700}
+  #dp .dp-f{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)} #dp .dp-f button{border:1px solid var(--bd);font-weight:600;font-size:12.5px;line-height:1.25;height:44px;white-space:pre-line;text-align:center} #dp .dp-f button.on{border-color:var(--acc)}
+  @media (max-width:760px){#dp{width:min(340px,calc(100vw - 16px));font-size:16px} #dp button{height:42px} #dp .dp-f button{height:50px;font-size:14px}}
+  @media print{#dp{display:none!important}}
 </style>
 </head>
 <body>
@@ -1092,6 +1103,9 @@ Object.assign(I18N.tr,{md_on:"Ölçüm şirketinin hesabını kullan (ör. ista,
 Object.assign(I18N.de,{al_h:"Arbeitslohn für die Steuer der Mieter",al_ps:"Freiwillig: Mieter können 20 % davon von der Steuer abziehen (§ 35a EStG).",al_s:"{v} eingetragen.",al_open:"Eintragen",al_close:"Schließen",al_c:"Davon Arbeitslohn",al_cu:"€ laut Rechnung",al_t:"Art der Leistung",al_all:"Alles",al_d:"Haushaltsnaher Dienst",al_w:"Handwerker",al_max:"Mehr als die Kosten",al_note:"Trage nur Arbeits-, Maschinen- und Fahrtkosten mit Umsatzsteuer ein, kein Material. Eigene Arbeit und bar bezahlte Rechnungen zählen nicht. Im Brief steht, dass die Rechnungen per Überweisung bezahlt wurden.",al_none:"Es gibt noch keine passenden Kosten, z. B. Reinigung, Garten, Hauswart oder Wartung.",g_k13:"Hier kannst du den Arbeitslohn aus den Rechnungen eintragen. Die App rechnet den Anteil je Mieter aus und schreibt ihn in den Brief."});
 Object.assign(I18N.en,{al_h:"Labour costs for the tenants’ tax return",al_ps:"Optional: tenants can deduct 20 % of these from their tax (§ 35a EStG).",al_s:"{v} entered.",al_open:"Enter",al_close:"Close",al_c:"Labour costs included",al_cu:"€ per invoice",al_t:"Type of service",al_all:"All",al_d:"Household service",al_w:"Craftsman",al_max:"More than the costs",al_note:"Only enter labour, machine and travel costs including VAT, no materials. Your own work and invoices paid in cash do not count. The letter states that the invoices were paid by bank transfer.",al_none:"There are no suitable costs yet, e.g. cleaning, garden, caretaker or maintenance.",g_k13:"Enter the labour costs from your invoices here. The app calculates each tenant’s share and adds it to the letter."});
 Object.assign(I18N.tr,{al_h:"Kiracıların vergisi için işçilik",al_ps:"İsteğe bağlı: Kiracılar bunun % 20’sini vergiden düşebilir (§ 35a EStG).",al_s:"{v} girildi.",al_open:"Gir",al_close:"Kapat",al_c:"İşçilik payı",al_cu:"€, faturaya göre",al_t:"Hizmet türü",al_all:"Tümü",al_d:"Ev hizmeti",al_w:"Usta",al_max:"Giderden fazla",al_note:"Yalnızca KDV dahil işçilik, makine ve yol giderlerini girin, malzemeyi girmeyin. Kendi emeğiniz ve nakit ödenen faturalar sayılmaz. Mektupta faturaların banka havalesiyle ödendiği yazar.",al_none:"Henüz uygun gider yok, ör. temizlik, bahçe, kapıcı veya bakım.",g_k13:"Faturalardaki işçilik tutarını buraya girebilirsiniz. Uygulama kiracı başına payı hesaplar ve mektuba yazar."});
+Object.assign(I18N.de,{dp_l:"Kalender",dp_pm:"Vorheriger Monat",dp_nm:"Nächster Monat",dp_py:"Vorheriges Jahr",dp_ny:"Nächstes Jahr",dp_a:"Monatsanfang\n{d}",dp_e:"Monatsende\n{d}",dp_t:"Heute {d}",per_fix:"Das Ende steht jetzt auf dem {d}, denn der {m} hat {t} Tage.",per_keep:"{d} behalten",mw_31:"Der {m} hat {t} Tage. Endete die Miete am Monatsende?",mw_31b:"Ja, {d}",vz_sp:"Offen: Kaltmiete {km} · Pauschale {vz}{vr} · zusammen {t}. Bei einer Pauschale gibt es keine Abrechnung, der Rückstand steht deshalb in keinem Brief.",vz_no:"Wähle zuerst unter Mietvertrag aus, wozu diese Einheit gehört. Erst dann steht der Rückstand im Brief.",vz_wer:" · Mieter: {n}"});
+Object.assign(I18N.en,{dp_l:"Calendar",dp_pm:"Previous month",dp_nm:"Next month",dp_py:"Previous year",dp_ny:"Next year",dp_a:"Start of month\n{d}",dp_e:"End of month\n{d}",dp_t:"Today {d}",per_fix:"The end is now {d}, because {m} has {t} days.",per_keep:"Keep {d}",mw_31:"{m} has {t} days. Did the tenancy end at the end of the month?",mw_31b:"Yes, {d}",vz_sp:"Outstanding: base rent {km} · flat rate {vz}{vr} · total {t}. A flat rate has no statement, so the arrears do not appear in any letter.",vz_no:"First choose under tenancy what this unit belongs to. Only then do the arrears appear in the letter.",vz_wer:" · tenant: {n}"});
+Object.assign(I18N.tr,{dp_l:"Takvim",dp_pm:"Önceki ay",dp_nm:"Sonraki ay",dp_py:"Önceki yıl",dp_ny:"Sonraki yıl",dp_a:"Ay başı\n{d}",dp_e:"Ay sonu\n{d}",dp_t:"Bugün {d}",per_fix:"Bitiş tarihi artık {d}, çünkü {m} ayı {t} gün.",per_keep:"{d} kalsın",mw_31:"{m} ayı {t} gün. Kira ay sonunda mı bitti?",mw_31b:"Evet, {d}",vz_sp:"Açık: net kira {km} · götürü {vz}{vr} · toplam {t}. Götürü ödemede hesap dökümü yoktur, bu yüzden borç hiçbir mektupta yer almaz.",vz_no:"Önce kira sözleşmesi altında bu birimin neye ait olduğunu seçin. Borç ancak o zaman mektupta yer alır.",vz_wer:" · Kiracı: {n}"});
 const T=(k,p)=>{if(KZK.has(k)&&KZP())k+="z";let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1275,12 +1289,20 @@ const KZK=new Set(["u_eurY","perY","k_perYear","sumY","k_umlY"]),KZP=()=>{try{co
 // kurzer Zusatz, wenn ein Vertrag nicht den ganzen Zeitraum läuft
 const pTag=(p,P)=>p.a===P.a&&p.b===P.b?"":" ("+(p.a===P.a?T("mw_bis",{d:dKu(p.b-1)}):p.b===P.b?T("mw_ab",{d:dKu(p.a)}):dKu(p.a)+" – "+dKu(p.b-1))+")";
 const f2=v=>isFinite(v)?v.toLocaleString(LOC(),{maximumFractionDigits:2}):"–";
-const vzTxt=(p,P)=>{const full=p.a===P.a&&p.b===P.b&&!P.kurz,z={vz:eur(p.vz,2),n:f2(p.mon-p.vm),r:rng(p.a,p.b)};return p.vzg!==null||p.une?T("d_vzg"):!full&&!Number.isInteger(p.mon)?T(p.vm?"d_vzg":"d_vzr",z):p.vm||!full?T("d_vzp",z):T("d_vz",z);};
+const vzTxt=(p,P)=>{const full=p.a===P.a&&p.b===P.b&&!P.kurz,z={vz:eur(p.vz,2),n:f2(p.mon-p.vm),r:rng(p.a,p.b)};return p.vzg!==null||p.une||p.vgo&&p.vzOff>0?T("d_vzg"):!full&&!Number.isInteger(p.mon)?T(p.vm?"d_vzg":"d_vzr",z):p.vm||!full?T("d_vzp",z):T("d_vz",z);};
 // Erklärung unter der Kostenaufstellung, wenn zeitanteilig gerechnet wurde
 function tmTxt(x,p){const P=x.per,g=P.b-P.a,n=p.b-p.a,K=(k,f)=>p.lines.some(l=>l.key===k&&(!f||f(l))),L=[];
   if(n<g){L.push(T("tm_a",{r:rng(p.a,p.b),n,g})+(p.wo&&K("wfl")?" "+T("tm_x",{fl:f2(p.fl),n,g,w:f2(p.fl*n/g)}):""));
     if(p.zw)L.push(T("tm_z"));else{if(K("verbr",l=>GRP[l.it.art]==="gas"))L.push(T("tm_g",{p:f2(monSum(p.a,p.b,GTZ)),q:f2(monSum(P.a,P.b,GTZ))}));if(K("verbr",l=>GRP[l.it.art]!=="gas"))L.push(T("tm_w"));}}
   if(K("pers")&&x.E.some(e=>e.wo&&e.f<1))L.push(T("tm_p"));const ct=coTxt(x,p);if(ct)L.push(ct);[...new Set(p.lines.filter(l=>l.it.md).map(l=>l.it))].forEach(it=>L.push(T("md_tm",{n:itName(it)})));return L.join(" ");}
+// ---------- v44: Monatsletzter. Endet ein Zeitraum am 30. eines Monats mit 31 Tagen (oder 28.02. im Schaltjahr), ist der Monatsletzte gemeint. y.bx=1: Tag bewusst behalten ----------
+const mEnd=n=>{const d=new Date(n*DAY);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)/DAY;},mDay=n=>+dIso(n).slice(8),fast=n=>{const e=mEnd(n);return e-n===1&&(mDay(e)===31||mDay(e)===29);},
+  mName=(n,o={})=>new Intl.DateTimeFormat(LOC(),{month:"long",timeZone:"UTC",...o}).format(new Date(n*DAY)),mTxt=n=>({m:mName(n),t:mDay(mEnd(n)),d:dDe(mEnd(n))}),PERK=new WeakMap();
+function perFix(y,k){const w=dn(y.bis);if(y.bx||w===null||y.bis.slice(0,4)!==String(k)||!fast(w))return false;PERK.set(y,{von:y.von,bis:y.bis});y.bis=dIso(mEnd(w));if(y.von===k+"-01-01"&&y.bis===k+"-12-31"){delete y.von;delete y.bis;}return true;}
+const perAll=()=>{save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();fillPer();},perEnd=()=>{if(perFix(Y(),O().curYear))perAll();else fillPer();};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.id==="perKeep"){const y=Y(),q=PERK.get(y);if(!q)return;PERK.delete(y);Object.assign(y,q);y.bx=1;perAll();}
+  else if(b.id==="mwEnd"){const i=$("mw-aus");i.value=dIso(mEnd(dn(i.value)));i.dispatchEvent(new Event("input",{bubbles:true}));i.focus();}});
 migAll();
 // ---------- Berechnung ----------
 function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b-per.a,all=pieces(o,y,per),co=[];
@@ -1321,7 +1343,11 @@ function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b
   const P=E.filter(e=>e.m==="own"&&e.cid===e.id&&e.h===e.u).map(h=>{const e=[h,...E.filter(q=>q!==h&&q.cid===h.id)],d=h.sd,W=e.filter(q=>q.wo),verz=!!d.verz,L=e.filter(q=>q.b===h.b),vzg=d.vzg===undefined||d.vzg===""?null:N(d.vzg);
     return{u:h.u,id:h.id,e,n:[...new Set(e.map(q=>q.n))].join(" + "),mieter:h.mieter,adr:d.adr||"",wo:h.wo,a:h.a,b:h.b,mon:h.mon,f:h.f,g:h.g,zw:h.zw,end:h.b<per.b,fl:uq(W,q=>q.fl0),pers:uq(W,q=>q.pers0),vz:sum(L.map(q=>N(q.vz))),km:sum(L.map(q=>N(q.km))),une:e.some(q=>(q.a!==h.a||q.b!==h.b)&&N(q.vz)),
       vzS:sum(e.map(q=>N(q.vz)*q.mon)),vzg,verz,vm:verz?Math.min(h.mon,Math.max(0,N(d.vm))):0,vr:verz?N(d.vr):0,uml:sum(e.map(q=>q.uml)),lines:res.flatMap(r=>e.flatMap(q=>q.lines.filter(l=>l.r===r)))};});
-  P.forEach(p=>{const full=p.a===per.a&&p.b===per.b&&!p.une;p.vzOff=p.vz*p.vm;p.vzA=full?p.vz*(per.mon-p.vm):Math.round((p.vzS-p.vzOff)*100)/100;p.vzJ=p.vzg===null?p.vzA:p.vzg;p.kmOff=p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;p.tag=pTag(p,per);p.nt=p.n+p.tag;
+  // Mietverzug: ohne eigenes Häkchen folgt ein Stellplatz der Wohnung. Wechselt dort der Mieter, zählt sein eigener Rückstand beim letzten Mieter
+  P.forEach(p=>{const h=p.e[0],own=p.e.filter(q=>q!==h&&q.sd.verz&&!E.some(r=>r.sid===q.sid&&r.a>q.a)),R=p.e.filter(q=>!own.includes(q)),L=R.filter(q=>q.b===h.b);
+    p.vg=[{id:p.id,n:[...new Set(R.map(q=>q.n))].join(" + "),m:p.vm,km:sum(L.map(q=>N(q.km))),vz:sum(L.map(q=>N(q.vz))),vr:p.vr},...own.map(q=>({id:q.sid,n:q.n,m:Math.min(q.mon,Math.max(0,N(q.sd.vm))),km:N(q.km),vz:N(q.vz),vr:N(q.sd.vr),wer:E.some(r=>r!==q&&r.sid===q.sid)?p.mieter:""}))];
+    p.vgo=own.length>0;if(p.vgo){p.verz=true;p.vr=sum(p.vg.map(g=>g.vr));}});
+  P.forEach(p=>{const full=p.a===per.a&&p.b===per.b&&!p.une;p.vzOff=p.vgo?sum(p.vg.map(g=>g.vz*g.m)):p.vz*p.vm;p.vzA=full?p.vgo?p.vz*per.mon-p.vzOff:p.vz*(per.mon-p.vm):Math.round((p.vzS-p.vzOff)*100)/100;p.vzJ=p.vzg===null?p.vzA:p.vzg;p.kmOff=p.vgo?sum(p.vg.map(g=>g.km*g.m)):p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;p.tag=pTag(p,per);p.nt=p.n+p.tag;
     // Jahreswert für die neue Vorauszahlung: Heizverbrauch nach Gradtagen, alles andere nach Tagen hochgerechnet
     p.umlY=full&&!per.kurz?p.uml:sum(p.lines.filter(l=>l.e.b===p.b).map(l=>l.a/(l.it.md||l.key==="verbr"&&GRP[l.it.art]==="gas"?per.kurz?monSum(l.e.a,l.e.b,GTZ)/1000:l.e.g:l.e.f*per.yr)));});
   const uml=res.filter(r=>r.uml),umlTot=sum(uml.map(r=>r.b)),verm=sum(res.filter(r=>!r.uml).map(r=>r.b)),wfl=sum(E.filter(e=>e.wo).map(e=>e.fl))||1,own=E.filter(e=>LMOD.includes(e.m));
@@ -1345,7 +1371,7 @@ const LISTS={
 const hh=c=>typeof c.h==="function"?c.h():c.h;
 function cell(L,i,c,v){let off="";if(L==="units"){const o=O(),u=o.units[i],y=Y(),r=vtRes(o,y,u),li=vtOf(u,y).startsWith("w:");if(c.f==="vt")v=vtOf(u,y);if((c.f==="pers"||c.f==="vz"||c.f==="verz")&&y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];if((c.f==="mieter"||c.f==="km")&&y&&y.u[u.id]&&y.u[u.id][c.f]!==undefined)v=y.u[u.id][c.f];
     if(c.f==="mieter"&&(li||r.m==="leer"||r.m==="selbst")){off=" disabled";v=li?mOf(r.h,y):"";}
-    if(c.f==="verz"&&(li||r.m!=="own")||c.f==="vz"&&["leer","selbst","aus"].includes(r.m)){off=" disabled";v="";}}
+    if((c.f==="verz"||c.f==="vz")&&["leer","selbst","aus"].includes(r.m)){off=" disabled";v="";}}
   const a=`data-l="${L}" data-i="${i}" data-f="${c.f}"${off}`,w=c.w?`style="width:${c.w}px"`:`style="width:90px"`;
   if(c.t==="text")return `<input type="text" ${a} value="${esc(v)}" ${w}${c.list?` list="${c.list}"`:""}>`;
   if(L==="itemsU"&&c.f==="b"&&LISTS[L].rows()[i].key==="dir")return `<span class="calc" id="${L}-${i}-b" title="${T("t_dirsum")}">–</span>`;
@@ -1364,7 +1390,7 @@ function cell(L,i,c,v){let off="";if(L==="units"){const o=O(),u=o.units[i],y=Y()
 function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr=D.rows();let lastG=null;const nc=D.cols.length+1;
   const body=arr.map((it,i)=>{if(D.filter&&!D.filter(it))return"";const g=D.group?D.group(it):null,pre=g&&g!==lastG?`<tr class="grp"><td colspan="${nc}">${g}</td></tr>`:"";if(g)lastG=g;
     const hd=m=>L==="units"?`<span class="hdl hd-${m}" title="${T("t_dragu")}">⠿</span>`:"",ux=m=>L==="units"?`<span class="ri ${m==="d"?"d-only":"big m-only"}">${ic(UIC(it.art))}</span>`:"";
-    const yv=L==="units"&&Y()?(Y().u[it.id]||{}):{},sub=L==="units"&&yv.verz&&vtOf(it,Y())==="own"?vzRow(it.id,yv,nc):"",mws=L==="units"?mwRows(it,nc,D.cols):"";
+    const yv=L==="units"&&Y()?(Y().u[it.id]||{}):{},sub=L==="units"&&yv.verz&&!["leer","selbst","aus"].includes(vtRes(O(),Y(),it).m)?vzRow(it.id,yv,nc):"",mws=L==="units"?mwRows(it,nc,D.cols):"";
     return pre+`<tr${L==="units"?` data-uid="${it.id}"${UCOL.has(it.id)?' class="cl"':""}`:""}>${D.cols.map((c,ci)=>`<td>${ci===0?hd("d")+ux("d"):ci===1?hd("m")+ux("m"):""}${L==="units"&&c.f==="mieter"?`<span class="pic d-only">${ic("user")}</span>`:""}${cell(L,i,c,it[c.f])}${L==="units"&&ci===1?`<button type="button" class="ucol m-only" data-ucol="${it.id}" title="${T("t_coll")}" aria-label="${T("t_coll")}">${ic("chev")}</button>`:""}</td>`).join("")}<td><button class="del" data-del="${L}" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>${sub}${mws}`;}).join("");
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th${c.mi?` data-mi="${c.mi}"`:""}>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;if(L==="units")updObjCard();}
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
@@ -1465,8 +1491,9 @@ function renderInInfo(){const e=$("inInfo");if(!e)return;const C=inCols(),g=Y().
 // ---------- Darstellung ----------
 let X=null;
 function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
-  x.P.forEach(p=>{const g=$("vzg-"+p.id);if(g)g.placeholder=fmt(p.vzA,2);const e=$("vzs-"+p.id);if(!e)return;const n=p.vm,vz=p.vz,km=p.km,vr=p.vr;
-    e.textContent=n||vr?T("vz_s",{km:eur(n*km,2),vz:eur(n*vz,2),vr:vr?T("vz_sr",{v:eur(vr,2)}):"",t:eur(n*(km+vz)+vr,2)}):T("vz_hint");});
+  x.P.forEach(p=>{const g=$("vzg-"+p.id);if(g)g.placeholder=fmt(p.vzA,2);p.vg.forEach(q=>vzFill(q.id,"vz_s",q));});
+  // Pauschalmiete und noch nicht zugeordnete Einheiten haben keinen Brief: das sagt die Zeile
+  x.all.filter(s=>s.m==="pausch"||s.m==="").forEach(s=>{const d=s.d;if(s.m===""){const e=$("vzs-"+s.sid);if(e)e.textContent=T("vz_no");}else vzFill(s.sid,"vz_sp",{m:Math.min(monOf(s.sa,s.sb),Math.max(0,N(d.vm))),km:N(s.km),vz:N(s.vz),vr:N(d.vr)});});
   {const e=$("meaSum"),m=sum(o.units.map(u=>N(u.mea)));if(e)e.textContent=m>0?T("meaSum",{v:fm(m)}):"";}
   updCalc("itemsU",x);y.items.forEach((it,i)=>{if(it.key==="dir"){const e=$(`itemsU-${i}-b`);if(e)e.textContent=eur(ib(it,x),2);}});
   y.groups.forEach(g=>{const e=$("gs-"+g.id);if(e)e.textContent=eur(sum(y.items.filter(it=>it.g===g.id).map(it=>ib(it,x))))+" "+T("perY");});
@@ -1584,10 +1611,11 @@ const vzNeu=p=>Math.ceil(Math.round(p.umlY/12*100)/100/10)*10;
 const mieteNeu=p=>{const km=p.km,nv=vzNeu(p);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0&&!p.end};};
 const verzInfo=(o,p,E)=>{if(!p.verz||!(p.rueck>0||p.vzOff>0))return null;const S=v=>(v>=0?"+":"−")+fmt(Math.abs(v),2)+" €",tot=p.saldo-p.rueck;
   const rows=[[`Nebenkostenabrechnung – ${p.saldo>=0?"Guthaben":"Nachzahlung"}`,S(p.saldo)]];
-  if(p.kmOff>0)rows.push([`Offene Kaltmiete (${f2(p.vm)} × ${fmt(p.km,2)} €)`,S(-p.kmOff)]);
+  if(p.vgo)p.vg.filter(g=>g.km*g.m>0).forEach(g=>rows.push([`Offene Kaltmiete ${E(g.n)} (${f2(g.m)} × ${fmt(g.km,2)} €)`,S(-g.km*g.m)]));
+  else if(p.kmOff>0)rows.push([`Offene Kaltmiete (${f2(p.vm)} × ${fmt(p.km,2)} €)`,S(-p.kmOff)]);
   if(p.vr>0)rows.push(["Weiterer Mietrückstand",S(-p.vr)]);
   const last=[tot<0?"Insgesamt von Ihnen zu zahlen":"Insgesamt zu Ihren Gunsten",fmt(Math.abs(tot),2)+" €"];
-  const note=p.vzOff>0?`Die ${f2(p.vm)} nicht gezahlten Nebenkostenvorauszahlungen (${f2(p.vm)} × ${fmt(p.vz,2)} € = ${fmt(p.vzOff,2)} €) sind in der Abrechnung bereits berücksichtigt: Angerechnet wurden nur die tatsächlich gezahlten Vorauszahlungen.`:"";
+  const note=p.vzOff>0?p.vgo?`Die nicht gezahlten Nebenkostenvorauszahlungen (${p.vg.filter(g=>g.vz*g.m>0).map(g=>`${E(g.n)}: ${f2(g.m)} × ${fmt(g.vz,2)} €`).join("; ")}; zusammen ${fmt(p.vzOff,2)} €) sind in der Abrechnung bereits berücksichtigt: Angerechnet wurden nur die tatsächlich gezahlten Vorauszahlungen.`:`Die ${f2(p.vm)} nicht gezahlten Nebenkostenvorauszahlungen (${f2(p.vm)} × ${fmt(p.vz,2)} € = ${fmt(p.vzOff,2)} €) sind in der Abrechnung bereits berücksichtigt: Angerechnet wurden nur die tatsächlich gezahlten Vorauszahlungen.`:"";
   const sent=tot<0?`Bitte überweisen Sie insgesamt ${fmt(-tot,2)} € innerhalb von 14 Tagen${o.bank?" auf folgendes Konto: "+E(o.bank).replace(/ /g,"\u00A0"):""}.`
     :p.saldo>0&&p.rueck>0?`Ihr Guthaben wird mit dem offenen Mietrückstand verrechnet. `+(tot>0?`Den verbleibenden Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`:"Damit ist alles ausgeglichen."):`Den Betrag von ${fmt(tot,2)} € erstatten wir Ihnen.`;
   return{rows,last,note,sent};};
@@ -1690,7 +1718,7 @@ function fitSel(){fitLU();fitInp();const s=$("objSel");s.style.fontSize="";if(!M
   const cs=getComputedStyle(s),c=fitSel.c||(fitSel.c=document.createElement("canvas").getContext("2d")),av=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;let f=parseFloat(cs.fontSize);
   while(f>11){c.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;if(c.measureText(o.text).width<=av)break;f-=0.5;}s.style.fontSize=f+"px";}
 addEventListener("resize",()=>requestAnimationFrame(fitSel));
-function load(){Object.values(DB.objs).forEach(mig37);const o=O();o.units.forEach(u=>{if(isGarU(u)){u.fl="";u.pers="";}});Object.values(o.years).forEach(y=>{y.items=y.items.filter(it=>cat(it.art)[2]);migY(y);delete y.sm;});if(!o.years[o.curYear])o.curYear=Object.keys(o.years).sort().pop();
+function load(){Object.values(DB.objs).forEach(mig37);const o=O();o.units.forEach(u=>{if(isGarU(u)){u.fl="";u.pers="";}});Object.values(o.years).forEach(y=>{y.items=y.items.filter(it=>cat(it.art)[2]);migY(y);delete y.sm;});Object.entries(o.years).forEach(([k,y])=>perFix(y,k));if(!o.years[o.curYear])o.curYear=Object.keys(o.years).sort().pop();
   if(!o.curYear){o.years[YNOW-1]={items:[],u:{}};o.curYear=String(YNOW-1);}
   document.querySelectorAll("[data-k]").forEach(e=>e.value=o[e.dataset.k]??"");
   $("posList").innerHTML=WE_POS.map(p=>`<option value="${p}">`).join("");
@@ -2233,6 +2261,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 let colW="";addEventListener("resize",()=>{const w=LISTS.itemsU.cols.map(c=>c.f).join();if(colW&&w!==colW&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#lU"))){renderList("itemsU");recalc();}colW=w;});
 // ---------- v38: Mieterwechsel ----------
 const sgIn=(id,f,v,x="")=>`data-sg="${id}" data-f="${f}" value="${esc(v??"")}" ${x}`;
+const vzFill=(id,k,{m,km,vz,vr,wer})=>{const e=$("vzs-"+id);if(e)e.textContent=m||vr?T(k,{km:eur(m*km,2),vz:eur(m*vz,2),vr:vr?T("vz_sr",{v:eur(vr,2)}):"",t:eur(m*(km+vz)+vr,2)})+(wer?T("vz_wer",{n:wer}):""):T("vz_hint");};
 const vzRow=(id,d,nc,seg)=>`<tr class="vzrow"><td colspan="${nc}"><div class="vzbox"><b>${T("vz_t",{y:esc(yLab(O()))})}</b>
       <label>${T("vz_m")} <input type="number" ${seg?"data-sg":"data-yv"}="${id}" data-f="vm" value="${d.vm??""}" min="0" max="12" step="1" placeholder="0"></label>
       <label>${T("vz_r")} <input type="number" ${seg?"data-sg":"data-yv"}="${id}" data-f="vr" value="${d.vr??""}" step="any" placeholder="0"></label>
@@ -2243,8 +2272,8 @@ function mwRows(u,nc,cols){const o=O(),y=Y();if(!y||!hasMw(u,y))return"";const P
   [...d.mw].sort((a,b)=>String(a.ab).localeCompare(String(b.ab))).forEach(s=>{const vt=s.vt??"own",li=vt.startsWith("w:"),hu=li&&o.units.find(q=>q.id===vt.slice(2)),nov=["leer","selbst","aus"].includes(vt),seg=S.find(q=>q.id===s.id),bad=!seg||dn(s.ab)<=P.a,num=(f,off)=>`<input type="number" ${sgIn(s.id,f,off?"":s[f],`step="any" style="width:90px"${off?' disabled placeholder="–"':f==="pers"&&vt==="leer"?' placeholder="1"':""}`)}>`;
     const C={mieter:()=>`<span class="pic d-only">${ic("user")}</span><input type="text" ${sgIn(s.id,"mieter",li?(hu?mOf(hu,y):""):nov&&vt!=="aus"?"":s.mieter,`style="width:160px"${li||nov?" disabled":""}`)}>`,
       vt:()=>{let g=null,q="";VTO(u,vt).forEach(([k,l,gr])=>{if(gr!==g){if(g!==null)q+="</optgroup>";q+=gr?`<optgroup label="${gr}">`:"<optgroup>";g=gr;}q+=`<option value="${k}"${vt===k?" selected":""}>${l}</option>`;});return`<select data-sg="${s.id}" data-f="vt" style="width:170px">${q}</optgroup></select>`;},
-      fl:()=>`<span class="mwfl">${g?"–":f2(N(u.fl))}</span>`,mea:()=>`<span class="mwfl">${N(u.mea)?fm(N(u.mea)):"–"}</span>`,pers:()=>num("pers",g),km:()=>num("km",nov),vz:()=>num("vz",nov),verz:()=>`<input type="checkbox" data-sg="${s.id}" data-f="verz"${s.verz&&vt==="own"?" checked":""}${vt==="own"?"":" disabled"} style="width:18px;height:18px;vertical-align:middle;margin:0">`};
-    h+=`<tr class="sgr"><td colspan="2"><label class="mwab"><span>${T("mw_from")}</span><input type="date" ${sgIn(s.id,"ab",s.ab,`min="${dIso(P.a+1)}" max="${dIso(P.b-1)}"`)}${bad?' class="bad"':""}></label></td>${cols.slice(2).map(c=>`<td>${C[c.f]()}</td>`).join("")}<td><button class="del" data-mwdel="${s.id}" title="${T("mw_del")}" aria-label="${T("mw_del")}">${TRASH}</button></td></tr>${s.verz&&vt==="own"?vzRow(s.id,s,nc,1):""}${seg?mwInfo(seg,P,nc):""}`;});return h;}
+      fl:()=>`<span class="mwfl">${g?"–":f2(N(u.fl))}</span>`,mea:()=>`<span class="mwfl">${N(u.mea)?fm(N(u.mea)):"–"}</span>`,pers:()=>num("pers",g),km:()=>num("km",nov),vz:()=>num("vz",nov),verz:()=>`<input type="checkbox" data-sg="${s.id}" data-f="verz"${s.verz&&!nov?" checked":""}${nov?" disabled":""} style="width:18px;height:18px;vertical-align:middle;margin:0">`};
+    h+=`<tr class="sgr"><td colspan="2"><label class="mwab"><span>${T("mw_from")}</span><input type="date" ${sgIn(s.id,"ab",s.ab,`min="${dIso(P.a+1)}" max="${dIso(P.b-1)}"`)}${bad?' class="bad"':""}></label></td>${cols.slice(2).map(c=>`<td>${C[c.f]()}</td>`).join("")}<td><button class="del" data-mwdel="${s.id}" title="${T("mw_del")}" aria-label="${T("mw_del")}">${TRASH}</button></td></tr>${s.verz&&!nov?vzRow(s.id,s,nc,1):""}${seg?mwInfo(seg,P,nc):""}`;});return h;}
 const reAll=()=>{renderList("units");renderIn();recalc();};
 document.addEventListener("input",e=>{const el=e.target,id=el.dataset.sg;if(!id)return;const q=sgFind(id),f=el.dataset.f;if(!q)return;const d=q.d;
   if(el.dataset.sz){(d.zm=d.zm||{})[el.dataset.sz]=el.value===""?"":parseFloat(el.value);}
@@ -2253,7 +2282,7 @@ document.addEventListener("input",e=>{const el=e.target,id=el.dataset.sg;if(!id)
   if(f==="vm"&&d.vm!=="")d.vm=Math.min(12,Math.max(0,d.vm));if(f==="vzg"&&d.vzg==="")delete d.vzg;save();
   if(f==="vt"||f==="verz")reAll();else{if(f==="ab"||f==="pers"||f==="mieter")renderIn();recalc();}});
 // Datum erst nach dem Verlassen des Feldes neu einsortieren, sonst springt die Eingabe
-document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.sg&&e.target.dataset.f==="ab")setTimeout(reAll,0);});
+document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.sg&&e.target.dataset.f==="ab"&&!(e.relatedTarget&&e.relatedTarget.closest("#dp")))setTimeout(reAll,0);});
 // Werte je Mieter zusammenführen (Wechsel gelöscht oder Zwischenablesung abgewählt), damit die Summe der Einheit gleich bleibt
 const mwMerge=(d,L)=>["zm","dz"].forEach(k=>L.forEach(s=>Object.entries(s[k]||{}).forEach(([i,v])=>{if(v!==""){d[k]=d[k]||{};d[k][i]=Math.round((N(d[k][i])+N(v))*1e4)/1e4;}delete s[k][i];})));
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
@@ -2280,6 +2309,8 @@ function mwUpd(){const q=mwSeg(),{u,y,s,a,o,P}=q,art=$("mw-art").value,neu=art==
   $("mwL-aus").textContent=T(lr?"mw_leerbis":"mw_aus");$("mw-alt").closest("label").hidden=li||lr;$("mw-adr").closest("label").hidden=li||lr;
   ["neu","ein","km","vz"].forEach(k=>$("mw-"+k).closest("label").hidden=!neu);$("mw-pers").closest("label").hidden=!neu||isGarU(u);
   const gap=neu&&a!==null&&ein!==null?ein-a-1:0,G=o.units.filter(g=>vtOf(g,y)==="w:"+u.id).map(uName),h=[];
+  {const f=$("mw-ein");f.min=dIso(a!==null&&a>=P.a&&a+1<P.b?a+1:P.a);}
+  if(a!==null&&a>=P.a&&a<P.b&&fast(a))h.push(hint(0,T("mw_31",mTxt(a)),`<span class="vhb"><button type="button" class="ghost" id="mwEnd">${T("mw_31b",{d:dDe(mEnd(a))})}</button></span>`));
   if(E)h.push(hint(1,E));else{if(gap>0)h.push(hint(0,T("mw_gap",{n:gap,r:rngK(a+1,ein)})));if(!neu&&a!==null)h.push(hint(0,T("mw_until",{m:T("vt_"+art),r:rngK(a+1,s.b)})));if(G.length)h.push(hint(0,T("mw_gar",{n:esc(G.join(", "))})));}
   $("mwMsg").innerHTML=h.join("");$("mwOk").disabled=!!E||a===null||neu&&ein===null;}
 function mwTake(){const q=mwSeg(),{o,y,u,s,a}=q;if(mwErr(q)||a===null)return;const art=$("mw-art").value,ein=dn($("mw-ein").value),nv=k=>$("mw-"+k).value===""?"":parseFloat($("mw-"+k).value),d=yu(u),sd=s.d,li=s.vt.startsWith("w:"),lr=s.vt==="leer"||s.vt==="selbst",old={mieter:String(s.mieter??"").trim(),km:s.km,vz:s.vz,pers:s.pers,vt:s.vt},last=s.b===q.P.b;
@@ -2295,7 +2326,7 @@ function mwTake(){const q=mwSeg(),{o,y,u,s,a}=q;if(mwErr(q)||a===null)return;con
 document.addEventListener("input",e=>{const i=e.target.id||"";if(!i.startsWith("mw-"))return;if(i==="mw-ein")MW.ein=true;if(i==="mw-u"){MW.ein=false;mwFill();}mwUpd();});
 // ---------- v39: CO2-Zeile unter den Heizkosten, Abrechnungszeitraum als Datum ----------
 function coRow(it,nc,g){const y=Y();if(!coOk(it,y))return"";const P=perOf(O(),y),h5=h5Ok(P),c=it.co||{},s=c.s==="5"&&!h5?"":c.s||"",off=c.off||s==="x"||s==="n",five=s==="5",op=[["","co_s"],...(h5?[["5","co_s5"]]:[]),["h","co_sh"],["n","co_sn"],["x","co_sx"]],nf=(f,l)=>`<label>${T(l)} <input type="number" data-co="${it.id}" data-f="${f}" value="${c[f]??""}" step="any" min="0" placeholder="–"></label>`;
-  return`<tr class="subr cor${GCOL.has(g)?" gx":""}" data-ig="${g}"><td colspan="${nc}"><div class="subb"><label class="uchk"><input type="checkbox" data-co="${it.id}" data-f="on"${c.off?"":" checked"}>${T("co_on")}</label>${off?"":nf("e","co_e")+nf("k","co_k")}${c.off?"":`<label>${T("co_w")} <select data-co="${it.id}" data-f="s">${op.map(([k,l])=>`<option value="${k}"${k===s?" selected":""}>${T(l)}</option>`).join("")}</select></label>`}${five&&!off?`${nf("n","co_n")}${P.b>dn(H5B)?nf("g","co_g"):""}<label>${T("co_ab")} <input type="date" data-co="${it.id}" data-f="ab" value="${esc(c.ab||H5A)}" min="${H5A}"></label>`:""}<span class="subs" id="cos-${it.id}"></span></div></td></tr>`;}
+  return`<tr class="subr cor${GCOL.has(g)?" gx":""}" data-ig="${g}"><td colspan="${nc}"><div class="subb"><label class="uchk"><input type="checkbox" data-co="${it.id}" data-f="on"${c.off?"":" checked"}>${T("co_on")}</label>${off?"":nf("e","co_e")+nf("k","co_k")}${c.off?"":`<label>${T("co_w")} <select data-co="${it.id}" data-f="s">${op.map(([k,l])=>`<option value="${k}"${k===s?" selected":""}>${T(l)}</option>`).join("")}</select></label>`}${five&&!off?`${nf("n","co_n")}${P.b>dn(H5B)?nf("g","co_g"):""}<label>${T("co_ab")} <input type="date" data-co="${it.id}" data-f="ab" value="${esc(c.ab||H5A)}" min="${H5A}" max="${dIso(P.b-1)}"></label>`:""}<span class="subs" id="cos-${it.id}"></span></div></td></tr>`;}
 function renderCo(x){const h5=h5Ok(x.per);Y().items.forEach(it=>{const e=$("cos-"+it.id);if(!e)return;const c=it.co||{},r=x.co.find(q=>q.it===it),s=c.s==="5"&&!h5?"":c.s||"",miss=has(c.e)&&!has(c.k)?T("co_mk"):!has(c.e)&&has(c.k)?T("co_me"):T("co_none"),
     st=r=>(r.nw?T("co_rn"):T("co_r",{v:fmt(r.v,1),s:r.st})),spl=(K,L)=>T("co_r2",{p:f2(K?100-L/K*100:0),a:eur(K-L,2),q:f2(K?L/K*100:0),b:eur(L,2)});
   if(c.off||s==="x"||s==="n"||s!=="5"){e.textContent=c.off?T("co_off"):s==="x"?T("co_rx"):s==="n"?T("co_r0"):(r?st(r)+" · "+T("co_r2",{p:f2(100-r.vp),a:eur(r.e-r.L,2),q:f2(r.vp),b:eur(r.L,2)}):miss)+(h5?" "+T("co_h5"):"");return;}
@@ -2306,13 +2337,13 @@ document.addEventListener("input",e=>{const el=e.target,id=el.dataset&&el.datase
 // Zeitraum: beide Daten liegen immer im gewählten Abrechnungsjahr
 const perEl=()=>[$("perA"),$("perB")];
 function fillPer(){const y=Y(),[A,B]=perEl();if(!A||!y)return;const k=O().curYear,p=perOf(O(),y);[A,B].forEach(e=>{e.min=k+"-01-01";e.max=k+"-12-31";});A.value=dIso(p.a);B.value=dIso(p.b-1);perMsg();}
-function perMsg(err){const y=Y(),p=perOf(O(),y),l=p.b-1,h=$("perMsg");h.innerHTML=err?hint(1,T("per_e",{y:esc(O().curYear)})):dIso(l).slice(8)==="01"?hint(0,T("per_1",{d:dDe(l),e:dDe(l-1)})):"";}
+function perMsg(err){const y=Y(),p=perOf(O(),y),l=p.b-1,h=$("perMsg");h.innerHTML=err?hint(1,T("per_e",{y:esc(O().curYear)})):dIso(l).slice(8)==="01"?hint(0,T("per_1",{d:dDe(l),e:dDe(l-1)})):PERK.has(y)?hint(0,T("per_fix",mTxt(dn(PERK.get(y).bis))),`<span class="vhb"><button type="button" class="ghost" id="perKeep">${T("per_keep",{d:dDe(dn(PERK.get(y).bis))})}</button></span>`):"";}
 document.addEventListener("input",e=>{const el=e.target;if(el.id!=="perA"&&el.id!=="perB")return;const y=Y(),k=+O().curYear,[A,B]=perEl(),J=[Date.UTC(k,0,1)/DAY,Date.UTC(k,11,31)/DAY],v=dn(el.value);if(!el.value||v===null)return;
   if(v<J[0]||v>J[1]){perMsg(true);return;}let a=dn(A.value),b=dn(B.value);if(a===null||a<J[0]||a>J[1])a=J[0];if(b===null||b<J[0]||b>J[1])b=J[1];
   // Beginn hinter dem Ende (oder umgekehrt): das andere Datum springt auf den Jahresrand
   if(a>b){if(el===A){b=J[1];B.value=dIso(b);}else{a=J[0];A.value=dIso(a);}}
-  if(a===J[0]&&b===J[1]){delete y.von;delete y.bis;}else{y.von=dIso(a);y.bis=dIso(b);}save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();perMsg();});
-document.addEventListener("focusout",e=>{if(e.target.id==="perA"||e.target.id==="perB")setTimeout(()=>{const f=document.activeElement;if(!perEl().includes(f))fillPer();},0);});
+  PERK.delete(y);if(el===B)delete y.bx;if(a===J[0]&&b===J[1]){delete y.von;delete y.bis;}else{y.von=dIso(a);y.bis=dIso(b);}save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();perMsg();});
+document.addEventListener("focusout",e=>{if(e.target.id==="perA"||e.target.id==="perB")setTimeout(()=>{const f=document.activeElement;if(!perEl().includes(f)&&!(f&&f.closest&&f.closest("#dp")))perEnd();},0);});
 // ---------- v42: Heizkosten vom Messdienst. it.md=1: Betrag je Mieter laut Einzelabrechnung (key "dir"), Beträge je Zeitabschnitt in d.mz[it.id], Gesamtbetrag zum Abgleich in it.mt ----------
 const mdItems=()=>Y().items.filter(it=>it.md&&cat(it.art)[2]);
 const mdRow=(it,nc,g)=>it.art!=="heizkosten"?"":`<tr class="subr cor mdr${GCOL.has(g)?" gx":""}" data-ig="${g}"><td colspan="${nc}"><div class="subb"><label class="uchk"><input type="checkbox" data-md="${it.id}"${it.md?" checked":""}>${T("md_on")}</label>${it.md?`<span class="subs">${T("md_row")}</span><span class="vhb"><button type="button" class="ghost" data-go="angaben">${T("md_go")}</button></span>`:""}</div></td></tr>`;
@@ -2339,7 +2370,7 @@ function rcBuild(x){const o=O(),y=Y(),A=o.rc||{},Q=[],H=[],U=y.items.filter(it=>
   const q=(id,k,p)=>{const a=A[id]||"";Q.push({id,t:T(k,p),a});return a;};
   const wo=x.E.some(e=>e.u.art==="Wohnung"),pay=U.filter(it=>Math.abs(b(it))>.004),flat=pay.filter(it=>audOf(it,x.E,o).some(e=>e.u.art==="Wohnung"));if(!x.P.length||!pay.length)return{Q,H,F:null};
   // Frist § 556 Abs. 3 BGB, nur für Wohnraum
-  const ende=x.per.b-1,F=plusY(ende),h=heute(),z=dn(y.zu),fw=x.P.some(p=>p.u.art==="Wohnung");
+  const ende=x.per.b-1,F=mEnd(ende)===ende?mEnd(plusY(ende)):plusY(ende),h=heute(),z=dn(y.zu),fw=x.P.some(p=>p.u.art==="Wohnung");
   if(fw){const f=dDe(F),n=F-h;if(z!==null){if(z<=ende||z>h)add("y","rc_f_bad");else if(z<=F)add("g","rc_f_in",{e:dDe(plusY(z))});else add("r","rc_f_out",{f});}
     else if(h<=ende)add("i","rc_f_run",{e:dDe(ende),f});else if(n<0)add("r","rc_f_late",{f});else if(n===0)add("r","rc_f_1");else if(n<=60)add(n<=14?"r":"y","rc_f_soon",{n,f});else add("g","rc_f_ok",{f});}
   // Mietvertrag
@@ -2376,7 +2407,7 @@ function renderRc(x){const e=$("rcBox"),R=rcBuild(x),p=$("rcPanel");p.hidden=!R.
   const qr=q=>`<div class="rcq"><span id="rcq-${R.Q.indexOf(q)}">${q.t}</span><span class="rcb" role="group" aria-labelledby="rcq-${R.Q.indexOf(q)}">${[["j","rc_yes"],["n","rc_no"]].map(([v,k])=>`<button type="button" data-rcq="${esc(q.id)}" data-v="${v}" aria-pressed="${q.a===v}">${T(k)}</button>`).join("")}</span></div>`;
   const ord={r:0,y:1,g:2,i:3},hs=[...R.H].sort((a,b)=>ord[a.l]-ord[b.l]).map(h=>`<div class="vh rc-${h.l}">${ic(h.l==="g"?"check":h.l==="i"?"info":"alert")}<span>${h.t}</span>${h.B?`<span class="vhb"><button type="button" class="ghost" data-rcb="${h.B}">${T(BT[h.B])}</button></span>`:""}</div>`).join("");
   // Datumsfeld nicht neu zeichnen, solange darin getippt wird
-  const zu=$("rcZu");$("rcZuL").hidden=!R.F;if(document.activeElement!==zu)zu.value=Y().zu||"";zu.max=dIso(heute());
+  const zu=$("rcZu");$("rcZuL").hidden=!R.F;if(document.activeElement!==zu)zu.value=Y().zu||"";{const a=x.per.b,h=heute();zu.max=dIso(h);zu.min=a<=h?dIso(a):"";if(a>h&&!Y().zu)$("rcZuL").hidden=true;}
   e.innerHTML=`<div class="rcs rc-${L}" role="status">${ic(L==="g"?"check":"alert")}<b>${st}</b></div>${op.length?`<div class="rcl">${op.map(qr).join("")}</div>`:""}<div class="rch">${hs}</div>${dn2.length?`<details class="rcd"${RCO?" open":""}><summary>${T("rc_done",{n:dn2.length})}</summary><div class="rcl">${dn2.map(qr).join("")}</div></details>`:""}`;
   $("rcMini").innerHTML=r?hint(1,T("rc_mini")):"";}
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("rcd"))RCO=e.target.open;},true);
@@ -2404,6 +2435,41 @@ function renderAl(x){const e=$("alBox");if(!e)return;const I=alIt(x),s=sum(I.map
 document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{},it=(d.al||d.alt)&&itById(d.al||d.alt);if(!it)return;if(d.al)it.al=el.value===""?"":Math.max(0,parseFloat(el.value));else it.at=el.value;save();recalc();});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;if(b.id==="alBtn"){ALO=!ALO;recalc();}
   else if(b.dataset.alall){const it=itById(b.dataset.alall);if(!it)return;it.al=c2(ib(it,X));save();recalc();const f=document.querySelector(`[data-alall="${it.id}"]`);if(f)f.focus();}});
+// ---------- v44: eigener Kalender für alle Datumsfelder. Zeigt nur, was das Feld erlaubt (min/max), also nur das gewählte Abrechnungsjahr ----------
+const DP={el:null,v:0,mo:false},dpLim=el=>[dn(el.min)??dn("2000-01-01"),dn(el.max)??dn("2099-12-31")],dpEnd=el=>el.id==="perB"||el.id==="mw-aus",dpNow=el=>el.id==="rcZu",dpM=(n,k)=>{const d=new Date(n*DAY);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1)/DAY;};
+const dpBox=()=>{let b=$("dp");if(!b){b=document.createElement("div");b.id="dp";b.hidden=true;b.setAttribute("role","dialog");b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("click",dpClick);b.addEventListener("keydown",dpKey);}return b;};
+function dpOpen(el){if(el.disabled||DP.el===el)return;const[a,z]=dpLim(el);if(a>z)return;dpClose();const b=dpBox(),h=heute(),v=dn(el.value),s=v!==null&&v>=a&&v<=z?v:Math.min(z,Math.max(a,h));DP.el=el;DP.v=dpM(s,0);DP.mo=false;(el.closest("dialog")||document.body).appendChild(b);b.hidden=false;el.setAttribute("aria-expanded","true");dpDraw();}
+function dpClose(back){const el=DP.el,b=$("dp");if(!el)return;DP.el=null;if(b)b.hidden=true;el.removeAttribute("aria-expanded");if(back&&el.isConnected)el.focus();}
+function dpDraw(){const el=DP.el,b=$("dp"),[a,z]=dpLim(el),v=dn(el.value),h=heute(),y=dIso(DP.v).slice(0,4),st=DP.mo?12:1,dis=q=>q?"":" disabled",
+    pv=DP.mo?dn(y+"-01-01")-1>=a:DP.v-1>=a,nx=DP.mo?dn(y+"-12-31")+1<=z:dpM(DP.v,1)<=z,one=dIso(a).slice(0,4)===dIso(z).slice(0,4);
+  let t=`<div class="dp-h"><button type="button" class="dp-n" data-dps="${-st}" aria-label="${T(DP.mo?"dp_py":"dp_pm")}"${dis(pv)}${DP.mo&&one?' style="visibility:hidden"':""}>${ic("chev")}</button><button type="button" class="dp-t" data-dpm="1" aria-expanded="${DP.mo}">${DP.mo?y:mName(DP.v)+" "+y}</button><button type="button" class="dp-n r" data-dps="${st}" aria-label="${T(DP.mo?"dp_ny":"dp_nm")}"${dis(nx)}${DP.mo&&one?' style="visibility:hidden"':""}>${ic("chev")}</button></div>`;
+  if(DP.mo){t+=`<div class="dp-g mo">`;for(let i=0;i<12;i++){const m=Date.UTC(+y,i,1)/DAY;t+=`<button type="button" data-dpo="${m}"${dis(mEnd(m)>=a&&m<=z)}${v!==null&&dpM(v,0)===m?' class="on"':""}>${mName(m,{month:"short"})}</button>`;}t+="</div>";}
+  else{t+=`<div class="dp-g">`;for(let i=0;i<7;i++)t+=`<span>${new Intl.DateTimeFormat(LOC(),{weekday:"short",timeZone:"UTC"}).format(new Date(Date.UTC(2024,0,1+i)))}</span>`;
+    const e=mEnd(DP.v),w=(new Date(DP.v*DAY).getUTCDay()+6)%7,f=v!==null&&dpM(v,0)===DP.v&&v>=a&&v<=z?v:Math.max(a,DP.v);t+="<i></i>".repeat(w);
+    for(let n=DP.v;n<=e;n++)t+=`<button type="button" data-dpd="${n}" tabindex="${n===f?0:-1}" aria-label="${dDe(n)}"${dis(n>=a&&n<=z)} class="${n===v?"on":""}${n===h?" td":""}"${n===v?' aria-current="date"':""}>${n-DP.v+1}</button>`;
+    t+="</div>";const q=(n,k)=>n>=a&&n<=z?`<button type="button" data-dpd="${n}" class="dp-q${n===v?" on":""}">${T(k,{d:dKu(n)})}</button>`:"",F=dpNow(el)?q(h,"dp_t"):q(DP.v,"dp_a")+q(e,"dp_e");if(F)t+=`<div class="dp-f">${F}</div>`;}
+  b.innerHTML=t;b.setAttribute("aria-label",T("dp_l"));dpPos();}
+function dpPos(){const el=DP.el,b=$("dp");if(!el)return;if(!el.isConnected||!el.offsetParent&&!el.getClientRects().length)return dpClose();const r=el.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,H=innerHeight,W=document.documentElement.clientWidth;
+  b.style.left=Math.max(8,Math.min(r.left,W-w-8))+"px";b.style.top=Math.max(8,r.bottom+6+h<=H-8?r.bottom+6:r.top-6-h>=8?r.top-6-h:H-h-8)+"px";}
+function dpSet(n,stay){const el=DP.el;el.value=dIso(n);["input","change"].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));
+  if(stay&&el.isConnected){DP.v=dpM(n,0);DP.mo=false;dpDraw();return;}
+  dpClose();if(el.id==="perB")perEnd();if(el.isConnected){if(el.dataset.sg)el.dispatchEvent(new FocusEvent("focusout",{bubbles:true}));else el.focus({preventScroll:true});}}
+function dpClick(e){const b=e.target.closest("button"),d=b&&b.dataset;if(!b||!DP.el)return;e.stopPropagation();const kb=$("dp").contains(document.activeElement),fo=()=>{if(kb){const f=$("dp").querySelector(DP.mo?".mo .on,.mo button:not(:disabled)":"[tabindex='0']");if(f)f.focus();}};
+  if(d.dps){DP.v=dpM(DP.v,+d.dps);dpDraw();const f=$("dp").querySelector(`[data-dps="${d.dps}"]`);if(kb&&f&&!f.disabled)f.focus();else fo();}
+  else if(d.dpm){DP.mo=!DP.mo;dpDraw();fo();}
+  else if(d.dpo){const[a,z]=dpLim(DP.el),m=+d.dpo;if(dpNow(DP.el)){DP.v=m;DP.mo=false;dpDraw();}else dpSet(Math.min(z,Math.max(a,dpEnd(DP.el)?mEnd(m):m)),true);if(DP.el)fo();}
+  else if(d.dpd)dpSet(+d.dpd);}
+function dpKey(e){const s=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7})[e.key],t=e.target.dataset;if(!s||!t.dpd||e.target.classList.contains("dp-q"))return;e.preventDefault();const[a,z]=dpLim(DP.el),n=Math.min(z,Math.max(a,+t.dpd+s));if(dpM(n,0)!==DP.v){DP.v=dpM(n,0);dpDraw();}const f=$("dp").querySelector(`.dp-g [data-dpd="${n}"]`);if(f)f.focus();}
+const dpIs=t=>t&&t.matches&&t.matches("input[type=date]");
+// Am Handy darf der Kalender des Geräts nicht aufgehen (er zeigt alle Jahre), mit der Maus bleibt das Feld beschreibbar
+document.addEventListener("pointerdown",e=>{const t=e.target,l=t.closest&&t.closest("label"),i=dpIs(t)?t:l&&dpIs(l.control)?l.control:null;if(i)i.readOnly=e.pointerType!=="mouse";
+  if(DP.el&&!(t.closest&&t.closest("#dp"))&&i!==DP.el)dpClose();},true);
+document.addEventListener("click",e=>{if(dpIs(e.target))dpOpen(e.target);});
+document.addEventListener("keydown",e=>{if(DP.el&&e.key==="Escape"){e.preventDefault();e.stopPropagation();dpClose(true);return;}
+  if(dpIs(e.target)&&(e.key==="F4"||e.key===" "||e.altKey&&e.key==="ArrowDown"||e.key==="Enter"&&e.target.readOnly)){e.preventDefault();dpOpen(e.target);const f=DP.el&&$("dp").querySelector("[tabindex='0']");if(f)f.focus();}},true);
+document.addEventListener("focusout",e=>{if(DP.el&&e.relatedTarget&&e.relatedTarget!==DP.el&&!e.relatedTarget.closest("#dp"))dpClose();});
+document.addEventListener("input",e=>{if(DP.el===e.target){const v=dn(e.target.value);if(v!==null){DP.v=dpM(v,0);const[a,z]=dpLim(DP.el);if(v<a||v>z)DP.v=dpM(a,0);dpDraw();}}});
+addEventListener("scroll",e=>{if(DP.el)dpPos();},true);addEventListener("resize",()=>{if(DP.el)dpPos();});document.addEventListener("cancel",()=>dpClose(),true);document.addEventListener("close",()=>dpClose(),true);
 document.querySelectorAll("i[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 applyLook();applyI18n();
 initDrag();initDragUnits();load();belClean();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
