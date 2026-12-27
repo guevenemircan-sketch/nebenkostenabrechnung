@@ -616,6 +616,14 @@
   #lU .cor input[type=date]{width:150px!important;height:36px;text-align:left;font:inherit;color:var(--txt);border:1px solid var(--bd);border-radius:8px;background:var(--input-bg);padding:0 8px} #lU .cor .subs{line-height:1.5} #lU .cor select{width:290px}
   #tDet td .hu,.lt-tb td .hu{display:block}
   @media (max-width:760px){#lU .cor input[type=date]{width:168px!important;height:40px;font-size:16px;border:0;background:var(--field,rgba(120,120,128,.16))}}
+  .mdp{margin-bottom:18px} .mdp table{width:auto;min-width:min(520px,100%)} .mdp th:first-child,.mdp td:first-child{text-align:left;width:260px} .mdp th:last-child,.mdp td:last-child{text-align:center;width:260px} .mdp td input{width:130px;height:36px} .mdt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13.5px} .mdt input{width:130px;height:36px;margin-left:8px} .g3[hidden],#inNote[hidden]{display:none}
+  .rcs{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.4;margin-bottom:12px} .rcs .ic,.vh.rc-r>.ic,.vh.rc-y>.ic,.vh.rc-g>.ic{width:20px;height:20px;flex:0 0 auto;color:inherit}
+  .rc-r{background:color-mix(in srgb,var(--neg) 11%,var(--surface))!important;color:var(--neg)!important} .rc-y{background:color-mix(in srgb,#E8A317 16%,var(--surface))!important;color:var(--txt)!important} .rcs.rc-y .ic,.vh.rc-y>.ic{color:#C27A00!important} .rc-g{background:var(--okbg)!important;color:var(--okfg)!important} .vh.rc-r>span:not(.vhb){color:var(--txt)}
+  .rch .vh{margin:0 0 8px} .rcl{margin:0 0 12px} .rcq{display:flex;align-items:center;gap:14px;padding:11px 2px;border-bottom:1px solid var(--bd);font-size:14px;line-height:1.45} .rcq>span:first-child{flex:1 1 auto;min-width:0} .rcb{display:inline-flex;gap:8px;flex:none} .rcb button{min-width:64px;height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--surface);color:var(--txt);font-weight:600;justify-content:center} .rcb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+  .rcd summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);padding:8px 2px} .rcz{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px;font-size:13.5px} .rcz[hidden]{display:none} .rcz input{width:150px;height:36px;margin-left:8px;font:inherit;color:var(--txt);border:1px solid var(--bd);border-radius:8px;background:var(--input-bg);padding:0 8px} #rcMini .vh{margin-bottom:12px}
+  @media (max-width:760px){.mdp table{width:100%} .mdt{font-size:15px} .mdt label{display:flex;align-items:center;justify-content:space-between;width:100%} .mdt input,.mdp td input{height:44px;font-size:16px} .rcq{flex-wrap:wrap;font-size:15px} .rcq>span:first-child{flex:1 0 100%} .rcb{width:100%} .rcb button{flex:1;height:44px;font-size:15px} .rcz{font-size:15px} .rcz input{width:168px;height:44px;font-size:16px} .rcz label{display:flex;align-items:center;justify-content:space-between;width:100%} .rcd summary{padding:12px 2px;font-size:15px}}
+  .mdt .subs.pos{color:var(--pos);font-weight:600} .mdt .subs.neg{color:var(--neg);font-weight:600} #lU .mdr .subs{flex:0 1 auto} .mdp .uc small{white-space:nowrap}
+  @media (max-width:760px){#lU .mdr .subs{flex:1 0 100%}}
 </style>
 </head>
 <body>
@@ -691,6 +699,7 @@
 </div></section>
 
 <section class="tab" id="tab-angaben"><div class="full">
+  <div id="mdBox"></div>
   <div class="g3"><div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><div class="pt"><h2 data-i18n="h_in">Angaben je Einheit</h2><div class="ps" data-i18n="s_in"></div></div></div><table id="tIn" class="fix"></table></div>
     <div class="panel" id="inInfo"></div></div>
   <p class="note info" id="inNote" data-i18n-h="note_in"></p>
@@ -700,7 +709,9 @@
   <div class="kpis" id="aKpis"></div>
   <div class="panel"><div class="ph"><span class="pi"><i data-ic="bld"></i></span><h2 data-i18n="h_dist">Kosten je Mietvertrag</h2></div><table id="tDist" class="fix"></table><div id="ctl"></div></div>
   <div class="panel"><div class="ph"><span class="pi"><i data-ic="doc"></i></span><h2 data-i18n="h_det">Einzelabrechnung</h2><select id="detSel"></select><div class="pr"><button type="button" class="ghost" id="bPrev"><i data-ic="eye"></i><span data-i18n="prev">Vorschau</span></button></div></div><table id="tDet" class="fix"></table></div>
-  <div class="panel"><div class="ph"><span class="pi"><i data-ic="down"></i></span><h2 data-i18n="h_print">Abrechnung speichern</h2></div>
+  <div class="panel" id="rcPanel"><div class="ph"><span class="pi"><i data-ic="shield"></i></span><div class="pt"><h2 data-i18n="rc_h">Rechts-Check</h2><div class="ps" data-i18n="rc_ps"></div></div></div><div id="rcBox"></div>
+    <div class="rcz" id="rcZuL"><label><span data-i18n="rc_zu"></span> <input type="date" id="rcZu"></label><span class="subs" data-i18n="rc_zuh"></span></div></div>
+  <div class="panel"><div class="ph"><span class="pi"><i data-ic="down"></i></span><h2 data-i18n="h_print">Abrechnung speichern</h2></div><div id="rcMini"></div>
     <div class="row"><button class="prim" id="bPdfAll" data-i18n="pdf_all">Alle als PDF speichern</button><button id="bPdfOne" data-i18n="pdf_one">Gewählte Einheit als PDF speichern</button>
       <label style="font-size:13px"><span data-i18n="p_date">Datum der Abrechnung</span> <input type="text" data-k="printDate" data-i18n-p="p_dateph" placeholder="TT.MM.JJJJ" style="width:120px"></label></div>
     <p class="note info" data-i18n="note_print"></p><div id="pdfMsg" class="note"></div></div>
@@ -1014,6 +1025,66 @@ Object.assign(I18N.tr,{co_s5:"50/50 – 30.07.2026’dan beri yeni ısıtma",co_
  co_5x:"Eski ısıtma tamamen bozulduysa 50/50, montajdan ancak on iki ay sonra başlar: bu tarihi „50/50 başlangıcı“na girin. Zor durumda veya en fazla iki daireli, sahibinin oturduğu evde (§ 5d) „Yasal kademelere göre“ geçerli olabilir.",
  co_5e:"CO₂ gideri {v}",co_5n:"gaz şebeke ücreti {v}",co_5g:"iklim dostu yakıt zorunlu payı {v}",co_51:"„{n}“ şunları içerir: {k}.",co_5s:"Bu, 10 kademeden {s}. kademedir.",co_52:"Isıtma 29.07.2026’dan sonra yeni takıldı. Bu nedenle bu giderleri {d} tarihinden itibaren ev sahibi ve kiracılar yarı yarıya öder (§ 5a CO2KostAufG).",co_53:"Derece günlere göre giderlerin % {p} kadarı bu süreye düşer; öncesi için ev sahibi CO₂ giderinin % {q} kadarını öder.",co_54:"Derece günlere göre giderlerin % {p} kadarı bu süreye düşer.",co_55:"Zorunlu payda bu oran % {p}.",co_56:"Bu giderlerdeki payınız: {m}.",
  co_own5:"Ev sahibi payı CO₂/ısıtma – siz ödersiniz",h_dist:"Kira sözleşmesi başına giderler",h_dinfo:"Dağıtım anahtarı bilgisi"});
+Object.assign(I18N.de,{md_on:"Abrechnung vom Messdienst übernehmen (z. B. ista, Techem)",md_row:"Beträge je Wohnung im Reiter 3 eintragen.",md_go:"Beträge eintragen",md_h:"{n} laut Messdienst",md_ps:"Trage je Mieter den Endbetrag aus der Einzelabrechnung ein, nach Abzug des CO₂-Anteils.",md_who:"Mieter",md_amt:"Betrag",md_amtU:"€ laut Einzelabrechnung",md_tot:"Gesamtbetrag laut Messdienst €",md_ok:"Alle Beträge ergeben den Gesamtbetrag.",md_diff:"Es fehlen noch {v} bis zum Gesamtbetrag.",md_over:"Die Beträge liegen {v} über dem Gesamtbetrag.",md_opt:"Freiwillig: Damit prüft die App, ob alles eingetragen ist.",md_key:"Laut Messdienst",md_tm:"Der Betrag für „{n}“ stammt aus der beiliegenden Einzelabrechnung des Messdienstes.",
+ rc_h:"Rechts-Check",rc_ps:"Prüft die häufigsten Fehler. Er ersetzt keine Rechtsberatung.",rc_red:"Wichtig: {n} Punkte klären",rc_red1:"Wichtig: 1 Punkt klären",rc_yel:"{n} Hinweise prüfen",rc_yel1:"1 Hinweis prüfen",rc_open:"{n} Fragen offen",rc_open1:"1 Frage offen",rc_ok:"Keine Auffälligkeiten gefunden",rc_yes:"Ja",rc_no:"Nein",rc_done:"Beantwortete Fragen ({n})",rc_zu:"Abrechnung angekommen am",rc_zuh:"Das Datum, an dem der letzte Mieter sie bekommen hat.",rc_mini:"Der Rechts-Check hat wichtige Punkte gefunden. Kläre sie am besten vor dem Speichern.",
+ rc_f_run:"Der Zeitraum läuft noch bis {e}. Danach muss die Abrechnung bis {f} beim Mieter sein.",rc_f_ok:"Die Abrechnung muss bis {f} beim Mieter sein.",rc_f_soon:"Noch {n} Tage: Die Abrechnung muss bis {f} beim Mieter sein. Abschicken allein reicht nicht (§ 556 BGB).",rc_f_1:"Letzter Tag: Die Abrechnung muss heute beim Mieter sein. Abschicken allein reicht nicht (§ 556 BGB).",rc_f_late:"Die Frist endete am {f}. Eine Nachzahlung kannst du meist nicht mehr verlangen, ein Guthaben musst du trotzdem auszahlen (§ 556 BGB).",rc_f_in:"Rechtzeitig angekommen. Der Mieter kann bis {e} Einwände erheben.",rc_f_out:"Zu spät angekommen, die Frist endete am {f}. Eine Nachzahlung kannst du meist nicht mehr verlangen (§ 556 BGB).",rc_f_bad:"Bitte prüfe das Datum der Ankunft: Es liegt vor dem Ende des Zeitraums oder in der Zukunft.",
+ rc_q_v:"Steht im Mietvertrag, dass die Mieter die Betriebskosten zahlen?",rc_a_v:"Ohne Vereinbarung im Mietvertrag darfst du keine Betriebskosten abrechnen (§ 556 BGB).",
+ rc_q_s:"Sind diese Kosten im Mietvertrag einzeln genannt, oder sind es übliche Betriebskosten wie Wasser oder Müll? {n}",rc_a_s:"„Sonstige“ Kosten darfst du nur abrechnen, wenn sie im Mietvertrag einzeln genannt sind: {n}.",
+ rc_q_k:"Ist dieser Verteilerschlüssel vereinbart? {n}",rc_a_k:"Ohne Vereinbarung gilt bei Wohnungen die Wohnfläche, bei Eigentumswohnungen der Schlüssel der Eigentümergemeinschaft (§ 556a BGB). Betroffen: {n}.",rc_b_k:"Auf Fläche umstellen",
+ rc_q_hw:"Sind Verwaltung und Reparaturen aus den Hauswartkosten herausgerechnet?",rc_a_hw:"Verwaltung und Reparaturen darfst du nicht abrechnen. Ziehe diese Anteile beim Hauswart ab (§ 2 Nr. 14 BetrKV).",
+ rc_q_g:"Verursacht das Gewerbe deutlich höhere Kosten als die Wohnungen, z. B. bei Wasser oder Müll?",rc_a_g:"Trenne die Mehrkosten des Gewerbes ab: Lege dafür eine eigene Kostenart an und wähle bei „Gilt für“ nur das Gewerbe. Danach kannst du hier „Nein“ wählen.",
+ rc_a_nu:"Diese Kosten darfst du in der Regel nicht abrechnen: {n}. Verwaltung, Reparaturen und Bankgebühren trägt der Vermieter (§ 1 BetrKV).",rc_a_tv:"Kabelgebühren darfst du seit 01.07.2024 nicht mehr abrechnen, nur noch z. B. den Betriebsstrom: {n}.",rc_a_rm:"Die Miete für Rauchmelder darfst du nicht abrechnen (BGH, VIII ZR 379/20). Die Wartung kann erlaubt sein, wenn der Mietvertrag sie nennt.",
+ rc_a_hv:"Die Heizkosten sind nicht nach Verbrauch verteilt. Mieter dürfen ihren Anteil dann um 15 % kürzen (§ 12 HeizkostenV). Trage Verbrauchsanteile ein oder übernimm die Abrechnung vom Messdienst. Es gibt nur wenige Ausnahmen.",rc_b_md:"Messdienst übernehmen",
+ rc_q_ex:"Ist im Mietvertrag vereinbart, dass die Heizkosten nicht nach Verbrauch verteilt werden?",rc_a_ex:"Im Haus mit höchstens zwei Wohnungen, in dem du selbst wohnst, darfst du das frei vereinbaren (§ 2 HeizkostenV). Ohne Vereinbarung musst du nach Verbrauch abrechnen, sonst droht eine Kürzung um 15 %.",
+ rc_q_ww:"Erwärmt die Heizung auch das Warmwasser für die Wohnungen?",rc_a_ww:"Warmwasser muss getrennt gemessen und verteilt werden (§§ 8, 9 HeizkostenV). Das berechnet die App nicht selbst, es droht eine Kürzung um 15 %. Übernimm dafür die Abrechnung vom Messdienst.",
+ rc_q_70:"Trifft alles zu: Gas- oder Ölheizung, Dämmung schlechter als der Standard von 1995, sichtbare Heizungsrohre überwiegend gedämmt?",rc_a_70:"Dann musst du genau 70 % der Heizkosten nach Verbrauch verteilen (§ 7 HeizkostenV).",rc_b_70:"Auf 70 % stellen",
+ rc_a_w:"Bei einer Zentralheizung gehören diese Kosten zu den Heizkosten und werden genauso verteilt: {n} (§ 7 HeizkostenV).",rc_b_w:"Wie Heizkosten verteilen",
+ rc_q_dop:"Sind diese Kosten schon in der Abrechnung des Messdienstes enthalten? {n}",rc_a_dop:"Diese Kosten wären doppelt abgerechnet: {n}. Setze sie im Reiter 2 auf 0.",rc_a_dop2:"Bei einer Zentralheizung gehören diese Kosten in die Heizkostenabrechnung: {n}. Melde sie dem Messdienst, damit er sie mit verteilt.",
+ rc_q_f:"Lassen sich die Heizungszähler ablesen, ohne die Wohnung zu betreten?",rc_a_f:"Ältere Geräte müssen bis 31.12.2026 fernablesbar sein. Sonst dürfen Mieter die Heizkosten um 3 % kürzen (§§ 5, 12 HeizkostenV).",
+ rc_q_6:"Legst du die Pflichtinfos zum Heizen bei: Energieträger, Steuern, Gerätekosten, Vergleich mit Vorjahr und Durchschnitt, Beratungsstellen?",rc_a_6:"Ohne diese Infos dürfen Mieter die Heizkosten um 3 % kürzen (§§ 6a, 12 HeizkostenV).",
+ rc_i_md:"Lege jedem Mieter seine Einzelabrechnung vom Messdienst bei. Prüfe, ob CO₂-Aufteilung und Verbrauchsinfos darin stehen.",rc_a_mz:"Der Betrag vom Messdienst fehlt noch: {n}.",rc_a_mt:"Die Beträge passen nicht zum Gesamtbetrag des Messdienstes. Abweichung: {v}.",
+ rc_a_co:"Bei Gas, Öl und Fernwärme musst du den CO₂-Anteil des Vermieters ausweisen. Sonst dürfen Mieter die Heizkosten um 3 % kürzen (§ 7 CO2KostAufG).",rc_a_sum:"Die Verbrauchsanteile ergeben nicht 100 %: {n}.",rc_a_rest:"Ein Teil der Kosten ist noch nicht verteilt.",rc_a_abs:"Name oder Anschrift des Vermieters fehlt.",rc_a_mi:"Der Name des Mieters fehlt: {n}.",rc_t1:"Reiter 1 öffnen",rc_t2:"Reiter 2 öffnen",rc_t3:"Reiter 3 öffnen",
+ g_k12:"Kommt die Heizkostenabrechnung von ista, Techem oder einem anderen Messdienst? Dann setze hier den Haken. Im Reiter 3 trägst du nur noch den Endbetrag je Mieter ein.",g_a6:"Hier trägst du je Mieter den Endbetrag aus der Abrechnung des Messdienstes ein.",g_r10:"Der Rechts-Check stellt nur Fragen, die zu deinem Haus passen. Rot ist wichtig, Gelb solltest du prüfen, bei Grün ist nichts aufgefallen."});
+Object.assign(I18N.en,{md_on:"Use the metering company’s statement (e.g. ista, Techem)",md_row:"Enter the amounts per flat in tab 3.",md_go:"Enter amounts",md_h:"{n} per metering company",md_ps:"Enter each tenant’s final amount from the individual statement, after deducting the CO₂ share.",md_who:"Tenant",md_amt:"Amount",md_amtU:"€ per individual statement",md_tot:"Total per metering company €",md_ok:"All amounts add up to the total.",md_diff:"{v} still missing to reach the total.",md_over:"The amounts exceed the total by {v}.",md_opt:"Optional: lets the app check that everything has been entered.",md_key:"Per metering company",md_tm:"The amount for “{n}” comes from the enclosed individual statement of the metering company.",
+ rc_h:"Legal check",rc_ps:"Checks the most common mistakes. It does not replace legal advice.",rc_red:"Important: resolve {n} points",rc_red1:"Important: resolve 1 point",rc_yel:"Review {n} notes",rc_yel1:"Review 1 note",rc_open:"{n} open questions",rc_open1:"1 open question",rc_ok:"No issues found",rc_yes:"Yes",rc_no:"No",rc_done:"Answered questions ({n})",rc_zu:"Statement received on",rc_zuh:"The date on which the last tenant received it.",rc_mini:"The legal check found important points. It is best to resolve them before saving.",
+ rc_f_run:"The period runs until {e}. After that, the statement must reach the tenant by {f}.",rc_f_ok:"The statement must reach the tenant by {f}.",rc_f_soon:"{n} days left: the statement must reach the tenant by {f}. Sending it is not enough (§ 556 BGB).",rc_f_1:"Last day: the statement must reach the tenant today. Sending it is not enough (§ 556 BGB).",rc_f_late:"The deadline ended on {f}. You can usually no longer claim an additional payment, but you must still pay out a credit (§ 556 BGB).",rc_f_in:"Received in time. The tenant can raise objections until {e}.",rc_f_out:"Received too late, the deadline ended on {f}. You can usually no longer claim an additional payment (§ 556 BGB).",rc_f_bad:"Please check the date of receipt: it is before the end of the period or in the future.",
+ rc_q_v:"Does the lease say that the tenants pay the operating costs?",rc_a_v:"Without an agreement in the lease you may not bill operating costs (§ 556 BGB).",
+ rc_q_s:"Are these costs named individually in the lease, or are they common operating costs such as water or waste? {n}",rc_a_s:"“Other” costs may only be billed if the lease names them individually: {n}.",
+ rc_q_k:"Has this distribution key been agreed? {n}",rc_a_k:"Without an agreement, flats are billed by living area and condominiums by the key of the owners’ association (§ 556a BGB). Affected: {n}.",rc_b_k:"Switch to area",
+ rc_q_hw:"Have administration and repairs been deducted from the caretaker costs?",rc_a_hw:"Administration and repairs may not be billed. Deduct these shares from the caretaker costs (§ 2 no. 14 BetrKV).",
+ rc_q_g:"Does the commercial unit cause much higher costs than the flats, e.g. for water or waste?",rc_a_g:"Separate the extra commercial costs: add a separate cost type and select only the commercial unit under “Applies to”. Then you can choose “No” here.",
+ rc_a_nu:"These costs usually may not be billed: {n}. Administration, repairs and bank fees are paid by the landlord (§ 1 BetrKV).",rc_a_tv:"Cable fees may no longer be billed since 01.07.2024, only e.g. the operating power: {n}.",rc_a_rm:"Rent for smoke detectors may not be billed (BGH, VIII ZR 379/20). Maintenance may be allowed if the lease names it.",
+ rc_a_hv:"The heating costs are not distributed by consumption. Tenants may then reduce their share by 15 % (§ 12 HeizkostenV). Enter consumption shares or use the metering company’s statement. There are only a few exceptions.",rc_b_md:"Use metering company",
+ rc_q_ex:"Does the lease say that heating costs are not distributed by consumption?",rc_a_ex:"In a house with no more than two flats, one of which you live in, you may agree this freely (§ 2 HeizkostenV). Without an agreement you must bill by consumption, otherwise a 15 % reduction is possible.",
+ rc_q_ww:"Does the heating system also heat the hot water for the flats?",rc_a_ww:"Hot water must be metered and distributed separately (§§ 8, 9 HeizkostenV). The app does not calculate this itself, and a 15 % reduction is possible. Use the metering company’s statement instead.",
+ rc_q_70:"Does all of this apply: gas or oil heating, insulation below the 1995 standard, visible heating pipes mostly insulated?",rc_a_70:"Then you must distribute exactly 70 % of the heating costs by consumption (§ 7 HeizkostenV).",rc_b_70:"Set to 70 %",
+ rc_a_w:"With central heating, these costs are part of the heating costs and are distributed in the same way: {n} (§ 7 HeizkostenV).",rc_b_w:"Distribute like heating",
+ rc_q_dop:"Are these costs already included in the metering company’s statement? {n}",rc_a_dop:"These costs would be billed twice: {n}. Set them to 0 in tab 2.",rc_a_dop2:"With central heating, these costs belong in the heating statement: {n}. Report them to the metering company so that it distributes them too.",
+ rc_q_f:"Can the heating meters be read without entering the flat?",rc_a_f:"Older devices must be remotely readable by 31.12.2026. Otherwise tenants may reduce the heating costs by 3 % (§§ 5, 12 HeizkostenV).",
+ rc_q_6:"Do you enclose the mandatory heating information: energy sources, taxes, device costs, comparison with last year and the average, advice centres?",rc_a_6:"Without this information, tenants may reduce the heating costs by 3 % (§§ 6a, 12 HeizkostenV).",
+ rc_i_md:"Enclose each tenant’s individual statement from the metering company. Check that it contains the CO₂ split and the consumption information.",rc_a_mz:"The metering company’s amount is still missing: {n}.",rc_a_mt:"The amounts do not match the metering company’s total. Difference: {v}.",
+ rc_a_co:"For gas, oil and district heating you must show the landlord’s CO₂ share. Otherwise tenants may reduce the heating costs by 3 % (§ 7 CO2KostAufG).",rc_a_sum:"The consumption shares do not add up to 100 %: {n}.",rc_a_rest:"Part of the costs has not been distributed yet.",rc_a_abs:"The landlord’s name or address is missing.",rc_a_mi:"The tenant’s name is missing: {n}.",rc_t1:"Open tab 1",rc_t2:"Open tab 2",rc_t3:"Open tab 3",
+ g_k12:"Does the heating statement come from ista, Techem or another metering company? Then tick this box. In tab 3 you only enter the final amount per tenant.",g_a6:"Enter each tenant’s final amount from the metering company’s statement here.",g_r10:"The legal check only asks questions that fit your house. Red is important, yellow should be reviewed, green means nothing was found."});
+Object.assign(I18N.tr,{md_on:"Ölçüm şirketinin hesabını kullan (ör. ista, Techem)",md_row:"Daire başına tutarları 3. sekmede girin.",md_go:"Tutarları gir",md_h:"Ölçüm şirketine göre {n}",md_ps:"Her kiracı için bireysel hesaptaki son tutarı, CO₂ payı düşüldükten sonra girin.",md_who:"Kiracı",md_amt:"Tutar",md_amtU:"€, bireysel hesaba göre",md_tot:"Ölçüm şirketine göre toplam €",md_ok:"Tüm tutarlar toplama eşittir.",md_diff:"Toplama ulaşmak için {v} eksik.",md_over:"Tutarlar toplamı {v} aşıyor.",md_opt:"İsteğe bağlı: Uygulama böylece her şeyin girilip girilmediğini denetler.",md_key:"Ölçüm şirketine göre",md_tm:"„{n}“ tutarı, ekteki ölçüm şirketi bireysel hesabından alınmıştır.",
+ rc_h:"Hukuki kontrol",rc_ps:"En sık yapılan hataları denetler. Hukuki danışmanlığın yerini tutmaz.",rc_red:"Önemli: {n} noktayı çözün",rc_red1:"Önemli: 1 noktayı çözün",rc_yel:"{n} uyarıyı inceleyin",rc_yel1:"1 uyarıyı inceleyin",rc_open:"{n} soru açık",rc_open1:"1 soru açık",rc_ok:"Sorun bulunmadı",rc_yes:"Evet",rc_no:"Hayır",rc_done:"Yanıtlanan sorular ({n})",rc_zu:"Hesabın ulaştığı tarih",rc_zuh:"Son kiracının hesabı aldığı tarih.",rc_mini:"Hukuki kontrol önemli noktalar buldu. Kaydetmeden önce çözmeniz önerilir.",
+ rc_f_run:"Dönem {e} tarihine kadar sürüyor. Ardından hesap en geç {f} tarihinde kiracıya ulaşmalıdır.",rc_f_ok:"Hesap en geç {f} tarihinde kiracıya ulaşmalıdır.",rc_f_soon:"{n} gün kaldı: Hesap en geç {f} tarihinde kiracıya ulaşmalıdır. Göndermek tek başına yetmez (§ 556 BGB).",rc_f_1:"Son gün: Hesap bugün kiracıya ulaşmalıdır. Göndermek tek başına yetmez (§ 556 BGB).",rc_f_late:"Süre {f} tarihinde doldu. Ek ödeme genellikle artık istenemez, alacak yine de ödenmelidir (§ 556 BGB).",rc_f_in:"Zamanında ulaştı. Kiracı {e} tarihine kadar itiraz edebilir.",rc_f_out:"Geç ulaştı, süre {f} tarihinde doldu. Ek ödeme genellikle artık istenemez (§ 556 BGB).",rc_f_bad:"Lütfen ulaşma tarihini kontrol edin: Dönem sonundan önce veya gelecekte.",
+ rc_q_v:"Kira sözleşmesinde işletme giderlerini kiracıların ödeyeceği yazıyor mu?",rc_a_v:"Sözleşmede anlaşma yoksa işletme gideri hesaplanamaz (§ 556 BGB).",
+ rc_q_s:"Bu giderler sözleşmede tek tek belirtilmiş mi, yoksa su veya çöp gibi olağan işletme giderleri mi? {n}",rc_a_s:"„Diğer“ giderler yalnızca sözleşmede tek tek belirtilmişse hesaplanabilir: {n}.",
+ rc_q_k:"Bu dağıtım anahtarı kararlaştırıldı mı? {n}",rc_a_k:"Anlaşma yoksa dairelerde oturma alanı, kat mülkiyetinde ortaklığın anahtarı geçerlidir (§ 556a BGB). İlgili: {n}.",rc_b_k:"Alana göre değiştir",
+ rc_q_hw:"Yönetim ve onarım, kapıcı giderlerinden düşüldü mü?",rc_a_hw:"Yönetim ve onarım hesaplanamaz. Bu payları kapıcı giderlerinden düşün (§ 2 No. 14 BetrKV).",
+ rc_q_g:"İşyeri, örneğin su veya çöpte, dairelerden çok daha yüksek gidere yol açıyor mu?",rc_a_g:"İşyerinin ek giderlerini ayırın: Ayrı bir gider türü ekleyin ve „Geçerli olduğu yer“ alanında yalnızca işyerini seçin. Sonra burada „Hayır“ seçebilirsiniz.",
+ rc_a_nu:"Bu giderler genellikle hesaplanamaz: {n}. Yönetim, onarım ve banka ücretlerini ev sahibi öder (§ 1 BetrKV).",rc_a_tv:"Kablo ücretleri 01.07.2024’ten beri hesaplanamaz, yalnızca ör. işletme elektriği: {n}.",rc_a_rm:"Duman dedektörü kirası hesaplanamaz (BGH, VIII ZR 379/20). Sözleşmede belirtilmişse bakımı mümkün olabilir.",
+ rc_a_hv:"Isınma giderleri tüketime göre dağıtılmamış. Kiracılar paylarını % 15 azaltabilir (§ 12 HeizkostenV). Tüketim paylarını girin veya ölçüm şirketinin hesabını kullanın. Yalnızca birkaç istisna vardır.",rc_b_md:"Ölçüm şirketini kullan",
+ rc_q_ex:"Sözleşmede ısınma giderlerinin tüketime göre dağıtılmayacağı kararlaştırıldı mı?",rc_a_ex:"En fazla iki daireli ve birinde sizin oturduğunuz evde bu serbestçe kararlaştırılabilir (§ 2 HeizkostenV). Anlaşma yoksa tüketime göre hesaplanmalıdır, aksi halde % 15 kesinti mümkündür.",
+ rc_q_ww:"Isıtma sistemi dairelerin sıcak suyunu da ısıtıyor mu?",rc_a_ww:"Sıcak su ayrı ölçülmeli ve dağıtılmalıdır (§§ 8, 9 HeizkostenV). Uygulama bunu kendisi hesaplamaz, % 15 kesinti mümkündür. Bunun için ölçüm şirketinin hesabını kullanın.",
+ rc_q_70:"Hepsi geçerli mi: gaz veya yakıt ısıtması, 1995 standardının altında yalıtım, görünen ısıtma borularının çoğu yalıtımlı?",rc_a_70:"O zaman ısınma giderlerinin tam % 70’i tüketime göre dağıtılmalıdır (§ 7 HeizkostenV).",rc_b_70:"% 70 yap",
+ rc_a_w:"Merkezi ısıtmada bu giderler ısınma giderlerine aittir ve aynı şekilde dağıtılır: {n} (§ 7 HeizkostenV).",rc_b_w:"Isınma gibi dağıt",
+ rc_q_dop:"Bu giderler ölçüm şirketinin hesabında zaten var mı? {n}",rc_a_dop:"Bu giderler iki kez hesaplanmış olur: {n}. 2. sekmede 0 yapın.",rc_a_dop2:"Merkezi ısıtmada bu giderler ısınma hesabına aittir: {n}. Dağıtması için ölçüm şirketine bildirin.",
+ rc_q_f:"Isıtma sayaçları daireye girmeden okunabiliyor mu?",rc_a_f:"Eski cihazlar 31.12.2026’ya kadar uzaktan okunabilir olmalıdır. Aksi halde kiracılar ısınma giderlerini % 3 azaltabilir (§§ 5, 12 HeizkostenV).",
+ rc_q_6:"Zorunlu ısınma bilgilerini ekliyor musunuz: enerji kaynakları, vergiler, cihaz giderleri, geçen yıl ve ortalama ile karşılaştırma, danışma merkezleri?",rc_a_6:"Bu bilgiler olmadan kiracılar ısınma giderlerini % 3 azaltabilir (§§ 6a, 12 HeizkostenV).",
+ rc_i_md:"Her kiracıya ölçüm şirketinin bireysel hesabını ekleyin. CO₂ paylaşımı ve tüketim bilgilerinin içinde olup olmadığını kontrol edin.",rc_a_mz:"Ölçüm şirketinin tutarı eksik: {n}.",rc_a_mt:"Tutarlar ölçüm şirketinin toplamıyla uyuşmuyor. Fark: {v}.",
+ rc_a_co:"Gaz, yakıt ve merkezi ısıda ev sahibinin CO₂ payı gösterilmelidir. Aksi halde kiracılar ısınma giderlerini % 3 azaltabilir (§ 7 CO2KostAufG).",rc_a_sum:"Tüketim payları % 100 etmiyor: {n}.",rc_a_rest:"Giderlerin bir kısmı henüz dağıtılmadı.",rc_a_abs:"Ev sahibinin adı veya adresi eksik.",rc_a_mi:"Kiracının adı eksik: {n}.",rc_t1:"1. sekmeyi aç",rc_t2:"2. sekmeyi aç",rc_t3:"3. sekmeyi aç",
+ g_k12:"Isınma hesabı ista, Techem veya başka bir ölçüm şirketinden mi geliyor? O zaman burayı işaretleyin. 3. sekmede yalnızca kiracı başına son tutarı girersiniz.",g_a6:"Ölçüm şirketinin hesabındaki son tutarı her kiracı için buraya girin.",g_r10:"Hukuki kontrol yalnızca evinize uyan soruları sorar. Kırmızı önemlidir, sarıyı inceleyin, yeşilde sorun bulunmadı."});
 const T=(k,p)=>{if(KZK.has(k)&&KZP())k+="z";let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1068,7 +1139,7 @@ const NK_CAT=[
 const KEYS=[["wfl","Fläche"],["pers","Personen"],["we","Einheiten"],["verbr","Verbrauch"],["mea","Miteigentumsanteil"],["dir","Direkt je Einheit"]],KEYO=()=>KEYS.map(([k])=>[k,T("key_"+k)]),kn=k=>T("key_"+k);
 const fm=v=>isFinite(v)?v.toLocaleString(LOC(),{maximumFractionDigits:4}):"–",fmtV=(v,k)=>k==="verbr"?pct(v,1):k==="mea"?fm(v):f2(v);
 const ib=(it,x)=>x?sum(x.res.filter(r=>r.it===it).map(r=>r.b)):N(it.b);
-const GRP={wasser:"wasser",abwasser:"wasser",heizkosten:"gas"},FB={wasser:"pers",gas:"wfl"},ZS=[["wasser","Wasser",false],["gas","Heizkosten",true]];
+const GRP={wasser:"wasser",abwasser:"wasser",heizkosten:"gas",wartung_heiz:"gas",schornstein:"gas"},WHK=["wartung_heiz","schornstein"],FB={wasser:"pers",gas:"wfl"},ZS=[["wasser","Wasser",false],["gas","Heizkosten",true]];
 const itName=it=>it.art==="eigen"?(it.name||T("ownCost")):catName(it.art);
 const cat=a=>NK_CAT.find(c=>c[0]===a)||NK_CAT.find(c=>c[0]==="sonstige");
 // vorgeschlagene Verteilung
@@ -1169,10 +1240,11 @@ function pieces(o,y,P){const S=new Map(o.units.map(u=>[u.id,segsOf(o,y,u,P)]));r
 const mOf=(u,y)=>((y&&y.u&&y.u[u.id])||{}).mieter??u.mieter,hasMw=(u,y)=>(((y&&y.u&&y.u[u.id])||{}).mw||[]).length>0;
 const sgFind=id=>{const o=O(),y=Y();for(const u of o.units){if(u.id===id)return{u,d:yu(u),base:1};const d=y.u&&y.u[u.id],s=d&&(d.mw||[]).find(s=>s.id===id);if(s)return{u,d:s,p:d};}return null;};
 // ---------- v39: CO2-Kosten nach CO2KostAufG. it.co={e: Kosten in €, k: Ausstoß in kg, s: ""=Stufen, "h"=halber Vermieteranteil (§ 9 Abs. 1), "5"=50/50 (§ 5a), "n"=keine Aufteilung (§ 9 Abs. 2), "x"=nicht nötig, off: 1=ausgelassen} ----------
-const CO2T=[12,17,22,27,32,37,42,47,52],CO2V=[0,10,20,30,40,50,60,70,80,95],coOk=(it,y,o=O())=>GRP[it.art]==="gas"&&it.key!=="dir"&&perOf(o,y).a>=dn("2023-01-01"),has=v=>v!==undefined&&v!==null&&v!=="";
+const CO2T=[12,17,22,27,32,37,42,47,52],CO2V=[0,10,20,30,40,50,60,70,80,95],coOk=(it,y,o=O())=>it.art==="heizkosten"&&it.key!=="dir"&&perOf(o,y).a>=dn("2023-01-01"),has=v=>v!==undefined&&v!==null&&v!=="";
 // v41: 50/50 für nach dem 29.07.2026 neu eingebaute Gas-, Öl- und Flüssiggasheizungen (§ 5a CO2KostAufG, § 43 GModG). it.co: s:"5", ab: Beginn, n: Netzentgelte €, g: Pflichtanteil Bio-Brennstoff €
 // Gilt nur für Wohnraum: Gewerbe bleibt bei Stufe oder 50 % CO2. Liegt der Beginn mitten im Zeitraum, wird nach Gradtagszahlen geteilt.
 const H5A="2028-01-01",H5B="2029-01-01",h5Ok=per=>per.b>dn(H5A);
+const vpOf=it=>{const v=it.vp;return Math.min(70,Math.max(50,v===undefined||v===""?70:N(v)));},vpFor=(it,I)=>vpOf(WHK.includes(it.art)?I.find(q=>q.art==="heizkosten"&&q.key==="verbr")||it:it);
 function co2Of(it,b,part,per){const c=it.co||{},P=part.filter(p=>p.wo&&!p.zs.gas),fl=sum(P.map(p=>p.fl)),gw=sum(P.filter(p=>p.u.art==="Gewerbe").map(p=>p.fl)),nw=gw>fl-gw,s=c.s||"",five=s==="5"&&h5Ok(per);
   if(c.off||s==="x"||s==="n"||fl<=0)return null;
   const G=monSum(per.a,per.b,GTZ),ab=Math.max(dn(H5A),dn(c.ab)??0),sh=t=>per.b<=t?0:t<=per.a?1:monSum(t,per.b,GTZ)/G,w5=five?sh(ab):0,wb=five?sh(Math.max(ab,dn(H5B))):0,mix=w5>0&&gw>0&&gw<fl,home=gw<fl;
@@ -1200,14 +1272,14 @@ const vzTxt=(p,P)=>{const full=p.a===P.a&&p.b===P.b&&!P.kurz,z={vz:eur(p.vz,2),n
 function tmTxt(x,p){const P=x.per,g=P.b-P.a,n=p.b-p.a,K=(k,f)=>p.lines.some(l=>l.key===k&&(!f||f(l))),L=[];
   if(n<g){L.push(T("tm_a",{r:rng(p.a,p.b),n,g})+(p.wo&&K("wfl")?" "+T("tm_x",{fl:f2(p.fl),n,g,w:f2(p.fl*n/g)}):""));
     if(p.zw)L.push(T("tm_z"));else{if(K("verbr",l=>GRP[l.it.art]==="gas"))L.push(T("tm_g",{p:f2(monSum(p.a,p.b,GTZ)),q:f2(monSum(P.a,P.b,GTZ))}));if(K("verbr",l=>GRP[l.it.art]!=="gas"))L.push(T("tm_w"));}}
-  if(K("pers")&&x.E.some(e=>e.wo&&e.f<1))L.push(T("tm_p"));const ct=coTxt(x,p);if(ct)L.push(ct);return L.join(" ");}
+  if(K("pers")&&x.E.some(e=>e.wo&&e.f<1))L.push(T("tm_p"));const ct=coTxt(x,p);if(ct)L.push(ct);[...new Set(p.lines.filter(l=>l.it.md).map(l=>l.it))].forEach(it=>L.push(T("md_tm",{n:itName(it)})));return L.join(" ");}
 migAll();
 // ---------- Berechnung ----------
 function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b-per.a,all=pieces(o,y,per),co=[];
   // E = Einheit in einem Zeitabschnitt; f = Zeitanteil nach Tagen, g = Anteil nach Gradtagszahlen
   const E=all.map(s=>{const u=s.u,d=(y.u&&y.u[u.id])||{},wo=!isGarU(u),whole=s.a===per.a&&s.b===per.b,f=whole?1:(s.b-s.a)/PD,g=whole?1:monSum(s.a,s.b,GTZ)/monSum(per.a,per.b,GTZ),zw=!!d.zw&&(d.mw||[]).length>0,q=(s.b-s.a)/(s.sb-s.sa),src=zw?s.d:d,pers0=wo?N(s.pers)||(s.m==="leer"?1:0):0,fl0=wo?N(u.fl):0;
-      const zm=Object.fromEntries(Object.entries(src.zm||{}).map(([k,v])=>[k,N(v)*(zw?q:k==="gas"?g:f)])),dv=id=>{const v=(src.dz||{})[id];return v===undefined||v===""?null:N(v)*(zw?q:f);};
-      return{...s,n:uName(u),wo,fl0,pers0,fl:fl0*f,pers:pers0*f,f,g,zw,d,sd:s.d,zm,zs:d.zs||{},dv,mon:monOf(s.a,s.b),uml:0,lines:[]};}).filter(e=>e.m&&e.m!=="aus");
+      const zm=Object.fromEntries(Object.entries(src.zm||{}).map(([k,v])=>[k,N(v)*(zw?q:k==="gas"?g:f)])),dv=id=>{const v=(src.dz||{})[id];return v===undefined||v===""?null:N(v)*(zw?q:f);},dvm=id=>{const v=(s.d.mz||{})[id];return v===undefined||v===""?null:N(v)*q;};
+      return{...s,n:uName(u),wo,fl0,pers0,fl:fl0*f,pers:pers0*f,f,g,zw,d,sd:s.d,zm,zs:d.zs||{},dv,dvm,mon:monOf(s.a,s.b),uml:0,lines:[]};}).filter(e=>e.m&&e.m!=="aus");
   // nur = nur diese Gruppe belasten (Wohnungen oder Gewerbe); sh = angezeigte Gesamtkosten, b = tatsächlich verteilt
   let nur=null;
   // ein Kostenblock wird nach einem Schlüssel auf die beteiligten Einheiten verteilt
@@ -1219,8 +1291,8 @@ function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b
     const r={it,b,uml:true,key,note,sub,wo:part.some(p=>p.wo),rest:tot>0?0:b};if(nur!==null){r.gw=nur;r.sh=b;r.b=0;}part.forEach(p=>{if(nur!==null&&(p.u.art==="Gewerbe")!==nur)return;const bs=basis(p),a=tot>0?b*bs/tot:0;p.uml+=a;if(nur!==null)r.b+=a;p.lines.push({it,r,key,tot,bs,a,e:p});});return r;};
   const res=items.flatMap(it=>{const c=cat(it.art);if(!c[2])return[{it,b:N(it.b),uml:false}];let part=audOf(it,E,o);
     // Direkt je Einheit: Betrag laut Einzelbescheid (Reiter 3), keine Verteilung
-    if(it.key==="dir"){const D=part.filter(p=>p.dv(it.id)!==null),b=sum(D.map(p=>p.dv(it.id))),r={it,b,uml:true,key:"dir",note:"",wo:part.some(p=>p.wo),rest:0};
-      D.forEach(p=>{const a=p.dv(it.id);p.uml+=a;p.lines.push({it,r,key:"dir",tot:b,bs:a,a,e:p});});return[r];}
+    if(it.key==="dir"){const dv=p=>it.md?p.dvm(it.id):p.dv(it.id),D=part.filter(p=>dv(p)!==null),b=sum(D.map(dv)),r={it,b,uml:true,key:"dir",note:"",wo:part.some(p=>p.wo),rest:0};
+      D.forEach(p=>{const a=dv(p);p.uml+=a;p.lines.push({it,r,key:"dir",tot:b,bs:a,a,e:p});});return[r];}
     let b=N(it.b),key=it.key,note="",w="",after=[];const gk=GRP[it.art],c2=coOk(it,y,o)?co2Of(it,b,part,per):null,cR=[];
     // CO2-Anteil des Vermieters geht vorab von den Heizkosten ab
     if(c2){co.push(c2);if(c2.L&&!c2.mix){b-=c2.L;cR.push({it,b:c2.L,uml:true,key:"co2",note:"",wo:false,rest:0});}}
@@ -1231,7 +1303,7 @@ function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b
     if(key==="verbr"&&part.some(p=>p.wo)){if(!gk){key="wfl";note="n_nom";}
       else{if(gk==="gas")part=part.filter(p=>!p.zs[gk]);const tv=sum(part.map(p=>N(p.zm[gk])));if(tv<=0){key=FB[gk];note=key==="pers"?"n_nsp":"n_nsw";}}}
     // Heizkostenverordnung: 50–70 % nach Verbrauch, Rest nach Fläche
-    const run=b=>{if(key==="verbr"&&gk==="gas"&&part.every(p=>p.wo)){const vp=Math.min(70,Math.max(50,it.vp===undefined||it.vp===""?70:N(it.vp)));
+    const run=b=>{if(key==="verbr"&&gk==="gas"&&part.every(p=>p.wo)){const vp=vpFor(it,items);
       return[dist(it,b*vp/100,part,"verbr",gk,"",{k:"sub_v",v:vp,w}),dist(it,b*(100-vp)/100,part,"wfl",gk,"",{k:"sub_g",v:100-vp,w})];}
     return[dist(it,b,part,key,gk,note,w?{w}:"")];};
     if(c2&&c2.mix){nur=false;const A=run(b-c2.Lw);nur=true;const B=run(b-c2.Lg);nur=null;c2.L=b-sum([...A,...B].map(r=>r.b));if(Math.abs(c2.L)>.004)cR.push({it,b:c2.L,uml:true,key:"co2",note:"",wo:false,rest:0});return[...A,...B,...pkR(),...cR];}
@@ -1243,12 +1315,13 @@ function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b
       vzS:sum(e.map(q=>N(q.vz)*q.mon)),vzg,verz,vm:verz?Math.min(h.mon,Math.max(0,N(d.vm))):0,vr:verz?N(d.vr):0,uml:sum(e.map(q=>q.uml)),lines:res.flatMap(r=>e.flatMap(q=>q.lines.filter(l=>l.r===r)))};});
   P.forEach(p=>{const full=p.a===per.a&&p.b===per.b&&!p.une;p.vzOff=p.vz*p.vm;p.vzA=full?p.vz*(per.mon-p.vm):Math.round((p.vzS-p.vzOff)*100)/100;p.vzJ=p.vzg===null?p.vzA:p.vzg;p.kmOff=p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;p.tag=pTag(p,per);p.nt=p.n+p.tag;
     // Jahreswert für die neue Vorauszahlung: Heizverbrauch nach Gradtagen, alles andere nach Tagen hochgerechnet
-    p.umlY=full&&!per.kurz?p.uml:sum(p.lines.filter(l=>l.e.b===p.b).map(l=>l.a/(l.key==="verbr"&&GRP[l.it.art]==="gas"?per.kurz?monSum(l.e.a,l.e.b,GTZ)/1000:l.e.g:l.e.f*per.yr)));});
+    p.umlY=full&&!per.kurz?p.uml:sum(p.lines.filter(l=>l.e.b===p.b).map(l=>l.a/(l.it.md||l.key==="verbr"&&GRP[l.it.art]==="gas"?per.kurz?monSum(l.e.a,l.e.b,GTZ)/1000:l.e.g:l.e.f*per.yr)));});
   const uml=res.filter(r=>r.uml),umlTot=sum(uml.map(r=>r.b)),verm=sum(res.filter(r=>!r.uml).map(r=>r.b)),wfl=sum(E.filter(e=>e.wo).map(e=>e.fl))||1,own=E.filter(e=>LMOD.includes(e.m));
   return{E,P,res,per,all,co,umlTot,verm,wfl,own,umlP:sum(P.map(p=>p.uml)),umlV:sum(own.map(e=>e.uml))+sum(co.map(c=>c.L)),rest:uml.filter(r=>Math.abs(r.rest)>.004),m2:sum(uml.filter(r=>r.wo).map(r=>r.b))/wfl/per.mon};}
 // Zeilen eines Briefs: alles, was diesen Vertrag betrifft
 const detRows=(x,p)=>x.res.filter(r=>r.uml).flatMap(r=>{const L=p.lines.filter(l=>l.r===r);return L.length?L.map(l=>({r,l})):p.wo&&r.wo&&!r.it.fuer&&(r.gw===undefined||r.gw===(p.u.art==="Gewerbe"))?[{r,l:null}]:[];});
 const rSh=r=>r.sh??r.b,gkSum=(x,p)=>sum([...new Set(detRows(x,p).map(q=>q.r))].map(rSh));
+const kl=(r,l)=>r.it.md&&r.key==="dir"?T("md_key"):kn(l?l.key:r.key);
 const rowName=(r,l,p)=>itName(r.it)+(l&&p.e.length>1&&l.e.id!==p.id?(r.sub&&r.sub.k?subTxt({sub:{...r.sub,w:""}}):"")+" – "+l.e.n:subTxt(r));
 const ibw=(it,x)=>sum(x.res.filter(r=>r.it===it&&r.wo).map(r=>r.b));
 
@@ -1269,9 +1342,9 @@ function cell(L,i,c,v){let off="";if(L==="units"){const o=O(),u=o.units[i],y=Y()
   if(c.t==="text")return `<input type="text" ${a} value="${esc(v)}" ${w}${c.list?` list="${c.list}"`:""}>`;
   if(L==="itemsU"&&c.f==="b"&&LISTS[L].rows()[i].key==="dir")return `<span class="calc" id="${L}-${i}-b" title="${T("t_dirsum")}">–</span>`;
   if(L==="itemsU"&&c.f==="key"&&!c._n){const it=LISTS[L].rows()[i],h0=cell(L,i,{...c,_n:1},v);let h=h0;
-    if(it.key==="verbr"&&GRP[it.art]==="gas"){h=cell(L,i,{...c,_n:1,w:110},v);const vp=it.vp===undefined?70:it.vp,bad=vp===""||N(vp)<50||N(vp)>70;
+    if(it.key==="verbr"&&it.art==="heizkosten"){h=cell(L,i,{...c,_n:1,w:110},v);const vp=it.vp===undefined?70:it.vp,bad=vp===""||N(vp)<50||N(vp)>70;
       return `<span class="vpw">${h}<input type="number" class="vp" data-l="${L}" data-i="${i}" data-f="vp" value="${vp}" step="1" title="${T("t_vp")}" style="width:58px;margin-left:6px${bad?";border-color:#B3261E":""}"><span style="margin-left:3px">%</span></span>`;}
-    return h;}
+    return it.md?h.replace(`>${T("key_dir")}<`,`>${T("md_key")}<`):h;}
   if(c.t==="chk")return `<input type="checkbox" ${a}${(v===undefined?c.def!==false:!!v)?" checked":""} style="width:18px;height:18px;vertical-align:middle;margin:0">`;
   if(c.t==="num"&&L==="units"&&(c.f==="fl"||c.f==="pers")&&isGarU(LISTS.units.rows()[i]))return `<input type="number" ${a} value="" placeholder="–" disabled title="${T("t_garoff")}" ${w}>`;
   if(c.t==="num")return `<input type="number" ${a} value="${v??""}" step="any" ${w}>`;
@@ -1289,7 +1362,7 @@ function renderList(L){if(L==="itemsU")return renderItems();const D=LISTS[L],arr
 function renderItems(){const D=LISTS.itemsU,y=Y();migY(y);const arr=y.items,nc=D.cols.length+1;let body="";
   y.groups.forEach(g=>{const its=arr.map((it,i)=>[it,i]).filter(([it])=>it.g===g.id&&cat(it.art)[2]);
     body+=`<tr class="grp" data-g="${g.id}"><td colspan="${nc}"><div class="gh"><span class="hdl" title="${T("t_dragg")}">⠿</span><button type="button" class="gtog" data-gtog="${g.id}" aria-expanded="${!GCOL.has(g.id)}" title="${T("t_coll")}" aria-label="${T("t_coll")}">${ic("chev")}</button><span class="gi">${ic(gIco(g.id))}</span><input type="text" class="cb gcb" data-cb="grp" data-g="${g.id}" value="${esc(grpDisp(g.n||""))}" placeholder="${T("ph_grp")}" autocomplete="off"><span class="gsum" id="gs-${g.id}"></span>${its.length?"":`<button class="del" data-gdel="${g.id}" title="${T("t_gdel")}" aria-label="${T("t_gdel")}">${TRASH}</button>`}</div></td></tr>`;
-    body+=its.map(([it,i])=>`<tr data-it="${it.id}" data-ig="${g.id}"${GCOL.has(g.id)?' class="gx"':""}>${D.cols.map(c=>`<td>${cell("itemsU",i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="itemsU" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>${coRow(it,nc,g.id)}${subRow(it,i,nc,g.id)}${einzRow(it,nc,g.id)}`).join("");});
+    body+=its.map(([it,i])=>`<tr data-it="${it.id}" data-ig="${g.id}"${GCOL.has(g.id)?' class="gx"':""}>${D.cols.map(c=>`<td>${cell("itemsU",i,c,it[c.f])}</td>`).join("")}<td><button class="del" data-del="itemsU" data-i="${i}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></td></tr>${mdRow(it,nc,g.id)}${coRow(it,nc,g.id)}${subRow(it,i,nc,g.id)}${einzRow(it,nc,g.id)}`).join("");});
   $(D.id).innerHTML=`<thead><tr>${D.cols.map(c=>`<th${c.mi?` data-mi="${c.mi}"`:""}>${hh(c)}</th>`).join("")}<th></th></tr></thead><tbody>${body}</tbody>`;}
 const focusIt=id=>{const e=document.querySelector(`#lU tr[data-it="${id}"] input.cb`);if(e)e.focus();};
 // Auswahlfeld: aus der Liste wählen oder selbst eintippen
@@ -1363,7 +1436,7 @@ function updCalc(L,x){const D=LISTS[L];D.rows().forEach((it,i)=>D.cols.filter(c=
 function activeZ(k){return Y().items.some(it=>cat(it.art)[2]&&it.key==="verbr"&&GRP[it.art]===k);}
 const inCols=()=>{const U=Y().items.filter(it=>cat(it.art)[2]),t=a=>a.length?Math.min(...a.map(it=>it.ks||0)):0,C=[];
   ZS.forEach(([k,ti,sz])=>{const I=U.filter(it=>it.key==="verbr"&&GRP[it.art]===k);if(I.length)C.push({t:"z",k,ti,sz,ks:t(I)});});
-  U.filter(it=>it.key==="dir").forEach(it=>C.push({t:"dir",it,ks:it.ks||0}));
+  U.filter(it=>it.key==="dir"&&!it.md).forEach(it=>C.push({t:"dir",it,ks:it.ks||0}));
   return C.map((c,i)=>({...c,i})).sort((a,b)=>a.ks-b.ks||a.i-b.i);};
 function renderIn(){const o=O(),C=inCols(),x=calc(o,Y()),A=new Map(C.filter(c=>c.t==="dir").map(c=>[c.it.id,new Set(audOf(c.it,x.E,o).map(e=>e.u.id))]));
   const th=c=>c.t==="z"?`<span class="thi">${ic(c.k==="gas"?"rad":"drop")}</span>`+hu(T("z_"+c.k),T("in_share")+(c.sz?T("in_self"):"")):c.t==="mea"?hu(T("c_mea"),T("u_share")):`<span class="thi">${ic("coins")}</span>`+hu(esc(itName(c.it)),T("u_eurY"));
@@ -1376,8 +1449,8 @@ function renderIn(){const o=O(),C=inCols(),x=calc(o,Y()),A=new Map(C.filter(c=>c
   const rows=[...new Set(x.E.filter(e=>e.wo||[...A.values()].some(s=>s.has(e.u.id))).map(e=>e.u))].map(u=>{const d=yu(u),e=x.all.find(e=>e.u===u),S=segsOf(o,Y(),u),mw=S.length>1&&C.length>0,zw=mw&&d.zw,st=mw?(zw?sgN(S[0]):T("zw_all")):e.vt.startsWith("w:")&&e.h!==u?T("vt_w",{n:uName(e.h)}):e.m!=="own"&&e.m?T("vt_"+e.m):e.mieter;
     return `<tr><td>${uc(u,u.n||"Einheit",st)}</td>${C.map(c=>`<td>${td(c,u,d)}</td>`).join("")}</tr>`+(zw?S.slice(1).map(s=>`<tr><td>${uc(u,u.n||"Einheit",sgN(s))}</td>${C.map(c=>`<td>${sgT(c,u,s)}</td>`).join("")}</tr>`).join(""):"")
       +(mw?`<tr class="zwr"><td colspan="${C.length+1}"><label class="zwl"><input type="checkbox" data-zw="${u.id}"${zw?" checked":""}> ${T("zw_l")}</label></td></tr>`:"");}).join("");
-  $("tIn").innerHTML=head+`<tbody>${rows}${C.length?`<tr class="b h" id="inSum"></tr>`:""}</tbody>`;}
-function renderInInfo(){const e=$("inInfo");if(!e)return;const C=inCols(),g=Y().items.find(it=>it.key==="verbr"&&GRP[it.art]==="gas"),vp=g?(g.vp===undefined||g.vp===""?70:N(g.vp)):70;
+  renderMd(x);$("tIn").innerHTML=head+`<tbody>${rows}${C.length?`<tr class="b h" id="inSum"></tr>`:""}</tbody>`;}
+function renderInInfo(){const e=$("inInfo");if(!e)return;const C=inCols(),g=Y().items.find(it=>it.key==="verbr"&&it.art==="heizkosten"),vp=g?(g.vp===undefined||g.vp===""?70:N(g.vp)):70;
   const card=(i,t,ti,tx)=>`<div class="icard k-${t}"><span class="ki">${ic(i)}</span><div><b>${ti}</b><p>${tx}</p></div></div>`;
   e.innerHTML=`<div class="ph"><span class="pi">${ic("pie")}</span><h2>${T("h_dinfo")}</h2></div>`+(C.length?C.map(c=>c.t==="z"?(c.k==="gas"?card("rad","orange",T("z_gas"),T("i_gas",{p:fmt(vp)})):card("drop","blue",T("z_"+c.k),T("i_wasser"))):c.t==="dir"?card("coins","purple",esc(itName(c.it)),T("i_dir")):"").join(""):card("info","teal",T("h_dinfo"),T("i_none")));}
 
@@ -1406,19 +1479,19 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
     .concat(x.co.filter(c=>Math.abs(c.L)>.004).map(c=>({cls:"own",c:[`<span class="ri">${ic(gIco(c.it.g))}</span>${esc(itLab(c.it))}`,esc(T(c.s==="5"&&c.w5?"co_own5":"co_own")),"–","–",eur(c.L,2),"–","–","–"]})))
     .concat([{cls:"b h",c:([T("sum"),"",f2(sum(x.E.map(p=>p.fl))),f2(sum(x.E.map(p=>p.pers))),eur(x.umlP+x.umlV,2),eur(sum(x.P.map(p=>p.vzJ)),2),sgn(sald),eur(sum(x.P.filter(p=>!p.end).map(vzNeu)),0)])}]));
   kpis("aKpis",[[T("c_gk"),eur(x.umlTot,2),T("k_perYear"),"coins","blue"],[T("k_vz"),eur(sum(x.P.map(p=>p.vzJ)),2),T("k_perYear"),"bld","green"],[T("k_res"),sgn(sald,2),sald>=0?T("k_cred"):T("k_due"),"scale",sald>=0?"green":"red"],[T("k_fl"),fmt(sum(x.E.map(p=>p.fl)))+" m²","","home","purple"],...(x.umlV?[[T("k_own"),eur(x.umlV,2),T("k_ownS"),"user","orange"]]:[])]);
-  renderInInfo();
+  renderInInfo();updMd(x);
   // Häkchen an den Schritt-Reitern: was ist schon vollständig?
   {const C=inCols(),s1=!!String(o.name||"").trim()&&o.units.length>0,s2=y.items.some(it=>ib(it,x)>0),zz=k=>sum(x.E.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));
-   const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?ib(c.it,x)>0:true),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3,ausw:s1&&s2&&s3};
+   const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?ib(c.it,x)>0:true)&&mdItems().every(it=>ib(it,x)>0),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3,ausw:s1&&s2&&s3};
    document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.classList.toggle("done",!!D[b.dataset.tab]));}
-  renderVt(x);renderBel();
+  renderVt(x);renderBel();renderRc(x);
   // Einzelabrechnung
   const ds=$("detSel"),cur=ds.value;ds.innerHTML=x.P.map(p=>`<option value="${p.id}">${esc(p.nt)}${p.mieter?" – "+esc(p.mieter):""}</option>`).join("");if(cur&&x.P.some(p=>p.id===cur))ds.value=cur;
   fitDet();const p=x.P.find(q=>q.id===ds.value)||x.P[0];
   $("tDet").innerHTML=p?detHtml(x,p):"";["bPrev","bPdfAll","bPdfOne"].forEach(k=>$(k).disabled=!p);
   dash(x);vorjahr(x);}
 function detHtml(x,p){const rows=detRows(x,p).map(({r,l})=>{
-    return `<tr><td><span class="dnw"><span class="ri">${ic(gIco(r.it.g))}</span><span>${esc(rowName(r,l,p)).replace(/ %/g,"\u00A0%")}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</span></span></td><td>${eur(rSh(r),2)}</td><td>${kn(l?l.key:r.key)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
+    return `<tr><td><span class="dnw"><span class="ri">${ic(gIco(r.it.g))}</span><span>${esc(rowName(r,l,p)).replace(/ %/g,"\u00A0%")}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</span></span></td><td>${eur(rSh(r),2)}</td><td>${kl(r,l)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
   return `<thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_gk"),T("u_eurY"))}</th><th>${T("c_key")}</th><th>${hu(T("c_ga"),T("u_basis"))}</th><th>${hu(T("c_ant"),T("u_ofunit"))}</th><th>${hu(T("c_betrag"),T("u_eurY"))}</th></tr></thead><tbody>${rows}
     <tr class="b h"><td>${T("d_sumU")}</td><td>${eur(gkSum(x,p),2)}</td><td></td><td></td><td></td><td>${eur(p.uml,2)}</td></tr>
     <tr><td>${vzTxt(p,x.per)}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
@@ -1542,7 +1615,7 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     doc.setFont("helvetica","bold");doc.setFontSize(18-2*k1);doc.setTextColor(...FG);doc.text(e2(Math.abs(tot)),R-6,hy+hh*.64,{align:"right"});
     // Kostenaufstellung
     const sy=hy+hh+9*gp;doc.setFontSize(10.5-.8*k);doc.setTextColor(...NAV);doc.text("Kostenaufstellung",L,sy);
-    const body=detRows(x,p).map(({r,l})=>{const dr=l&&l.key==="dir";return[t(rowName(r,l,p)),e2(rSh(r)),kn(l?l.key:r.key),l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.a):"–"];});
+    const body=detRows(x,p).map(({r,l})=>{const dr=l&&l.key==="dir";return[t(rowName(r,l,p)),e2(rSh(r)),kl(r,l),l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.a):"–"];});
     const SR=(txt,val,st)=>[{content:txt,colSpan:5,styles:{...st,fontStyle:"bold",halign:"left"}},{content:val,styles:{...st,fontStyle:"bold"}}];
     {const b=TOP({fontStyle:"bold"});body.push([{content:"Summe umlagefähige Kosten",styles:{...b,halign:"left"}},{content:e2(gkSum(x,p)),styles:b},{content:"",colSpan:3,styles:b},{content:e2(p.uml),styles:b}]);}
     body.push([{content:t(vzTxt(p,x.per)),colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);
@@ -1621,13 +1694,13 @@ document.addEventListener("input",e=>{const el=e.target,o=O();HK=el;
     const nv=c.t==="num"?(el.value===""?"":parseFloat(el.value)):c.t==="chk"?el.checked:el.value;
     // Mietername und Kaltmiete: gibt es im Jahr einen eigenen Wert, bleiben die anderen Jahre unberührt
     if(el.dataset.l==="units"&&(c.f==="mieter"||c.f==="km")&&Y()&&yu(it)[c.f]!==undefined)yu(it)[c.f]=nv;else it[c.f]=nv;
-    if(el.dataset.l==="itemsU"&&c.f==="key")it.ks=Date.now();
+    if(el.dataset.l==="itemsU"&&c.f==="key"){it.ks=Date.now();delete it.md;delete it.mk;}
     if(el.dataset.l==="units"&&(c.f==="pers"||c.f==="vz"||c.f==="verz"||c.f==="vt")&&Y())yu(it)[c.f]=it[c.f];
     if(c.f==="vt"){const y=Y();if(it.vt.startsWith("w:"))o.units.forEach(u=>{if(vtOf(u,y)==="w:"+it.id){u.vt=it.vt;yu(u).vt=it.vt;}});renderList("units");}
     if(el.dataset.l==="units"&&c.f==="verz")renderList("units");
     if(el.dataset.l==="units"&&c.f==="art"){setVt(o,it,isGarU(it)&&!o.units.every(isGarU)?"":"own");renderList("itemsU");if(isGarU(it)){it.fl="";it.pers="";Object.values(O().years).forEach(y=>{if(y.u&&y.u[it.id])y.u[it.id].pers="";});}renderList("units");}
     if(el.dataset.l==="itemsU"&&(c.f==="key"||c.f==="fuer")){if(c.f==="fuer"&&!it.fuer)delete it.fuer;renderList("itemsU");if(it.key==="mea")renderList("units");}
-    if(c.f==="art"&&el.dataset.l!=="units"){it.key=dk(it.art);normItems();renderList("itemsU");}
+    if(c.f==="art"&&el.dataset.l!=="units"){delete it.md;delete it.mk;it.key=dk(it.art);normItems();renderList("itemsU");}
     if(el.dataset.l==="units"&&c.f!=="mieter"&&c.f!=="n")renderIn();
     if(c.f==="key"||c.f==="art"||c.f==="fuer")renderIn();
     save();recalc();return;}
@@ -1658,7 +1731,7 @@ $("bRen").onclick=()=>{const n=prompt(T("q_ren"),O().name);if(!n)return;O().name
 $("bDel").onclick=()=>{if(Object.keys(DB.objs).length<2){alert(T("e_lastObj"));return;}if(!confirm(T("q_delObj",{n:O().name})))return;delete DB.objs[DB.cur];DB.cur=Object.keys(DB.objs)[0];save();load();};
 $("bYear").onclick=()=>{const o=O(),ys=Object.keys(o.years).map(Number),def=ys.length?Math.max(...ys)+1:YNOW-1;const y=prompt(T("q_year"),def);if(!y||!/^\d{4}$/.test(y))return;
   if(o.years[y]){alert(T("e_yearEx"));return;}const src=o.years[String(Math.max(...ys.filter(v=>v<+y),0))]||o.years[o.curYear];
-  o.years[y]={items:src?src.items.map(it=>({...it,id:uid(),...(it.co?{co:{s:it.co.s||"",...(it.co.off?{off:1}:{}),...(it.co.ab?{ab:it.co.ab}:{})},coR:undefined}:{})})):[],groups:src&&src.groups?src.groups.map(g=>({...g})):undefined,u:{}};
+  o.years[y]={items:src?src.items.map(it=>({...it,id:uid(),...(it.mt!==undefined?{mt:undefined}:{}),...(it.co?{co:{s:it.co.s||"",...(it.co.off?{off:1}:{}),...(it.co.ab?{ab:it.co.ab}:{})},coR:undefined}:{})})):[],groups:src&&src.groups?src.groups.map(g=>({...g})):undefined,u:{}};
   const d0={},map={};if(src)src.items.forEach((it,k)=>map[it.id]=o.years[y].items[k].id);
   o.units.forEach(u=>{const d=src&&src.u[u.id],l=src&&segsOf(o,src,u).pop(),nx=l&&!l.base;if(d&&d.zw){const q=JSON.parse(JSON.stringify(d));mwMerge(q,q.mw||[]);d0[u.id]=q.dz;}
     o.years[y].u[u.id]={vt:nx?l.vt:vtOf(u,src),pers:nx?l.pers:d?d.pers:u.pers,vz:nx?l.vz:d?d.vz:u.vz,mieter:l?l.mieter??"":u.mieter??"",km:l?l.km??"":u.km??"",zm:{},zs:d?{...d.zs}:{},dz:d&&(d0[u.id]||d.dz)?Object.fromEntries(Object.entries(d0[u.id]||d.dz).map(([k,v])=>[map[k]||k,v])):{}};});
@@ -1685,9 +1758,9 @@ $("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fi
 // ---------- Anleitung je Seite (geführte Tour) ----------
 const TOUR={objekt:[[null,"g_o0"],["#objSel","g_o1"],["#yearSel","g_o2"],["[data-k=name]","g_o3"],["[data-k=strasse]","g_o4"],["[data-k=vermieter]","g_o5"],["[data-k=bank]","g_o6"],
     ["#lUnits","g_o7"],["#lUnits","g_o8"],["#lUnits","g_o9"],["#lUnits","g_o10"],["#mwAdd","g_o16"],["#perA","g_o17"],["[data-add=units]","g_o11"],["#hist","g_o12"],["#bMore","g_o13"],["#side","g_o15"],["#bHelp","g_o14"],["#bHelpM","g_o14"]],
-  kosten:[[null,"g_k0"],["#kKpis","g_k1"],["#lU","g_k2"],["#lU","g_k3"],["#lU","g_k4"],["#lU","g_k5"],["#lU [data-f=fuer]","g_k10"],["#lU .cor","g_k11"],["[data-add=itemsU]","g_k6"],["#bGrpAdd","g_k7"],["#sumU","g_k8"],["#blPanel","g_k9"]],
-  angaben:[[null,"g_a0"],["#tIn","g_a1"],["#tIn","g_a2"],["#tIn","g_a3"],["#inInfo","g_a5"],["#inNote","g_a4"]],
-  abr:[[null,"g_r0"],["#tDist","g_r1"],["#tDist","g_r2"],["#ctl","g_r9"],["#detSel","g_r3"],["#bPrev","g_r8"],["#tDet","g_r4"],["[data-k=printDate]","g_r5"],["#bPdfAll","g_r6"],["#bPdfOne","g_r7"]],
+  kosten:[[null,"g_k0"],["#kKpis","g_k1"],["#lU","g_k2"],["#lU","g_k3"],["#lU","g_k4"],["#lU","g_k5"],["#lU [data-f=fuer]","g_k10"],["#lU .mdr","g_k12"],["#lU .cor:not(.mdr)","g_k11"],["[data-add=itemsU]","g_k6"],["#bGrpAdd","g_k7"],["#sumU","g_k8"],["#blPanel","g_k9"]],
+  angaben:[[null,"g_a0"],["#mdBox .mdp","g_a6"],["#tIn","g_a1"],["#tIn","g_a2"],["#tIn","g_a3"],["#inInfo","g_a5"],["#inNote","g_a4"]],
+  abr:[[null,"g_r0"],["#tDist","g_r1"],["#tDist","g_r2"],["#ctl","g_r9"],["#detSel","g_r3"],["#bPrev","g_r8"],["#tDet","g_r4"],["#rcPanel","g_r10"],["[data-k=printDate]","g_r5"],["#bPdfAll","g_r6"],["#bPdfOne","g_r7"]],
   ausw:[[null,"g_s0"],["#dD","g_s1"],["#dA","g_s2"],["#dB","g_s3"],["#dH","g_s6"],["#dC","g_s4"],["#tVj","g_s5"]]};
 const TS={steps:[],i:0,el:null,back:null};
 const tVis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden";};
@@ -1931,7 +2004,7 @@ const belSave=()=>{HK=null;save();renderList("itemsU");renderIn();recalc();};
 const inDv=p=>{const it=posIt(p);return it&&curBel().some(x=>x.dv&&x.pos.some(q=>q.on&&q.it===it.id));};
 const belSure=b=>b.ok&&!b.dv&&!(b.co&&coPos(b)&&(has(b.co.k)&&coPer(b)||(b.co.w||[]).some(k=>!/^(no|multi|net\d+)$/.test(k))))&&!b.pos.some(p=>(posIt(p)||{}).key==="dir"||inDv(p))&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
 // CO2-Angaben des Belegs in die Heizkosten übernehmen und wieder herausnehmen
-const coPos=b=>b.pos.find(p=>{const it=posIt(p),a=it?it.art:p.a;return GRP[a]==="gas"&&(it?coOk(it,Y()):perOf(O(),Y()).a>=dn("2023-01-01"));});
+const coPos=b=>b.pos.find(p=>{const it=posIt(p),a=it?it.art:p.a;return a==="heizkosten"&&(it?coOk(it,Y()):perOf(O(),Y()).a>=dn("2023-01-01"));});
 const coOth=(b,id)=>curBel().filter(x=>x.id!==b.id&&x.co&&x.co.on===id);
 const coPer=d=>{const m=(d.per||"").match(/(\d\d)\.(\d\d)\.(\d{4}) – (\d\d)\.(\d\d)\.(\d{4})/),P=perOf(O(),Y());return!!m&&(Math.abs(dn(m[3]+"-"+m[2]+"-"+m[1])-P.a)>3||Math.abs(dn(m[6]+"-"+m[5]+"-"+m[4])+1-P.b)>3);};
 function coUndo(b){const c=b.co;if(!c||!c.on)return;const it=itById(c.on),A=c.ap||{},id=c.on;delete c.on;delete c.ap;if(!it)return;const q={...it.co},r=it.coR||{},o=coOth(b,id);
@@ -2169,7 +2242,7 @@ document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.s
 // Werte je Mieter zusammenführen (Wechsel gelöscht oder Zwischenablesung abgewählt), damit die Summe der Einheit gleich bleibt
 const mwMerge=(d,L)=>["zm","dz"].forEach(k=>L.forEach(s=>Object.entries(s[k]||{}).forEach(([i,v])=>{if(v!==""){d[k]=d[k]||{};d[k][i]=Math.round((N(d[k][i])+N(v))*1e4)/1e4;}delete s[k][i];})));
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
-  if(b.dataset.mwdel){const q=sgFind(b.dataset.mwdel);if(!q)return;if(q.p.zw)mwMerge(q.p,[q.d]);q.p.mw=q.p.mw.filter(s=>s!==q.d);if(!q.p.mw.length){delete q.p.mw;delete q.p.zw;}save();reAll();}
+  if(b.dataset.mwdel){const q=sgFind(b.dataset.mwdel);if(!q)return;if(q.p.zw)mwMerge(q.p,[q.d]);{const L=[q.p,...[...q.p.mw].sort((a,b)=>String(a.ab).localeCompare(String(b.ab)))],v=L[L.indexOf(q.d)-1];Object.entries(q.d.mz||{}).forEach(([i,w])=>{if(w!=="")(v.mz=v.mz||{})[i]=c2(N(v.mz[i])+N(w));});}q.p.mw=q.p.mw.filter(s=>s!==q.d);if(!q.p.mw.length){delete q.p.mw;delete q.p.zw;}save();reAll();}
   else if(b.id==="mwAdd")mwOpen();else if(b.id==="mwX"||b.id==="mwNo")$("mwDlg").close();else if(b.id==="mwOk")mwTake();});
 document.addEventListener("change",e=>{const el=e.target;
   if(el.dataset&&el.dataset.zw){const u=O().units.find(q=>q.id===el.dataset.zw),d=yu(u),y=Y();
@@ -2225,6 +2298,81 @@ document.addEventListener("input",e=>{const el=e.target;if(el.id!=="perA"&&el.id
   if(a>b){if(el===A){b=J[1];B.value=dIso(b);}else{a=J[0];A.value=dIso(a);}}
   if(a===J[0]&&b===J[1]){delete y.von;delete y.bis;}else{y.von=dIso(a);y.bis=dIso(b);}save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();perMsg();});
 document.addEventListener("focusout",e=>{if(e.target.id==="perA"||e.target.id==="perB")setTimeout(()=>{const f=document.activeElement;if(!perEl().includes(f))fillPer();},0);});
+// ---------- v42: Heizkosten vom Messdienst. it.md=1: Betrag je Mieter laut Einzelabrechnung (key "dir"), Beträge je Zeitabschnitt in d.mz[it.id], Gesamtbetrag zum Abgleich in it.mt ----------
+const mdItems=()=>Y().items.filter(it=>it.md&&cat(it.art)[2]);
+const mdRow=(it,nc,g)=>it.art!=="heizkosten"?"":`<tr class="subr cor mdr${GCOL.has(g)?" gx":""}" data-ig="${g}"><td colspan="${nc}"><div class="subb"><label class="uchk"><input type="checkbox" data-md="${it.id}"${it.md?" checked":""}>${T("md_on")}</label>${it.md?`<span class="subs">${T("md_row")}</span><span class="vhb"><button type="button" class="ghost" data-go="angaben">${T("md_go")}</button></span>`:""}</div></td></tr>`;
+// Zeitabschnitte, für die der Messdienst eine Einzelabrechnung schreibt
+const mdSegs=(it,x)=>[...new Map(audOf(it,x.E,O()).map(e=>[e.sid,e])).values()];
+function mdSet(it,on){if(!on){it.key=it.mk||"verbr";delete it.md;delete it.mk;return;}if(it.md)return;const y=Y();it.mk=it.key;it.md=1;
+  // schon eingetragene Direktbeträge mitnehmen
+  if(it.key==="dir")O().units.forEach(u=>{const d=yu(u),v=(d.dz||{})[it.id];if(v===undefined||v===""||hasMw(u,y)&&!d.zw||(d.mz||{})[it.id]!==undefined)return;(d.mz=d.mz||{})[it.id]=v;(d.mw||[]).forEach(s=>{const w=(s.dz||{})[it.id];if(w!==undefined)(s.mz=s.mz||{})[it.id]=w;});});
+  it.key="dir";}
+function renderMd(x){const I=mdItems(),e=$("mdBox"),g=document.querySelector("#tab-angaben .g3"),n=!I.length||inCols().length>0;g.hidden=!n;$("inNote").hidden=!n;
+  e.innerHTML=I.map(it=>`<div class="panel mdp"><div class="ph"><span class="pi">${ic("rad")}</span><div class="pt"><h2>${esc(T("md_h",{n:itLab(it)}))}</h2><div class="ps">${T("md_ps")}</div></div></div><table><thead><tr><th>${T("c_unit")}</th><th>${hu(T("md_amt"),T("md_amtU"))}</th></tr></thead><tbody>${mdSegs(it,x).map(s=>{const o=O(),w=hasMw(s.u,Y())?`<small>${rngK(s.sa,s.sb)}</small>`:"",nm=s.m==="leer"||s.m==="selbst"||s.m==="pausch"?T("vt_"+s.m):s.h!==s.u?T("vt_w",{n:uName(s.h)}):s.mieter||"–";
+      return`<tr><td><div class="uc"><span class="ri big">${ic(UIC(s.u.art))}</span><span><b>${esc(s.n)}</b><small>${esc(nm)}</small>${w}</span></div></td><td><input type="number" data-mz="${s.sid}" data-f="${it.id}" value="${(s.sd.mz||{})[it.id]??""}" step="any" placeholder="–" aria-label="${esc(s.n+" "+nm)}"></td></tr>`;}).join("")}<tr class="b h"><td>${T("sum")}</td><td id="mds-${it.id}"></td></tr></tbody></table>
+    <div class="mdt"><label>${T("md_tot")} <input type="number" data-mt="${it.id}" value="${it.mt??""}" step="any" placeholder="–"></label><span class="subs" id="mdt-${it.id}" aria-live="polite"></span></div></div>`).join("");updMd(x);}
+const mdDiff=(it,x)=>has(it.mt)?c2(N(it.mt)-ib(it,x)):0;
+function updMd(x){mdItems().forEach(it=>{const s=$("mds-"+it.id),t=$("mdt-"+it.id);if(!s)return;s.textContent=eur(ib(it,x),2);const d=mdDiff(it,x);t.className="subs"+(!has(it.mt)?"":Math.abs(d)<.01?" pos":" neg");t.textContent=!has(it.mt)?T("md_opt"):Math.abs(d)<.01?T("md_ok"):T(d>0?"md_diff":"md_over",{v:eur(Math.abs(d),2)});});}
+document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{},v=()=>el.value===""?"":parseFloat(el.value);
+  if(d.md){const it=itById(d.md);if(!it)return;mdSet(it,el.checked);save();renderList("itemsU");renderIn();recalc();const f=document.querySelector(`[data-md="${it.id}"]`);if(f)f.focus();}
+  else if(d.mz){const q=sgFind(d.mz);if(!q)return;(q.d.mz=q.d.mz||{})[d.f]=v();save();recalc();}
+  else if(d.mt){const it=itById(d.mt);if(!it)return;it.mt=v();save();recalc();}});
+// ---------- v42: Rechts-Check. Antworten zu Haus und Mietvertrag in o.rc, Ankunft der Abrechnung je Jahr in y.zu ----------
+const plusY=n=>{const[y,m,d]=dIso(n).split("-");return dn(`${+y+1}-${m}-${m==="02"&&d==="29"?"28":d}`);},heute=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY;};
+function rcBuild(x){const o=O(),y=Y(),A=o.rc||{},Q=[],H=[],U=y.items.filter(it=>cat(it.art)[2]),b=it=>ib(it,x),nm=L=>[...new Set(L.map(it=>esc(itName(it))))].join(", "),jr=o.curYear,add=(l,k,p,B)=>H.push({l,t:T(k,p),B});
+  // q: Frage stellen; liefert "j", "n" oder ""
+  const q=(id,k,p)=>{const a=A[id]||"";Q.push({id,t:T(k,p),a});return a;};
+  const wo=x.E.some(e=>e.u.art==="Wohnung"),pay=U.filter(it=>Math.abs(b(it))>.004),flat=pay.filter(it=>audOf(it,x.E,o).some(e=>e.u.art==="Wohnung"));if(!x.P.length||!pay.length)return{Q,H,F:null};
+  // Frist § 556 Abs. 3 BGB, nur für Wohnraum
+  const ende=x.per.b-1,F=plusY(ende),h=heute(),z=dn(y.zu),fw=x.P.some(p=>p.u.art==="Wohnung");
+  if(fw){const f=dDe(F),n=F-h;if(z!==null){if(z<=ende||z>h)add("y","rc_f_bad");else if(z<=F)add("g","rc_f_in",{e:dDe(plusY(z))});else add("r","rc_f_out",{f});}
+    else if(h<=ende)add("i","rc_f_run",{e:dDe(ende),f});else if(n<0)add("r","rc_f_late",{f});else if(n===0)add("r","rc_f_1");else if(n<=60)add(n<=14?"r":"y","rc_f_soon",{n,f});else add("g","rc_f_ok",{f});}
+  // Mietvertrag
+  if(q("v","rc_q_v")==="n")add("r","rc_a_v");
+  const own=pay.filter(it=>it.art==="eigen"),re=r=>own.filter(it=>r.test(fold(it.name||""))),nu=re(/verwaltung|reparatur|instandhalt|instandsetz|rucklage|kontofuhr|bankgeb/),tv=x.per.b>dn("2024-07-01")?re(/\bkabel(tv|fernseh|anschluss|geb|$)|kabel ?tv|antenne|fernseh|breitband/):[],rm=re(/rauch(warn)?melder/),so=pay.filter(it=>it.art==="sonstige"||it.art==="eigen"&&![...nu,...tv,...rm].includes(it));
+  if(nu.length)add("r","rc_a_nu",{n:nm(nu)},"t:kosten");if(tv.length)add("r","rc_a_tv",{n:nm(tv)},"t:kosten");if(rm.length)add("y","rc_a_rm",{},"t:kosten");
+  if(so.length){const n=nm(so);if(q("s:"+n,"rc_q_s",{n:`<b>${n}</b>`})==="n")add("r","rc_a_s",{n},"t:kosten");}
+  const ks=flat.filter(it=>["pers","we","mea"].includes(it.key)),kk=[...new Set(ks.map(it=>it.key))].sort();
+  if(ks.length&&new Set(x.E.filter(e=>e.wo).map(e=>e.u.id)).size>1){const n=kk.map(k=>`${kn(k)} (${nm(ks.filter(it=>it.key===k))})`).join(", ");if(q("k:"+ks.map(it=>it.key+itName(it)).sort().join(),"rc_q_k",{n:`<b>${n}</b>`})==="n")add("r","rc_a_k",{n},"k");}
+  if(pay.some(it=>it.art==="hauswart")&&q("hw"+jr,"rc_q_hw")==="n")add("r","rc_a_hw",{},"t:kosten");
+  if(wo&&x.E.some(e=>e.u.art==="Gewerbe")&&pay.some(it=>["","alle"].includes(it.fuer||""))&&q("g"+jr,"rc_q_g")==="j")add("y","rc_a_g",{},"t:kosten");
+  // Heizung: nur wenn mehrere Einheiten beteiligt sind
+  const HK=U.filter(it=>it.art==="heizkosten"&&(it.md||Math.abs(b(it))>.004)),multi=new Set(x.E.filter(e=>e.wo).map(e=>e.u.id)).size>1,W=pay.filter(it=>WHK.includes(it.art));
+  if(HK.length&&multi){const M=HK.filter(it=>it.md),S=HK.filter(it=>!it.md),vb=it=>it.key==="verbr"&&x.res.some(r=>r.it===it&&r.key==="verbr"),V=S.filter(vb),nV=S.filter(it=>!vb(it));
+    if(nV.length){const zwei=o.units.filter(u=>u.art==="Wohnung").length<=2&&x.all.some(e=>e.u.art==="Wohnung"&&e.m==="selbst");
+      if(!zwei)add("r","rc_a_hv",{},"md");else if(q("ex","rc_q_ex")==="n")add("r","rc_a_ex",{},"md");}
+    if(V.length){if(q("ww","rc_q_ww")==="j")add("r","rc_a_ww",{},"md");
+      if(V.some(it=>vpOf(it)<70)&&q("w70","rc_q_70")==="j")add("r","rc_a_70",{},"70");
+      const w=W.filter(it=>it.key!=="verbr");if(w.length)add("y","rc_a_w",{n:nm(w)},"w");
+      if(q("6a"+jr,"rc_q_6")==="n")add("y","rc_a_6");}
+    if(S.some(it=>it.key!=="dir"&&coOk(it,y)&&(!it.co||!["x","n"].includes(it.co.s))&&!x.co.some(c=>c.it===it)))add("y","rc_a_co",{},"t:kosten");
+    if(M.length){add("i","rc_i_md");M.forEach(it=>{const L=mdSegs(it,x).filter(s=>!s.zs.gas&&!has((s.sd.mz||{})[it.id]));if(L.length)add("r","rc_a_mz",{n:L.map(s=>esc(s.n+(s.mieter&&s.m==="own"?" ("+s.mieter+")":""))).join(", ")},"t:angaben");const d=mdDiff(it,x);if(Math.abs(d)>=.01)add("y","rc_a_mt",{v:eur(Math.abs(d),2)},"t:angaben");});
+      if(W.length){const n=nm(W),a=q("d"+jr+":"+n,"rc_q_dop",{n:`<b>${n}</b>`});if(a==="j")add("r","rc_a_dop",{n},"t:kosten");else if(a==="n")add("y","rc_a_dop2",{n});}}
+    if((M.length||V.length)&&q("f","rc_q_f")==="n")add("y","rc_a_f");}
+  // Angaben
+  const zz=ZS.filter(([k])=>activeZ(k)&&(s=>s>0&&Math.abs(s-100)>.5)(sum(x.E.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k]))))).map(([k])=>T("z_"+k));if(zz.length)add("y","rc_a_sum",{n:zz.join(", ")},"t:angaben");
+  if(x.rest.length)add("r","rc_a_rest",{},"t:kosten");if(!String(o.vermieter||"").trim()||!String(o.vermAdr||"").trim())add("y","rc_a_abs",{},"t:objekt");
+  const mi=x.P.filter(p=>!String(p.mieter||"").trim());if(mi.length)add("y","rc_a_mi",{n:mi.map(p=>esc(p.nt)).join(", ")},"t:objekt");
+  return{Q,H,F:fw};}
+let RCO=false;
+function renderRc(x){const e=$("rcBox"),R=rcBuild(x),p=$("rcPanel");p.hidden=!R.Q.length&&!R.H.length;if(p.hidden){$("rcMini").innerHTML="";return;}
+  const op=R.Q.filter(q=>!q.a),dn2=R.Q.filter(q=>q.a),r=R.H.filter(h=>h.l==="r").length,g=R.H.filter(h=>h.l==="y").length,L=r?"r":g||op.length?"y":"g",ct=(k,n)=>T(n===1?k+"1":k,{n});
+  const st=[r?ct("rc_red",r):g?ct("rc_yel",g):"",op.length?ct("rc_open",op.length):""].filter(Boolean).join(" · ")||T("rc_ok"),BT={k:"rc_b_k",md:"rc_b_md","70":"rc_b_70",w:"rc_b_w","t:objekt":"rc_t1","t:kosten":"rc_t2","t:angaben":"rc_t3"};
+  const qr=q=>`<div class="rcq"><span id="rcq-${R.Q.indexOf(q)}">${q.t}</span><span class="rcb" role="group" aria-labelledby="rcq-${R.Q.indexOf(q)}">${[["j","rc_yes"],["n","rc_no"]].map(([v,k])=>`<button type="button" data-rcq="${esc(q.id)}" data-v="${v}" aria-pressed="${q.a===v}">${T(k)}</button>`).join("")}</span></div>`;
+  const ord={r:0,y:1,g:2,i:3},hs=[...R.H].sort((a,b)=>ord[a.l]-ord[b.l]).map(h=>`<div class="vh rc-${h.l}">${ic(h.l==="g"?"check":h.l==="i"?"info":"alert")}<span>${h.t}</span>${h.B?`<span class="vhb"><button type="button" class="ghost" data-rcb="${h.B}">${T(BT[h.B])}</button></span>`:""}</div>`).join("");
+  // Datumsfeld nicht neu zeichnen, solange darin getippt wird
+  const zu=$("rcZu");$("rcZuL").hidden=!R.F;if(document.activeElement!==zu)zu.value=Y().zu||"";zu.max=dIso(heute());
+  e.innerHTML=`<div class="rcs rc-${L}" role="status">${ic(L==="g"?"check":"alert")}<b>${st}</b></div>${op.length?`<div class="rcl">${op.map(qr).join("")}</div>`:""}<div class="rch">${hs}</div>${dn2.length?`<details class="rcd"${RCO?" open":""}><summary>${T("rc_done",{n:dn2.length})}</summary><div class="rcl">${dn2.map(qr).join("")}</div></details>`:""}`;
+  $("rcMini").innerHTML=r?hint(1,T("rc_mini")):"";}
+document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("rcd"))RCO=e.target.open;},true);
+document.addEventListener("input",e=>{if(e.target.id!=="rcZu")return;const y=Y(),v=e.target.value;if(v)y.zu=v;else delete y.zu;save();recalc();});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;const d=b.dataset,o=O(),y=Y();
+  if(d.go){showTab(d.go);return;}
+  if(d.rcq){const had=(o.rc||{})[d.rcq]===d.v,L=!!b.closest(".rcd");o.rc={...o.rc};if(had)delete o.rc[d.rcq];else o.rc[d.rcq]=d.v;save();recalc();const f=L?[...document.querySelectorAll("#rcBox [data-rcq]")].find(q=>q.dataset.rcq===d.rcq&&q.dataset.v===d.v):document.querySelector("#rcBox>.rcl button");if(f)f.focus({preventScroll:true});return;}
+  if(!d.rcb)return;const k=d.rcb;if(k.startsWith("t:")){showTab(k.slice(2));return;}
+  const wohn=it=>audOf(it,X.E,o).some(e=>e.u.art==="Wohnung");
+  y.items.forEach(it=>{if(k==="k"&&cat(it.art)[2]&&["pers","we","mea"].includes(it.key)&&Math.abs(ib(it,X))>.004&&wohn(it))it.key="wfl";else if(k==="70"&&it.art==="heizkosten"&&it.key==="verbr")it.vp=70;else if(k==="w"&&WHK.includes(it.art))it.key="verbr";else if(k==="md"&&it.art==="heizkosten")mdSet(it,true);});
+  save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();if(k==="md")showTab("angaben");});
 document.querySelectorAll("i[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 applyLook();applyI18n();
 initDrag();initDragUnits();load();belClean();labelCells();HIST.cur=JSON.stringify(DB);placeHist();updHist();
