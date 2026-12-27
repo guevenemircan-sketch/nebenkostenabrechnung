@@ -656,6 +656,10 @@
   @media (max-width:760px){.hgh,.hgl{grid-template-columns:minmax(0,1fr) 78px 74px 12px;gap:4px 8px} .hgl{font-size:15px} .hgl .n{font-size:14px} .hgl small,.hgr .bpn{font-size:13.5px} .hge{grid-template-columns:1fr 1fr 40px} .hge .w{grid-column:1/3} .hge label:last-child:not(:nth-child(3)){grid-column:1/3} .hgf{font-size:15px} #blDlg .hgf input{width:92px}}
   .hgh .hu{display:block} .hgh.s b{font-weight:700} body.ew #lU input[data-f=ges],body.ew #lU input[data-f=b]{min-width:98px}
   @media (max-width:760px){.hgf{gap:10px 14px} #blDlg .hgf input{width:84px} #blDlg .hgf input[data-hg=sum]{width:110px}}
+  /* v47: Arbeitslohn aus der Hausgeldabrechnung */
+  .hgl.st{cursor:default} .hge .al{grid-column:1/2} .hge .at{grid-column:2/4}
+  @media (max-width:760px){.hge label.ek,.hge label.al,.hge label.at{grid-column:1/3!important}}
+  @media (max-width:760px){.hgf{gap:10px} #blDlg .hgf input:not([data-hg=sum]){width:72px;padding:4px 8px}}
 </style>
 </head>
 <body>
@@ -1171,6 +1175,12 @@ Object.assign(I18N.tr,{ew_bl:"Bina yönetiminin Hausgeldabrechnung belgesini yü
  hg_up:"Hausgeldabrechnung yükle",hg_none:"Lütfen seç",hg_new:"Ek kalem",hg_q:"Lütfen gider türünü seç, yoksa bu tutar eksik kalır.",hg_w:"Dağıtım anahtarına uymuyor. Hesaplanan tutar {v}. Lütfen aslıyla karşılaştır.",hg_add:"“{n}” ile toplanır.",
  hg_sw:"Bu, tek bir daireye ait Hausgeldabrechnung. Aktarınca bu mülk “Tek daire” olarak değiştirilir.",hg_multi:"Bu belge tek bir daire için, ama bu mülkte birden fazla daire var. Daireyi ayrı bir mülk olarak ekle ve dosyayı orada yükle.",hg_ok_sw:"Değiştir ve aktar",
  bl_h_hg_ok:"Hausgeldabrechnung tanındı. Tutarlar belgenin toplamına tam uyuyor.",bl_h_hgS:"Okunan tutarlar belgenin toplamına uymuyor. Lütfen aslıyla karşılaştır.",bl_h_hgN:"Belgenin toplamı bulunamadı. Lütfen tutarları aslıyla karşılaştır.",bl_h_hgG:"Burada yalnızca tüm binanın giderleri var. Senin payın bireysel hesapta (Einzelabrechnung) yazar. Onu yükle veya payını buraya gir.",bl_h_hgK:"Belgede her gider türü için dağıtım anahtarı görünmüyor. Lütfen kontrol et: satıra dokunup değiştir.",bl_h_hgP:"Bu, tahmini giderler içeren bir işletme planı (Wirtschaftsplan). Hesap için yıllık hesap gerekir."});
+Object.assign(I18N.de,{hg_al:"davon Arbeitslohn {v}",hg_alh:"Arbeitslohn für die Steuer (§ 35a)",hg_al1:"Zählt zu „{n}“",hg_al0:"Nicht für den Mieter, diese Kosten trägst du selbst",hg_alq:"Nicht zugeordnet. Trage ihn bei der passenden Kostenart ein.",hg_alm:"Minijob: wird nicht übernommen, dafür gelten eigene Regeln",hg_alx:"Der Arbeitslohn ist höher als die Kosten. Bitte prüfen.",
+ bl_h_hgA:"In der § 35a-Bescheinigung steht nur der Arbeitslohn für das ganze Haus. Deinen Anteil trägst du bei Bedarf selbst ein.",bl_h_hgB:"Beim Arbeitslohn (§ 35a) ergeben die gelesenen Beträge nicht die Summe der Bescheinigung. Bitte vergleichen.",ew_alcu:"€ für deine Wohnung",ew_aln:"Trage nur den Arbeitslohn ein, der auf deine Wohnung entfällt. Er steht in der § 35a-Bescheinigung der Hausverwaltung. Lohn aus Reparaturen zählt nicht, weil der Mieter sie nicht bezahlt. Im Brief steht, dass die Rechnungen per Überweisung bezahlt wurden."});
+Object.assign(I18N.en,{hg_al:"incl. labour {v}",hg_alh:"Labour costs for tax (§ 35a)",hg_al1:"Counts towards “{n}”",hg_al0:"Not for the tenant, you bear these costs yourself",hg_alq:"Not assigned. Enter it at the matching cost type.",hg_alm:"Mini-job: not applied, separate rules apply",hg_alx:"The labour costs are higher than the costs. Please check.",
+ bl_h_hgA:"The § 35a certificate only shows the labour costs of the whole building. Enter your share yourself if needed.",bl_h_hgB:"For labour costs (§ 35a) the amounts read do not add up to the certificate’s total. Please compare.",ew_alcu:"€ for your flat",ew_aln:"Enter only the labour costs that relate to your flat. They are in the property manager’s § 35a certificate. Labour for repairs does not count because the tenant does not pay for them. The letter states that the invoices were paid by bank transfer."});
+Object.assign(I18N.tr,{hg_al:"işçilik {v}",hg_alh:"Vergi için işçilik gideri (§ 35a)",hg_al1:"“{n}” içinde sayılır",hg_al0:"Kiracı için geçerli değil, bu gideri sen ödersin",hg_alq:"Eşleştirilmedi. Uygun gider türünde gir.",hg_alm:"Mini iş: aktarılmaz, ayrı kurallar geçerlidir",hg_alx:"İşçilik giderden yüksek. Lütfen kontrol et.",
+ bl_h_hgA:"§ 35a belgesinde yalnızca tüm binanın işçilik gideri var. Gerekirse kendi payını kendin gir.",bl_h_hgB:"İşçilikte (§ 35a) okunan tutarlar belgenin toplamına uymuyor. Lütfen karşılaştır.",ew_alcu:"Dairen için €",ew_aln:"Yalnızca dairene düşen işçilik giderini gir. Bina yönetiminin § 35a belgesinde yazar. Onarım işçiliği sayılmaz, çünkü kiracı onu ödemez. Mektupta faturaların havale ile ödendiği yazar."});
 const T=(k,p)=>{if(KZK.has(k)&&KZP())k+="z";let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1677,7 +1687,7 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <p class="lt-p">${esc(closeTxt(o,p,V,m))}</p>
     ${m.ok?`<table class="lt-tb lt-2 lt-3"><thead><tr><th></th><th>bisher</th><th>ab nächstem Monat</th></tr></thead><tbody><tr><td>${kmL(p)}</td><td>${eur(m.km,2)}</td><td>${eur(m.km,2)}</td></tr><tr><td>Nebenkostenvorauszahlung</td><td>${eur(p.vz,2)}</td><td>${eur(m.nv,2)}</td></tr><tr class="b h"><td>${wmL(p)}</td><td>${eur(m.alt,2)}</td><td>${eur(m.neu,2)}</td></tr></tbody></table>
     <p class="lt-p">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (${kmL(p)} ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p>`:""}
-    ${(G=>G.length?`<h3 class="lt-s">${AL_H}</h3><table class="lt-tb lt-2 lt-al"><thead><tr>${AL_K.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${G.map(g=>g.L.map(r=>`<tr><td>${esc(itLab(r.it))}</td><td>${eur(r.g,2)}</td><td>${eur(r.a,2)}</td></tr>`).join("")+`<tr class="b h"><td>${g.n}</td><td>${eur(sum(g.L.map(r=>r.g)),2)}</td><td>${eur(sum(g.L.map(r=>r.a)),2)}</td></tr>`).join("")}</tbody></table><p class="lt-note">${AL_N}</p>`:"")(alGrp(x,p))}
+    ${(G=>G.length?`<h3 class="lt-s">${AL_H}</h3><table class="lt-tb lt-2 lt-al"><thead><tr>${alK().map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${G.map(g=>g.L.map(r=>`<tr><td>${esc(itLab(r.it))}</td><td>${eur(r.g,2)}</td><td>${eur(r.a,2)}</td></tr>`).join("")+`<tr class="b h"><td>${g.n}</td><td>${eur(sum(g.L.map(r=>r.g)),2)}</td><td>${eur(sum(g.L.map(r=>r.a)),2)}</td></tr>`).join("")}</tbody></table><p class="lt-note">${alN()}</p>`:"")(alGrp(x,p))}
     <p class="lt-p">${belTxt(p)}</p>
     <p class="lt-p lt-gr">Mit freundlichen Grüßen<br><br>${esc(o.vermieter||"")}</p>
     <div class="lt-f">${foot}</div></div>`;}).join("");}
@@ -1754,9 +1764,9 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
       yy=doc.lastAutoTable.finalY+Math.max(4,7*gp);doc.setFont("helvetica","normal");doc.setFontSize(bf);doc.setTextColor(...INK);
       flow(pl,lh);}
     {const G=alGrp(x,p);if(G.length){const n=sum(G.map(g=>g.L.length+1))+1;yy=need(yy+4*gp,2.5+6+n*rowH);doc.setFont("helvetica","bold");doc.setFontSize(10.5-.8*k);doc.setTextColor(...NAV);doc.text(t(AL_H),L,yy);
-      const B=TOP({fontStyle:"bold"});doc.autoTable({startY:yy+2.5,head:[AL_K.map((h,i)=>i?{content:h,styles:{halign:"right"}}:{content:h,styles:{halign:"left"}})],body:G.flatMap(g=>[...g.L.map(r=>[t(itLab(r.it)),e2(r.g),e2(r.a)]),[{content:t(g.n),styles:B},{content:e2(sum(g.L.map(r=>r.g))),styles:B},{content:e2(sum(g.L.map(r=>r.a))),styles:B}]]),theme:"plain",pageBreak:"avoid",
+      const B=TOP({fontStyle:"bold"});doc.autoTable({startY:yy+2.5,head:[alK().map((h,i)=>i?{content:h,styles:{halign:"right"}}:{content:h,styles:{halign:"left"}})],body:G.flatMap(g=>[...g.L.map(r=>[t(itLab(r.it)),e2(r.g),e2(r.a)]),[{content:t(g.n),styles:B},{content:e2(sum(g.L.map(r=>r.g))),styles:B},{content:e2(sum(g.L.map(r=>r.a))),styles:B}]]),theme:"plain",pageBreak:"avoid",
         headStyles:HSk,styles:{...BSk,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:95}},margin:MG});
-      yy=doc.lastAutoTable.finalY+Math.max(3.6,5*gp);doc.setFont("helvetica","normal");doc.setFontSize(nf);doc.setTextColor(...GRY);flow(doc.splitTextToSize(t(AL_N),W),nf*.447);}
+      yy=doc.lastAutoTable.finalY+Math.max(3.6,5*gp);doc.setFont("helvetica","normal");doc.setFontSize(nf);doc.setTextColor(...GRY);flow(doc.splitTextToSize(t(alN()),W),nf*.447);}
       yy+=3*gp;doc.setFont("helvetica","normal");doc.setFontSize(bf);doc.setTextColor(...INK);flow(doc.splitTextToSize(t(belTxt(p)),W),lh);}
     yy=need(yy+8*gp,14-3*k);doc.setFontSize(bf);doc.setTextColor(...INK);doc.text("Mit freundlichen Grüßen",L,yy);doc.text(t(o.vermieter),L,yy+9-2.5*k);return yy+9-2.5*k;};
   // je Einheit ein Brief in normaler Größe (Stufe 0)
@@ -2033,13 +2043,13 @@ function hgParse(text,yr){
   const L=text.split(/\n/).map(s=>s.replace(/\u00a0/g," ").trim()).filter(Boolean),F=L.map(fold);
   const HEAD=/einzelabrechnung|hausgeldabrechnung|jahresabrechnung|wohngeldabrechnung|umlage ?fahig|umlegbar|zur umlage|abrechnungsposition|kostenart|bewirtschaftungskosten|verteilt nach|umlageschlussel|verteilerschlussel/,OFF=/^\W*(\d+\.?\d?|[ivx]+[.)])?\s*(die |ihre? )?(entwicklung|gesamtdarstellung|gesamtabrechnung|einnahmen.{0,6}ausgaben|vermogens|bescheinigung|haushaltsnah|steuerbegunst|anlage zur|geldkonten|kontenentw|bankkont|hausgeldvor|hausgeldzahl|wohngeldzahl|vorauszahlungen|heizkostenabrechnung|wirtschaftsplan|ruckstande|§ ?35 ?a)|35 ?a (abs|estg)/,
     TOT=/^\W*(zwischen|gesamt|end|teil)?-? ?summe|^\W*gesamt(kosten|betrag|ausgaben|ergebnis)?\b|summe\b|^\W*(insgesamt|total|ubertrag|saldo|kosten abz|ihr(e)? (kosten|anteil|gesamt))/,SKIP=/^\W*abz(gl|ug)|vorauszahl|vorschuss|vorschuss|nachzahl|guthaben|ruckstand|abrechnungss(pitze|aldo)|anfangs(be)?stand|end(be)?stand|geleistet|bezahlt|gefordert|uberweis|abrechnungszeitraum|\bfallig\b|^\W*(soll|ist)\b|\biban\b|\btel\b/;
-  const run=strict=>{let on=!strict,uml=null,share=0,fin=false,two=false;const R=[],Z=[];
+  const run=strict=>{let on=!strict,uml=null,share=0,fin=false,two=false,c35=false;const R=[],Z=[];
     for(let i=0;i<L.length&&!fin;i++){const s=L[i],f=F[i],n=hgNum(s),A=n.filter(x=>x.c);
       if(!A.length){const q=f.replace(/\s/g,"");
         if(OFF.test(f)&&!/^\W*(\d\.?)?\s*(hausgeld|wohngeld|jahres|einzel)\S*abrechnung/.test(f)){if(strict){if(R.length>2)break;on=false;}uml=null;continue;}
         if(f.length<130&&HEAD.test(f)&&!/bestehend|erhalten sie|ubersenden|gemass|beachten/.test(f))on=true;
         if(f.length<110&&!/beachten|bitte/.test(f)){if(/nicht(zurumlage|umlag|umleg|auf(den|die)?mieter)/.test(q))uml=false;else if(/umlagefahig|umlegbar|zurumlage|aufmieterumleg/.test(q)&&!/ja\/nein|schlussel/.test(q))uml=true;else if(/^\W*(ertrage|einnahmen|erhaltungs\S*|instandhaltungsr\S*|rucklage\S*)\b/.test(f)&&f.length<90)uml=null;}
-        if(/anteil/.test(f)&&!/gesamt/.test(f))share=1;else if(/gesamt/.test(f)&&/anteil/.test(f))share=2;if(/gesamt.*anteil.*(35|davon|lohn|umlage|mieter)/.test(f))two=true;continue;}
+        if(/anteil/.test(f)&&!/gesamt/.test(f))share=1;else if(/gesamt/.test(f)&&/anteil/.test(f))share=2;if(/gesamt.*anteil.*(35|davon|lohn|umlage|mieter)/.test(f))two=true;if(/gesamt.*anteil.*(35 ?a|lohn|arbeitsk)/.test(f))c35=true;continue;}
       if(!on)continue;
       const fd=s.search(/\s{2,}|(?<![a-zäöüß])\d/i),nm=(()=>{let t=s.replace(/^\W*\d{3,6}\s+(?=[A-Za-zÄÖÜ])/,"").replace(/^\W+/,"");const c=t.search(/\s{2,}|\s-?\d/);if(c>0)t=t.slice(0,c);const k=t.search(/\s(MEA|Miteigentum\S*|Eigentumsant\S*|Einheit(en)?|Wohnfl\S*|m²|Fläche|Verbrauch|Personen|Pers\.)(\s|$)/i);if(k>2)t=t.slice(0,k);return t.replace(/w (?=[a-zäöüß]{2,})/g,"w").replace(/[\s:;,|_-]+$/,"").slice(0,60);})(),g=fold(nm);
       if((nm.match(/[a-zäöüß]/gi)||[]).length<3)continue;
@@ -2050,7 +2060,7 @@ function hgParse(text,yr){
       let G="",B;if(hit){G=hit.G;B=hit.B;}else if(A.length>1){const M=two?A.slice(0,2):A.slice(-2);[G,B]=Math.abs(M[0].v)>=Math.abs(M[1].v)?[M[0].v,M[1].v]:[M[1].v,M[0].v];}else{B=A[0].v;if(share===2||!share){G=B;B=null;}}
       const u=n.filter(x=>x!==A[A.length-1]&&x!==A[A.length-2]),kt=f.slice(Math.min(f.length,fold(nm).length)),k=(HGK.find(([,r])=>r.test(kt))||[])[0]||"";
       let w="";if(!hit&&B!==null&&A.length>1&&u.length>1){const[x,y]=u.slice(-2).map(q=>q.v).sort((p,q)=>p-q);if(x>0&&y>1&&y>x)w={u:x,U:y};}
-      R.push({nm,g:G,b:B,ek:k,uml,hit,w,src:s});}
+      R.push({nm,g:G,b:B,ek:k,uml,hit,w,src:s,al:c35&&A.length>2&&A[2].v>0?A[2].v:0});}
     return{R,Z};};
   let{R,Z}=run(true);const good=r=>r.filter(x=>x.b!==null&&x.g!==x.b||x.hit).length;if(good(R)<3){const o=run(false);if(good(o.R)>good(R)){R=o.R.filter(x=>x.hit||x.b!==null&&x.g!==x.b);Z=o.Z;}}
   if(R.length<2)return null;
@@ -2059,24 +2069,55 @@ function hgParse(text,yr){
   // Miteigentumsanteil: häufigstes Paar aus den Zeilen, sonst aus dem Text
   const M={};R.filter(r=>r.ek==="mea").forEach(r=>{const q=r.hit||r.w;if(q){const k=q.u+"/"+q.U;M[k]=(M[k]||0)+1;}});let[mea,meaG]=(Object.entries(M).sort((a,b)=>b[1]-a[1])[0]||["",0])[0].split("/").map(Number);
   if(!meaG){const m=F.join("\n").match(/(?:miteigentum\S*|\bmea\b)[^\n\d]{0,25}(\d[\d.]*(?:,\d+)?)\s*(?:\/|von)\s*(\d[\d.]*(?:,\d+)?)/);if(m){const v=m.slice(1).map(x=>parseFloat(x.replace(/\./g,"").replace(",",".")));if(v[0]>0&&v[1]>v[0])[mea,meaG]=v;}}
-  const only=R.every(r=>r.b===null),h=[];if(!only&&R.filter(r=>r.ek).length<R.length/3)h.push("hgK");if(only)h.push("hgG");
+  const only=R.every(r=>r.b===null),h=[],col=[];if(!only&&R.filter(r=>r.ek).length<R.length/3)h.push("hgK");if(only)h.push("hgG");
   const P=[];R.forEach(r=>{const t=hgArt(r.nm,r.uml,yr),p={a:"",it:"",nm:r.nm,g:r.g===""?"":c2(r.g),b:c2(r.b===null?0:r.b),src:r.src.slice(0,300)};if(t.nu)p.nu=t.nu;else{p.a=t.a;if(t.q)p.q=1;p.ek=r.ek||(["heizkosten","wasser","abwasser"].includes(p.a)?"verbr":"mea");if(!r.ek)p.eq=1;}
     const q=r.w||(!r.hit&&r.ek==="mea"&&meaG&&r.g!==""&&r.b!==null?{u:mea,U:meaG}:null);if(q&&r.g!==""&&Math.abs(r.g*q.u/q.U-r.b)>Math.max(.05,Math.abs(r.g)*2e-4)&&!(meaG&&Math.abs(r.g*mea/meaG-r.b)<.05))p.w=c2(r.g*q.u/q.U);
     // gleiche Kostenart mit anderem Verteilerschlüssel bleibt eine eigene Zeile, sonst stimmt der Brief nicht
-    if(p.a&&p.a!=="eigen"&&P.some(x=>x.a===p.a&&x.ek!==p.ek)){p.a="eigen";}P.push(p);});
+    if(p.a&&p.a!=="eigen"&&P.some(x=>x.a===p.a&&x.ek!==p.ek)){p.a="eigen";}P.push(p);if(r.al)col.push({nm:p.nm,b:c2(r.al),t:"",p});});
   const S=l=>c2(sum(l.map(p=>p.b))),all=S(P),no=S(P.filter(p=>p.nu!=="rueck")),near=(a,b)=>Math.abs(a-b)<.025,T1=Z.filter(z=>z.t),hitT=Z.some(z=>near(z.b,all))||P.some(p=>p.nu==="rueck")&&Z.some(z=>near(z.b,no));
   let sm=hitT?all:(T1[T1.length-1]||{}).b??"";if(!only){if(!hitT)h.push(sm===""?"hgN":"hgS");}
-  return{pos:P,mea:mea||"",meaG:meaG||"",sum:only?"":sm,ok:hitT&&!only&&!P.some(p=>p.w||p.q),h};}
+  return{pos:P,mea:mea||"",meaG:meaG||"",sum:only?"":sm,col,ok:hitT&&!only&&!P.some(p=>p.w||p.q),h};}
 // Beleg als Hausgeldabrechnung einordnen; ein Wirtschaftsplan enthält nur geschätzte Kosten und wird nicht abgerechnet
 function hgRec(rec,t,yr){if(!hgIs(t))return;if(hgPlan(t)){Object.assign(rec,{pos:[{a:"",b:0,src:""}],h:["hgP"],ok:false,nr:"",co:{w:["no"]}});return;}
-  const g=hgParse(t,(rec.yrs||[])[0]||+yr);if(!g)return;Object.assign(rec,{hg:{mea:g.mea,meaG:g.meaG,sum:g.sum},pos:g.pos,ok:g.ok,nr:"",co:{w:["no"]},h:[...rec.h.filter(k=>k==="year"),...g.h]});}
+  const g=hgParse(t,(rec.yrs||[])[0]||+yr);if(!g)return;Object.assign(rec,{hg:{mea:g.mea,meaG:g.meaG,sum:g.sum},pos:g.pos,ok:g.ok,nr:"",co:{w:["no"]},h:[...rec.h.filter(k=>k==="year"),...g.h]});hg35Add(rec,g.col.length?{L:g.col}:hg35(t,rec.pos));}
 const hgSet=(o,k,v,A,n)=>{A[n]={o:o[k]??null,n:v};o[k]=v;},hgBack=(o,k,a)=>{if(!o||!a||JSON.stringify(o[k])!==JSON.stringify(a.n))return;if(a.o===null)delete o[k];else o[k]=a.o;};
 function hgApply(b){const h=b.hg;if(!h||!etw())return;const y=Y(),o=O(),u=ewW()[0],A=h.ap={nu:{},it:{}},P=b.pos.filter(p=>p.nu),S={};
   P.forEach(p=>{S[p.nu]=c2(N(S[p.nu])+N(p.b));p.on=true;});y.nu=y.nu||{};Object.keys(S).forEach(k=>hgSet(y.nu,k,S[k],A.nu,k));
-  [...new Set(b.pos.filter(p=>p.on&&p.it).map(p=>p.it))].forEach(id=>{const it=itById(id),L=b.pos.filter(p=>p.on&&p.it===id),q=A.it[id]={};if(!it)return;hgSet(it,"ges",L.every(p=>has(p.g))?c2(sum(L.map(p=>N(p.g)))):"",q,"ges");hgSet(it,"ek",L[0].ek||"mea",q,"ek");});
+  [...new Set(b.pos.filter(p=>p.on&&p.it).map(p=>p.it))].forEach(id=>{const it=itById(id),L=b.pos.filter(p=>p.on&&p.it===id),q=A.it[id]={};if(!it)return;hgSet(it,"ges",L.every(p=>has(p.g))?c2(sum(L.map(p=>N(p.g)))):"",q,"ges");hgSet(it,"ek",L[0].ek||"mea",q,"ek");const K=L.filter(p=>N(p.al)>0&&ALT[it.art]);if(K.length){hgSet(it,"al",c2(sum(K.map(p=>N(p.al)))),q,"al");hgSet(it,"at",K[0].at||alT(it),q,"at");}});
   if(has(h.sum))hgSet(y,"hgs",c2(N(h.sum)),A,"hgs");if(N(h.mea)&&N(h.meaG)){if(u){A.u=u.id;hgSet(u,"mea",N(h.mea),A,"mea");}hgSet(o,"meaG",N(h.meaG),A,"meaG");}}
-function hgUndo(b){const A=b.hg&&b.hg.ap;if(!A)return;const y=Y(),o=O();Object.keys(A.nu).forEach(k=>hgBack(y.nu,k,A.nu[k]));if(y.nu&&!Object.keys(y.nu).length)delete y.nu;Object.keys(A.it).forEach(id=>["ges","ek"].forEach(k=>hgBack(itById(id),k,A.it[id][k])));
+function hgUndo(b){const A=b.hg&&b.hg.ap;if(!A)return;const y=Y(),o=O();Object.keys(A.nu).forEach(k=>hgBack(y.nu,k,A.nu[k]));if(y.nu&&!Object.keys(y.nu).length)delete y.nu;Object.keys(A.it).forEach(id=>["ges","ek","al","at"].forEach(k=>hgBack(itById(id),k,A.it[id][k])));
   hgBack(y,"hgs",A.hgs);hgBack(o.units.find(u=>u.id===A.u),"mea",A.mea);hgBack(o,"meaG",A.meaG);b.pos.forEach(p=>{if(p.nu)p.on=false;});delete b.hg.ap;}
+// ---------- v47: Arbeitslohn nach § 35a EStG aus der Hausgeldabrechnung. Liest die Bescheinigung (Anteil der Wohnung je Leistung) und ordnet ihn den Kostenarten zu ----------
+const hgAlOk=p=>{const it=posIt(p),a=it?it.art:p.a;return!p.nu&&!!ALT[a];};
+function hg35(text,pos){
+  const L=text.split(/\n/).map(s=>s.replace(/\u00a0/g," ").trim()).filter(Boolean),F=L.map(fold),R=[],Z=[];let on=false,rd=false,k="",sh=true,off=0,no=false;
+  const END=/^\W*(\d\.?\d?\s+)?(einzelabrechnung|gesamtabrechnung|gesamtdarstellung|entwicklung|geldkonten|hausgeldvor|ihre hausgeld|vorauszahlungen|vermogens|heizkostenabrechnung|mit freundlichen)/;
+  for(let i=0;i<L.length;i++){const f=F[i],A=hgNum(L[i]).filter(x=>x.c);
+    if(!A.length){const p35=/35 ?a\b/.test(f),kind=/beschaftigung/.test(f)&&!/dienstleist/.test(f)?"m":/handwerk/.test(f)?"h":/haushaltsnah|dienstleist/.test(f)?"d":"";
+      if(END.test(f)&&!p35){on=rd=false;continue;}
+      if((p35||/steuerbegunst|haushaltsnah/.test(f))&&/bescheinig|estg|steuerbegunst|haushaltsnah|handwerk|arbeitskosten|lohn/.test(f)&&!/hinterlegt|nur betrage/.test(f)){if(!on){on=true;k="";}if(/estg/.test(f))rd=true;}
+      if(!on)continue;if(kind&&(p35||/^\W*([a-c1-3][.)])?\s*(haushaltsnah|handwerk|geringf)/.test(f))&&f.length<150&&!(p35&&/bescheinig/.test(f)))k=kind;
+      if(/(bezeichn|leistung|kostenart|position|gesamt|betrag).*(arbeits|lohn|anteil)/.test(f)){rd=true;sh=/anteil|\bihr/.test(f);const q=Math.max(f.lastIndexOf("arbeits"),f.lastIndexOf("lohn"),f.lastIndexOf("anteil"));off=/material|20 ?%|ermassigung|absetzbar/.test(f.slice(q))?1:0;if(!sh)no=true;}
+      continue;}
+    if(!on||!rd)continue;
+    const nm=(L[i].replace(/^\W*\d{3,6}\s+(?=[A-Za-zÄÖÜ])/,"").replace(/^\W+/,"").match(/^.*?(?=\s{2,}|\s-?\d|$)/)||[""])[0].replace(/w (?=[a-zäöüß]{2,})/g,"w").replace(/[\s:;,|_-]+$/,"").slice(0,60),g=fold(nm),v=(A[A.length-1-off]||A[A.length-1]).v;
+    if((nm.match(/[a-zäöüß]/gi)||[]).length<3)continue;
+    if(/summe|^gesamt|^insgesamt|^total/.test(g)){Z.push(v);continue;}
+    if(sh&&v>0)R.push({nm,b:c2(v),t:k});}
+  // dieselbe Zeile zweimal gedruckt (Kurzfassung und Bescheinigung) zählt nur einmal
+  for(let i=R.length-1;i>=0;i--){const j=R.findIndex((r,k)=>k<i&&fold(r.nm)===fold(R[i].nm)&&r.b===R[i].b);if(j>=0)R.splice(R[j].t&&!R[i].t?i:j,1);}
+  if(!R.length)return no?{L:[],no:1}:null;
+  const s=c2(sum(R.map(r=>r.b))),bad=Z.length>0&&![s,...["d","h","m",""].map(t=>sum(R.filter(r=>r.t===t).map(r=>r.b)))].some(x=>x&&Z.some(z=>Math.abs(z-x)<.025));
+  // Zuordnung: gleiche Kostenart, sonst Wartung und Schornsteinfeger zu den Heizkosten, sonst gleicher Name
+  R.forEach(r=>{const f=fold(r.nm),t=hgArt(r.nm,null,0),by=a=>pos.find(p=>p.a===a&&!p.nu);if(r.t==="m")return;
+    let p=pos.find(p=>fold(p.nm)===f);if(!p&&!t.nu){p=/heiz\S*neben|heizkosten/.test(f)?by("heizkosten"):t.a?by(t.a)||(/^(wartung_heiz|schornstein)$/.test(t.a)?by("heizkosten"):null):null;if(!p&&/heiz|therme|kessel|brenner/.test(f))p=by("heizkosten");}
+    if(!p&&!t.nu)p=pos.find(p=>{const n=fold(p.nm);return n.length>4&&(f.includes(n)||n.includes(f));});
+    r.p=p||null;if(t.nu&&!p)r.nu=1;});
+  return{L:R,bad};}
+// Arbeitslohn an die Zeilen hängen; l35 ist die Liste zum Nachlesen
+function hg35Add(rec,q){const h=rec.hg;if(!q)return;if(q.no){rec.h.push("hgA");return;}if(q.bad)rec.h.push("hgB");
+  rec.pos.forEach(p=>{const L=q.L.filter(r=>r.p===p);if(!L.length||p.nu||!ALT[p.a])return;const df=alT({art:p.a,name:p.nm}),S={};L.forEach(r=>{r.t=r.t||df;S[r.t]=c2(N(S[r.t])+r.b);});const t=Object.keys(S).sort((a,b)=>S[b]-S[a])[0];p.al=S[t];p.at=t;L.forEach(r=>{if(r.t===t)r.ok=1;});});
+  h.l35=q.L.map(r=>({nm:r.nm,b:r.b,s:r.ok?"1":r.t==="m"?"m":r.nu||r.p&&r.p.nu?"0":"q",to:r.ok?r.p.nm:""}));}
 const BL={pdf:null,ocr:null,busy:[],q:Promise.resolve(),dlg:null,run:0};
 async function belPdf(blob){if(!BL.pdf)BL.pdf=import(LIBU("pdf.min.mjs")).then(m=>{m.GlobalWorkerOptions.workerSrc=LIBU("pdf.worker.min.mjs");return m;}).catch(e=>{BL.pdf=null;throw e;});
   const m=await BL.pdf;return m.getDocument({data:new Uint8Array(await blob.arrayBuffer()),wasmUrl:LIBU("wasm/"),useSystemFonts:true,isEvalSupported:false}).promise;}
@@ -2110,7 +2151,7 @@ async function belRead(f,type,j){const msg=s=>bMsg([$("blMsg").textContent,s].fi
     if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash)){msg(T("bl_dup",{n:f.name}));return;}
     const rec={id:"b"+uid()+uid(),fn:f.name,type,size:f.size,hash,sc:j.sc,at:new Date().toISOString().slice(0,10),sup:"",nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false};
     if(type==="text/csv"){const y0=Y0();if(!y0)return;rec.yr=j.yr;const er=await dvRead(blob,f.name,rec,y0,j.sc,DB.objs[j.oid]);if(er){msg(er);return;}}
-    else try{const r=await belText(blob,type,step,t=>{if(hgIs(t)){const g=hgParse(t,+j.yr);return!!g&&g.ok;}const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));rec.co=coParse(r.t,rec.yrs);const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&y0.items)||[],r.t+"\n"+f.name);hgRec(rec,r.t,j.yr);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
+    else try{const r=await belText(blob,type,step,t=>{if(hgIs(t))return false;const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));rec.co=coParse(r.t,rec.yrs);const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&y0.items)||[],r.t+"\n"+f.name);hgRec(rec,r.t,j.yr);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
     try{await BDB.put({id:rec.id,name:f.name,type,blob});}catch(e){msg(T("bl_store",{n:f.name}));return;}
     const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();if(rec.dv&&DB.cur===j.oid&&O().curYear===j.yr&&!document.querySelector("dialog[open]"))dvOpen(rec).catch(()=>{});
   }finally{BL.busy=BL.busy.filter(x=>x!==j);renderBel();}}
@@ -2225,7 +2266,7 @@ function belInfo(){const d=BL.dlg.d,seen={};d.pos.forEach((p,i)=>{const[t,w]=pos
   coDlg();$("blSum").textContent=T("bl_sum",{v:eur(sum(d.pos.map(p=>N(p.b))),2)});}
 async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;if(b.dv)return dvOpen(b);const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};const run=++BL.run;
   $("blT").textContent=b.fn;["sup","date","nr"].forEach(k=>$("bf-"+k).value=b[k]||"");
-  const hs=[...b.h];$("blHints").innerHTML=(b.ok&&!hs.includes("year")?`<p class="bh ok">${ic("check")}<span>${T(b.hg?"bl_h_hg_ok":b.pos.length>1?"bl_h_ok2":"bl_h_ok")}</span></p>`:"")+hs.map(k=>`<p class="bh${k==="abs"||k==="ocr"?"":" warn"}">${ic(k==="abs"||k==="ocr"?"info":"alert")}<span>${T("bl_h_"+k,{y:(b.yrs||[]).join(", "),c:O().curYear})}</span></p>`).join("")+(b.per?`<p class="bh">${ic("cal")}<span>${T("bl_per",{p:b.per})}</span></p>`:"");
+  const hs=[...b.h];$("blHints").innerHTML=(b.ok&&!hs.includes("year")?`<p class="bh ok">${ic("check")}<span>${T(b.hg?"bl_h_hg_ok":b.pos.length>1?"bl_h_ok2":"bl_h_ok")}</span></p>`:"")+hs.map(k=>`<p class="bh${/^(abs|ocr|hgA)$/.test(k)?"":" warn"}">${ic(/^(abs|ocr|hgA)$/.test(k)?"info":"alert")}<span>${T("bl_h_"+k,{y:(b.yrs||[]).join(", "),c:O().curYear})}</span></p>`).join("")+(b.per?`<p class="bh">${ic("cal")}<span>${T("bl_per",{p:b.per})}</span></p>`:"");
   belPosHtml();const v=$("blView");v.innerHTML=`<p class="note">${T("bl_load")}</p>`;$("blDl").disabled=$("blOrig").disabled=true;const dl=$("blDlg");cbClose();if(!dl.open)dl.showModal();dl.focus();$("blBody").scrollTop=0;document.querySelector("#blBody .bd-f").scrollTop=0;
   const f=await BDB.get(id).catch(()=>null);if(run!==BL.run)return;if(!f){v.innerHTML=`<p class="note">${T("bl_gone")}</p>`;return;}
   D.f=f;D.url=URL.createObjectURL(f.blob);$("blDl").disabled=$("blOrig").disabled=false;
@@ -2237,7 +2278,7 @@ async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;if(b
 function belClose(){const D=BL.dlg;BL.run++;BL.dlg=null;if(D&&D.url)setTimeout(()=>URL.revokeObjectURL(D.url),60000);$("blView").innerHTML="";if($("blDlg").open)$("blDlg").close();}
 function belTake(){const d=BL.dlg.d,b=curBel().find(x=>x.id===d.id);if(!b){belClose();return;}["sup","date","nr"].forEach(k=>d[k]=$("bf-"+k).value.trim());
   if(d.hg){if(!etw()){ewSet("etw");if(!etw())return;}curBel().forEach(x=>{if(x!==b&&x.hg&&x.done){belUndo(x);x.old=1;}});}
-  delete b.old;belUndo(b);Object.assign(b,{sup:d.sup,date:d.date,nr:d.nr,pos:d.pos.map(p=>({a:p.a,it:p.it,b:c2(N(p.b)),src:p.src,...(d.hg?{nm:p.nm,g:has(p.g)?c2(N(p.g)):"",ek:p.ek||"mea",nu:p.nu||""}:{})})),...(d.hg?{hg:{mea:d.hg.mea,meaG:d.hg.meaG,sum:d.hg.sum}}:{}),...(d.co?{co:{e:d.co.e??"",k:d.co.k??"",w:d.co.w||[],...(d.co.off!==undefined?{off:d.co.off}:{})}}:{})});belApply(b);belSave();
+  delete b.old;belUndo(b);Object.assign(b,{sup:d.sup,date:d.date,nr:d.nr,pos:d.pos.map(p=>({a:p.a,it:p.it,b:c2(N(p.b)),src:p.src,...(d.hg?{nm:p.nm,g:has(p.g)?c2(N(p.g)):"",ek:p.ek||"mea",nu:p.nu||"",...(has(p.al)?{al:c2(N(p.al)),at:p.at}:{})}:{})})),...(d.hg?{hg:{mea:d.hg.mea,meaG:d.hg.meaG,sum:d.hg.sum,...(d.hg.l35?{l35:d.hg.l35}:{})}}:{}),...(d.co?{co:{e:d.co.e??"",k:d.co.k??"",w:d.co.w||[],...(d.co.off!==undefined?{off:d.co.off}:{})}}:{})});belApply(b);belSave();
   const nx=curBel().find(x=>!belOk(x));belClose();if(nx)belOpen(nx.id);}
 $("blDlg").addEventListener("close",()=>{if(BL.dlg&&!$("blDlg").open)belClose();});
 $("blDlg").addEventListener("input",e=>{const el=e.target;if(!BL.dlg||hgIn(el)||el.dataset.bp===undefined)return;const p=BL.dlg.d.pos[+el.dataset.bp];
@@ -2558,17 +2599,18 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   y.items.forEach(it=>{if(k==="k"&&cat(it.art)[2]&&["pers","we","mea"].includes(it.key)&&Math.abs(ib(it,X))>.004&&wohn(it))it.key="wfl";else if(k==="70"&&it.art==="heizkosten"&&it.key==="verbr")it.vp=70;else if(k==="w"&&WHK.includes(it.art))it.key="verbr";else if(k==="md"&&it.art==="heizkosten")mdSet(it,true);});
   save();Object.keys(LISTS).forEach(renderList);renderIn();recalc();if(k==="md")showTab("angaben");});
 // ---------- v43: Arbeitskosten nach § 35a EStG. it.al = Arbeitslohn € laut Rechnung, it.at = "d" haushaltsnahe Dienstleistung (Abs. 2) oder "h" Handwerker (Abs. 3) ----------
-const ALT={strassen:"d",winter:"d",reinigung:"d",ungeziefer:"d",garten:"d",hauswart:"d",wartung_heiz:"h",schornstein:"h",aufzug:"h",sonstige:"d",eigen:"d"},alT=it=>it.at||(it.art==="eigen"&&/wartung|repar|pruf|handwerk/.test(fold(it.name||""))?"h":ALT[it.art]);
-const alIt=x=>Y().items.filter(it=>ALT[it.art]&&ib(it,x)>.004&&audOf(it,x.E,O()).some(e=>e.u.art==="Wohnung")),alV=(it,x)=>Math.min(Math.max(0,N(it.al)),Math.max(0,ib(it,x)));
+const ALT={strassen:"d",winter:"d",reinigung:"d",ungeziefer:"d",garten:"d",hauswart:"d",wartung_heiz:"h",schornstein:"h",aufzug:"h",sonstige:"d",eigen:"d",heizkosten:"h"},alT=it=>it.at||(it.art==="eigen"&&/wartung|repar|pruf|handwerk/.test(fold(it.name||""))?"h":ALT[it.art]);
+const alIt=x=>Y().items.filter(it=>ALT[it.art]&&(it.art!=="heizkosten"||etw()||has(it.al))&&ib(it,x)>.004&&audOf(it,x.E,O()).some(e=>e.u.art==="Wohnung")),alV=(it,x)=>Math.min(Math.max(0,N(it.al)),Math.max(0,ib(it,x)));
 // Anteil eines Mieters: gleicher Anteil wie an den Kosten selbst, nur für die Wohnung
 const alRows=(x,p)=>p.u.art!=="Wohnung"?[]:alIt(x).map(it=>({it,t:alT(it),g:alV(it,x),a:c2(alV(it,x)/ib(it,x)*sum(p.lines.filter(l=>l.it===it&&l.e.wo).map(l=>l.a)))})).filter(r=>r.a>0);
 const AL_H="Arbeitskosten für Ihre Steuererklärung",AL_K=["Leistung","Arbeitskosten gesamt","Ihr Anteil"],AL_N="Die Beträge enthalten Arbeits-, Maschinen- und Fahrtkosten mit Umsatzsteuer laut den Rechnungen. Die Rechnungen wurden per Überweisung bezahlt. Ob und wie viel Sie absetzen können, entscheidet das Finanzamt.";
+const alK=()=>etw()?["Leistung","Arbeitskosten der Wohnung","Ihr Anteil"]:AL_K,alN=()=>etw()?AL_N.replace("laut den Rechnungen","laut Bescheinigung der Hausverwaltung"):AL_N;
 const alGrp=(x,p)=>{const R=alRows(x,p);return[["d","Summe haushaltsnahe Dienstleistungen (§ 35a Abs. 2 EStG)"],["h","Summe Handwerkerleistungen (§ 35a Abs. 3 EStG)"]].map(([t,n])=>({n,L:R.filter(r=>r.t===t)})).filter(g=>g.L.length);};
 // Belegeinsicht und Einwendungsfrist (§ 556 Abs. 3 und 4 BGB); die Frist gilt nur für Wohnraum
 const belTxt=p=>"Auf Wunsch können Sie die Belege zu dieser Abrechnung einsehen."+(p.u.art==="Wohnung"?" Einwendungen gegen die Abrechnung können Sie bis zum Ablauf des zwölften Monats nach Zugang mitteilen (§ 556 BGB).":"");
 let ALO=false;
 function renderAl(x){const e=$("alBox");if(!e)return;const I=alIt(x),s=sum(I.map(it=>alV(it,x)));$("alPs").textContent=(s?T("al_s",{v:eur(s,2)})+" ":"")+T("al_ps");{const b=$("alBtn");b.textContent=T(ALO?"al_close":"al_open");b.setAttribute("aria-expanded",String(ALO));}e.hidden=!ALO;if(!ALO){e.innerHTML="";return;}
-  const f=document.activeElement;if(!(f&&f.dataset&&f.dataset.al&&e.contains(f)))e.innerHTML=!I.length?`<p class="note">${T("al_none")}</p>`:`<table id="tAl"><thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_costs"),T("u_eurY"))}</th><th>${hu(T("al_c"),T("al_cu"))}</th><th>${T("al_t")}</th></tr></thead><tbody>${I.map(it=>{const n=esc(itLab(it));return`<tr><td>${n}</td><td>${eur(ib(it,x),2)}</td><td><span class="alw"><input type="number" data-al="${it.id}" value="${it.al??""}" step="any" min="0" placeholder="–" aria-label="${esc(T("al_c"))} ${n}"><button type="button" class="ghost" data-alall="${it.id}">${T("al_all")}</button></span><small class="neg" id="ale-${it.id}"></small></td><td><select data-alt="${it.id}" aria-label="${esc(T("al_t"))} ${n}">${[["d","al_d"],["h","al_w"]].map(([v,k])=>`<option value="${v}"${alT(it)===v?" selected":""}>${T(k)}</option>`).join("")}</select></td></tr>`;}).join("")}<tr class="b h"><td>${T("sum")}</td><td>${eur(sum(I.map(it=>ib(it,x))),2)}</td><td id="alSum"></td><td></td></tr></tbody></table><p class="note info">${T("al_note")}</p>`;
+  const f=document.activeElement;if(!(f&&f.dataset&&f.dataset.al&&e.contains(f)))e.innerHTML=!I.length?`<p class="note">${T("al_none")}</p>`:`<table id="tAl"><thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_costs"),T("u_eurY"))}</th><th>${hu(T("al_c"),T(etw()?"ew_alcu":"al_cu"))}</th><th>${T("al_t")}</th></tr></thead><tbody>${I.map(it=>{const n=esc(itLab(it));return`<tr><td>${n}</td><td>${eur(ib(it,x),2)}</td><td><span class="alw"><input type="number" data-al="${it.id}" value="${it.al??""}" step="any" min="0" placeholder="–" aria-label="${esc(T("al_c"))} ${n}"><button type="button" class="ghost" data-alall="${it.id}">${T("al_all")}</button></span><small class="neg" id="ale-${it.id}"></small></td><td><select data-alt="${it.id}" aria-label="${esc(T("al_t"))} ${n}">${[["d","al_d"],["h","al_w"]].map(([v,k])=>`<option value="${v}"${alT(it)===v?" selected":""}>${T(k)}</option>`).join("")}</select></td></tr>`;}).join("")}<tr class="b h"><td>${T("sum")}</td><td>${eur(sum(I.map(it=>ib(it,x))),2)}</td><td id="alSum"></td><td></td></tr></tbody></table><p class="note info">${T(etw()?"ew_aln":"al_note")}</p>`;
   const q=$("alSum");if(q)q.textContent=eur(s,2);I.forEach(it=>{const m=$("ale-"+it.id);if(m)m.textContent=N(it.al)>ib(it,x)+.004?T("al_max"):"";});}
 document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{},it=(d.al||d.alt)&&itById(d.al||d.alt);if(!it)return;if(d.al)it.al=el.value===""?"":Math.max(0,parseFloat(el.value));else it.at=el.value;save();recalc();});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;if(b.id==="alBtn"){ALO=!ALO;recalc();}
@@ -2637,19 +2679,23 @@ function ewRc(x,pay,q,add,nm,o,y,frist){if(frist)add("i","ew_r_f");if(ewW().leng
   const no=pay.filter(it=>ekOf(it)!=="dir"&&!has(it.ges)),gr=pay.filter(it=>has(it.ges)&&ib(it,x)>N(it.ges)+.004);if(no.length)add("y","ew_r_s",{n:nm(no)},"t:kosten");if(gr.length)add("r","ew_r_b",{n:nm(gr)},"t:kosten");
   if(x.per.a>=dn("2023-01-01")&&pay.some(it=>it.art==="heizkosten"&&!it.md&&!has((it.co||{}).l)))add("y","ew_r_co",{},"t:kosten");}
 // ---------- v46: Hausgeldabrechnung im Prüffenster ----------
+// v47: Arbeitslohn je Zeile und Liste laut Bescheinigung
+const hgSm=p=>hgTo(p)+(hgAlOk(p)&&N(p.al)>0?" · "+T("hg_al",{v:eur(N(p.al),2)}):"");
+const hgAlEd=(p,i)=>`<label class="al"><span>${T("al_c")} €</span><input type="number" step="any" min="0" data-bp="${i}" data-pf="al" value="${p.al??""}" placeholder="–"></label><label class="at"><span>${T("al_t")}</span><select data-bp="${i}" data-pf="at">${[["d","al_d"],["h","al_w"]].map(([v,k])=>`<option value="${v}"${(p.at||alT(posIt(p)||{art:p.a,name:p.nm}))===v?" selected":""}>${T(k)}</option>`).join("")}</select></label>`;
+const hgAlList=L=>!L||!L.length?"":`<div class="hgh al"><b>${T("hg_alh")}</b><span></span><span class="n">${hu(T("ew_b"),"€")}</span></div>${L.map(r=>`<div class="hgr"><div class="hgl st"><span><b>${esc(r.nm)}</b><small>${esc(T("hg_al"+r.s,{n:r.to}))}</small></span><span></span><span class="n">${fmt(r.b,2)}</span></div></div>`).join("")}<div class="hgh s"><b>${T("ew_sum")}</b><span></span><span class="n">${fmt(sum(L.map(r=>r.b)),2)}</span></div>`;
 const hgName=p=>p.nm||T("hg_new"),hgTo=p=>{if(p.nu)return T("ew_"+p.nu);const it=posIt(p),n=it?itLab(it):p.a==="eigen"?p.nm:p.a?catName(p.a):"";return n?(fold(n)===fold(p.nm||"")?"":n+" · ")+kn(p.ek||"mea"):T("hg_none");};
 function hgOpts(p){const I=Y().items,cur=posIt(p),v=p.nu?"n:"+p.nu:cur?"i:"+cur.id:p.a?"a:"+p.a:"",hs=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`,own=p.nm&&!I.some(i=>i.art==="eigen"&&fold(i.name||"").trim()===fold(p.nm));
   return op("",T("hg_none"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itLab(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${own?op("a:eigen",p.nm):""}${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!hs.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup><optgroup label="${T("ew_p")}">${NU.map(k=>op("n:"+k,T("ew_"+k))).join("")}</optgroup>`;}
 function hgHtml(){const D=BL.dlg,d=D.d,op=D.op=D.op||new Set(d.pos.filter(p=>p.q||p.w)),W=ewW().length;
   const row=(p,i)=>{const o=op.has(p),num=(f,l)=>`<label><span>${T(l)} €</span><input type="number" step="any" data-bp="${i}" data-pf="${f}" value="${p[f]??""}" placeholder="–"></label>`;
-    return`<div class="hgr"><button type="button" class="hgl" data-hgo="${i}" aria-expanded="${o}"><span><b>${esc(hgName(p))}</b><small>${esc(hgTo(p))}</small></span><span class="n" id="hgg-${i}"></span><span class="n" id="hgb-${i}"></span><i aria-hidden="true"></i></button><div class="bpn" id="bpn-${i}"></div>${o?`<div class="hge"><label class="w"><span>${T("c_cost")}</span><select data-bp="${i}" data-pf="a">${hgOpts(p)}</select></label><button type="button" class="bdel" data-bpd="${i}" title="${T("remove")}" aria-label="${T("remove")}"${d.pos.length<2?" disabled":""}>${TRASH}</button>${p.nu?"":num("g","ew_ges")}${num("b","ew_b")}${p.nu?"":`<label><span>${T("c_key")}</span><select data-bp="${i}" data-pf="ek">${EKO().filter(([k])=>k!=="dir").map(([k,l])=>`<option value="${k}"${k===(p.ek||"mea")?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`}</div>`:""}</div>`;};
+    return`<div class="hgr"><button type="button" class="hgl" data-hgo="${i}" aria-expanded="${o}"><span><b>${esc(hgName(p))}</b><small>${esc(hgSm(p))}</small></span><span class="n" id="hgg-${i}"></span><span class="n" id="hgb-${i}"></span><i aria-hidden="true"></i></button><div class="bpn" id="bpn-${i}"></div>${o?`<div class="hge"><label class="w"><span>${T("c_cost")}</span><select data-bp="${i}" data-pf="a">${hgOpts(p)}</select></label><button type="button" class="bdel" data-bpd="${i}" title="${T("remove")}" aria-label="${T("remove")}"${d.pos.length<2?" disabled":""}>${TRASH}</button>${p.nu?"":num("g","ew_ges")}${num("b","ew_b")}${p.nu?"":`<label class="ek"><span>${T("c_key")}</span><select data-bp="${i}" data-pf="ek">${EKO().filter(([k])=>k!=="dir").map(([k,l])=>`<option value="${k}"${k===(p.ek||"mea")?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`}${hgAlOk(p)?hgAlEd(p,i):""}</div>`:""}</div>`;};
   const sec=(t,nu)=>{const L=d.pos.map((p,i)=>[p,i]).filter(([p])=>!!p.nu===nu);return L.length?`<div class="hgh"><b>${T(t)}</b><span class="n">${hu(T("ew_ges"),"€")}</span><span class="n">${hu(T("ew_b"),"€")}</span></div>${L.map(([p,i])=>row(p,i)).join("")}<div class="hgh s"><b>${T("ew_sum")}</b><span></span><span class="n" id="hgs-${nu?1:0}"></span></div>`:"";};
   const f=(k,v)=>`<input type="number" step="any" data-hg="${k}" value="${v??""}" placeholder="–" aria-label="${T(k==="sum"?"ew_h":"ew_mea")}">`;
-  $("blPos").innerHTML=(etw()?"":`<p class="bh warn">${ic("alert")}<span>${T(W>1?"hg_multi":"hg_sw")}</span></p>`)+sec("ew_mie",false)+sec("ew_p",true)+`<div class="hgf"><span>${T("ew_h").replace(/ €$/,"\u00a0€")}</span><span>${f("sum",d.hg.sum)}</span><small class="subs" id="hgChk"></small><span>${T("ew_mea")}</span><span>${f("mea",d.hg.mea)} ${T("ew_of")} ${f("meaG",d.hg.meaG)}</span></div>`;
+  $("blPos").innerHTML=(etw()?"":`<p class="bh warn">${ic("alert")}<span>${T(W>1?"hg_multi":"hg_sw")}</span></p>`)+sec("ew_mie",false)+sec("ew_p",true)+hgAlList(d.hg.l35)+`<div class="hgf"><span>${T("ew_h").replace(/ €$/,"\u00a0€")}</span><span>${f("sum",d.hg.sum)}</span><small class="subs" id="hgChk"></small><span>${T("ew_mea")}</span><span>${f("mea",d.hg.mea)} ${T("ew_of")} ${f("meaG",d.hg.meaG)}</span></div>`;
   hgInfo();}
 function hgInfo(){const D=BL.dlg,d=D.d,seen={},S=[0,0];$("blCo").hidden=true;$("blCo").innerHTML="";
   d.pos.forEach((p,i)=>{S[p.nu?1:0]+=N(p.b);const it=p.nu?null:posIt(p),k=it?it.id:p.a==="eigen"?"e:"+p.nm:p.a,L=[];$("hgg-"+i).textContent=has(p.g)?fmt(p.g,2):"–";$("hgb-"+i).textContent=fmt(N(p.b),2);
-    if(!p.nu&&!k)L.push([1,T("hg_q")]);if(p.w)L.push([1,T("hg_w",{v:eur(p.w,2)})]);
+    if(!p.nu&&!k)L.push([1,T("hg_q")]);if(p.w)L.push([1,T("hg_w",{v:eur(p.w,2)})]);if(hgAlOk(p)&&N(p.al)>N(p.b)+.004)L.push([1,T("hg_alx")]);
     if(!p.nu&&k){if(seen[k])L.push([0,T("hg_add",{n:seen[k]})]);else{seen[k]=hgName(p);if(it){const o=curBel().filter(b=>b.id!==d.id&&!b.hg&&b.pos.some(q=>q.on&&q.it===it.id));if(o.length)L.push([1,T("bl_n_add",{v:eur(sum(o.flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),2)})]);else if(!itCnt(it.id)&&N(it.b))L.push([0,T("bl_n_rep",{v:eur(it.b,2)})]);}}}
     const e=$("bpn-"+i);e.innerHTML=L.map(([w,t])=>`<div${w?' class="w"':""}>${esc(t)}</div>`).join("");e.hidden=!L.length;});
   [0,1].forEach(i=>{const e=$("hgs-"+i);if(e)e.textContent=fmt(S[i],2);});const s=S[0]+S[1],v=d.hg.sum,q=N(v)-s,e=$("hgChk");e.className="subs"+(!has(v)?"":Math.abs(q)<.01?" pos":" neg");
@@ -2657,7 +2703,7 @@ function hgInfo(){const D=BL.dlg,d=D.d,seen={},S=[0,0];$("blCo").hidden=true;$("
   const ok=$("blOk");ok.textContent=T(etw()?"bl_take":"hg_ok_sw");ok.disabled=!etw()&&ewW().length>1;}
 // Eingaben im Prüffenster; true = hier erledigt
 function hgIn(el){const d=BL.dlg.d;if(!d.hg)return false;const v=el.value===""?"":parseFloat(el.value);if(el.dataset.hg){d.hg[el.dataset.hg]=v;hgInfo();return true;}if(el.dataset.bp===undefined)return true;
-  const p=d.pos[+el.dataset.bp],f=el.dataset.pf;if(f==="g"||f==="b"){p[f]=v;delete p.w;hgInfo();}else if(f==="ek"){p.ek=el.value;el.closest(".hgr").querySelector("small").textContent=hgTo(p);}
+  const p=d.pos[+el.dataset.bp],f=el.dataset.pf;if(f==="g"||f==="b"){p[f]=v;delete p.w;hgInfo();}else if(f==="ek"){p.ek=el.value;el.closest(".hgr").querySelector("small").textContent=hgSm(p);}else if(f==="al"||f==="at"){p[f]=v===""||f==="al"?v:el.value;if(f==="at")p.at=el.value;el.closest(".hgr").querySelector("small").textContent=hgSm(p);hgInfo();}
   else{const x=el.value;p.on=false;delete p.q;p.nu=x.startsWith("n:")?x.slice(2):"";p.it=x.startsWith("i:")?x.slice(2):"";p.a=x.startsWith("a:")?x.slice(2):p.it?itById(p.it).art:"";BL.dlg.op.add(p);hgHtml();const s=document.querySelector(`#blPos select[data-bp="${el.dataset.bp}"][data-pf="a"]`);if(s){s.focus({preventScroll:true});s.scrollIntoView({block:"nearest"});}}
   return true;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hgo]"),D=BL.dlg;if(!b||!D)return;const i=+b.dataset.hgo,p=D.d.pos[i];D.op.has(p)?D.op.delete(p):D.op.add(p);hgHtml();const n=document.querySelector(`[data-hgo="${i}"]`);if(n)n.focus({preventScroll:true});});
