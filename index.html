@@ -673,6 +673,11 @@
   @media (min-width:1301px){#lUnits td select[data-f=art]{width:122px!important} #lUnits td select[data-f=n]{width:116px!important} #lUnits tr:not(.mwr) input[data-f=mieter],#lUnits input[data-f=mieter]{width:150px!important}}
   #mvAllB[hidden]{display:none} .unb{display:grid;grid-template-columns:1fr 1fr} .unb .add{white-space:nowrap}
   @media (max-width:760px){#mvPan .ph{flex-wrap:wrap} #mvPan .unb{grid-template-columns:repeat(2,minmax(0,1fr));flex:1 0 100%;margin:10px 0 0} #mvPan .unb .add{height:46px;padding:0 4px;font-size:15px} #mvAdd{justify-content:center}} #mvF input[type=date]{font-family:inherit}
+  /* v51: Umsatzsteuer */
+  #usPan{margin-bottom:18px} .usc{padding:10px 0;border-bottom:1px solid var(--bd)} .usc .uchk{font-weight:600;font-size:14px;gap:10px} .usc .uchk small{font-weight:400;color:var(--mut)} .usc .subs{margin:8px 0 0;font-size:13.5px}
+  .usg{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:12px;margin-top:10px} .us1{margin-top:14px} .usg label>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px} .usg :is(input,select){width:100%;height:38px;text-align:left}
+  #usPan h3{margin:20px 0 8px;font-size:15px} #tUs{width:auto;min-width:min(860px,100%)} #tUs :is(th,td):first-child{text-align:left} #tUs input{width:120px;height:36px} #tUs select{width:92px;height:36px} .usi small,#tDist .usi small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+  @media (max-width:760px){.usg{grid-template-columns:1fr} .usg :is(input,select),#tUs :is(input,select){height:46px;font-size:16px} .usg label>span{font-size:14px} .usc .uchk{font-size:16px} .usc .subs{font-size:15px} #tUs{width:100%}}
 </style>
 </head>
 <body>
@@ -754,7 +759,7 @@
 </div></section>
 
 <section class="tab" id="tab-angaben"><div class="full">
-  <div id="mdBox"></div>
+  <div id="usBox"></div><div id="mdBox"></div>
   <div class="g3"><div class="panel"><div class="ph"><span class="pi"><i data-ic="layers"></i></span><div class="pt"><h2 data-i18n="h_in">Angaben je Einheit</h2><div class="ps" data-i18n="s_in"></div></div></div><table id="tIn" class="fix"></table></div>
     <div class="panel" id="inInfo"></div></div>
   <p class="note info" id="inNote" data-i18n-h="note_in"></p>
@@ -1214,6 +1219,15 @@ Object.assign(I18N.en,{mv_load:"Loading rental contract",mv_add:"Upload rental c
 Object.assign(I18N.tr,{mv_load:"Kira sözleşmesi yükleniyor",mv_add:"Kira sözleşmesi yükle",mv_hint:"Kira sözleşmelerini buraya bırak veya seç",mv_hint2:"Uygulama mülkü, birimi, kiracıyı, alanı, kişi sayısını ve avansı okur. Dosyalar bu cihazda kalır.",mv_type:"„{n}“ PDF veya fotoğraf değil.",mv_ok:"Aktarıldı",mv_take:"Aktar",mv_save:"Değişiklikleri kaydet",mv_allb:"Hepsini aktar ({n})",mv_newo:"Yeni mülk",mv_newu:"Yeni birim",mv_h3:"Kiracı ve sözleşme",mv_fl:"Oturma alanı (m²)",mv_pers:"Kişi",mv_km:"Soğuk kira (aylık €)",mv_vz:"Avans (aylık €)",mv_ab:"Kira başlangıcı",mv_gas:"Kiracı ısınmayı kendisi öder (kendi sözleşmesi)",
  mv_miss:"Bulunamadı. Lütfen gir.",mv_pq:"Sözleşmedeki adlara göre. Lütfen kontrol et.",mv_no:"Bu bir kira sözleşmesine benzemiyor. Lütfen kontrol et.",mv_m:"Bulunamadı: {n}",mv_all:"Tüm bilgiler bulundu. Lütfen kısaca karşılaştır.",mv_ocr:"Metin bir görüntüden okundu. Lütfen değerleri karşılaştır.",mv_p_w:"Kiracı değişimi: „{a}“ {e} tarihine kadar, „{n}“ {d} tarihinden itibaren.",mv_p_l:"Sözleşme {d} tarihinde başlıyor. Öncesinde birim boş sayılır. Varsa önceki kiracının sözleşmesini de yükle.",mv_p_s:"Sözleşme {d} tarihinde, yani {y} hesabından sonra başlıyor. {y} için mevcut kiracıda bir şey değişmez.",mv_p_e:"„{n}“, tüm hesap yılı için „{a}“ yerine geçer.",
  mv_pa:"Sözleşmede {v} sabit tutar var. Sabit tutar için hesap yapılmaz.",mv_gar:"Sözleşmeye bir garaj veya park yeri dahil ({v}). Uygulama bunun için bir birim oluşturur.",mv_done:"Tüm kira sözleşmeleri aktarıldı. Kiralar ve avanslar o zamandan beri değişmiş olabilir, lütfen kontrol et.",mv_del:"„{n}“ silindi. Tablodaki bilgiler kalır.",mv_del0:"„{n}“ silindi."});
+Object.assign(I18N.de,{us_h:"Umsatzsteuer bei Gewerbe",us_ps:"Ankreuzen, wenn im Mietvertrag Miete zuzüglich Umsatzsteuer steht.",us_ein:"Miete und Vorauszahlung sind eingetragen",us_n:"ohne Umsatzsteuer (netto)",us_b:"mit Umsatzsteuer (brutto)",us_rnr:"Rechnungsnummer",us_st:"Deine Steuernummer oder USt-IdNr.",us_h3:"Umsatzsteuer in deinen Kosten",us_r:"Steuersatz",us_v:"Enthaltene USt",us_calc:"Miete {k} + Vorauszahlung {v} + 19 % Umsatzsteuer = {s} im Monat",us_note:"Die Steuersätze sind vorgeschlagen. Vergleiche sie mit deinen Rechnungen. Steht dort ein anderer Betrag, trage ihn ein. Der Gewerbemieter zahlt die Kosten ohne diese Umsatzsteuer, auf die Summe kommen dann 19 %. Für Wohnungen ändert sich nichts.",
+ us_u:"€ netto",us_net:"Summe netto",us_add:"zuzüglich 19 % Umsatzsteuer",us_sum:"Summe einschließlich Umsatzsteuer",us_dar:"darin 19 % USt: {v}",us_inc:"mit USt",us_diff:"Unterschied durch Umsatzsteuer",us_tm:"Alle Kosten sind ohne Umsatzsteuer angesetzt, auf die Summe kommen 19 % Umsatzsteuer.",us_tmr:"Diese Abrechnung gilt zugleich als Rechnung (§ 14 UStG).",us_tmc:"Die CO₂-Beträge sind einschließlich Umsatzsteuer angegeben.",
+ us_q_t:"Steht im Mietvertrag von {n}, dass zur Miete Umsatzsteuer kommt?",us_a_t:"{n}: Kreuze die Umsatzsteuer an. Dann rechnet die App netto und weist die Steuer aus.",us_q_v:"Macht {n} fast nur Umsätze mit Umsatzsteuer? Bei Ärzten, Versicherungen und Banken ist das meist nicht so.",us_a_v:"{n}: Dann ist Umsatzsteuer auf die Miete meist nicht möglich (§ 9 Abs. 2 UStG). Kläre das mit deinem Steuerberater.",us_a_st:"Deine Steuernummer oder USt-IdNr. fehlt. Ohne sie bekommt dein Gewerbemieter die Umsatzsteuer nicht vom Finanzamt zurück (§ 14 UStG).",mv_ust:"Zur Miete kommen 19 % Umsatzsteuer"});
+Object.assign(I18N.en,{us_h:"VAT for commercial units",us_ps:"Tick this if the contract states rent plus VAT.",us_ein:"Rent and advance payment are entered",us_n:"without VAT (net)",us_b:"with VAT (gross)",us_rnr:"Invoice number",us_st:"Your tax number or VAT ID",us_h3:"VAT included in your costs",us_r:"Tax rate",us_v:"VAT included",us_calc:"Rent {k} + advance payment {v} + 19 % VAT = {s} per month",us_note:"The tax rates are suggestions. Compare them with your invoices. If an invoice shows a different amount, enter it. The commercial tenant pays the costs without this VAT, then 19 % is added to the total. Nothing changes for flats.",
+ us_u:"€ net",us_net:"Total net",us_add:"plus 19 % VAT",us_sum:"Total including VAT",us_dar:"incl. 19 % VAT: {v}",us_inc:"incl. VAT",us_diff:"Difference due to VAT",us_tm:"All costs are stated without VAT, 19 % VAT is added to the total.",us_tmr:"This statement also serves as an invoice (§ 14 UStG).",us_tmc:"The CO₂ amounts include VAT.",
+ us_q_t:"Does the contract of {n} state that VAT is added to the rent?",us_a_t:"{n}: Tick the VAT box. The app then calculates net and shows the tax.",us_q_v:"Does {n} almost only have turnover with VAT? For doctors, insurers and banks this is usually not the case.",us_a_v:"{n}: Then VAT on the rent is usually not possible (§ 9 (2) UStG). Clarify this with your tax adviser.",us_a_st:"Your tax number or VAT ID is missing. Without it your commercial tenant cannot reclaim the VAT (§ 14 UStG).",mv_ust:"19 % VAT is added to the rent"});
+Object.assign(I18N.tr,{us_h:"İşyerinde KDV",us_ps:"Sözleşmede kiraya KDV ekleniyorsa işaretle.",us_ein:"Kira ve avans nasıl girildi",us_n:"KDV hariç (net)",us_b:"KDV dahil (brüt)",us_rnr:"Fatura numarası",us_st:"Vergi numaran veya KDV numaran",us_h3:"Giderlerindeki KDV",us_r:"Vergi oranı",us_v:"İçindeki KDV",us_calc:"Kira {k} + avans {v} + %19 KDV = aylık {s}",us_note:"Vergi oranları öneridir. Faturalarınla karşılaştır. Faturada başka bir tutar varsa onu gir. İşyeri kiracısı giderleri bu KDV olmadan öder, toplama %19 eklenir. Daireler için bir şey değişmez.",
+ us_u:"€ net",us_net:"Net toplam",us_add:"artı %19 KDV",us_sum:"KDV dahil toplam",us_dar:"içinde %19 KDV: {v}",us_inc:"KDV dahil",us_diff:"KDV farkı",us_tm:"Tüm giderler KDV hariç gösterilir, toplama %19 KDV eklenir.",us_tmr:"Bu hesap aynı zamanda faturadır (§ 14 UStG).",us_tmc:"CO₂ tutarları KDV dahildir.",
+ us_q_t:"{n} sözleşmesinde kiraya KDV eklendiği yazıyor mu?",us_a_t:"{n}: KDV kutusunu işaretle. Uygulama net hesaplar ve vergiyi gösterir.",us_q_v:"{n} neredeyse yalnızca KDV'li iş mi yapıyor? Doktorlar, sigortalar ve bankalarda genelde böyle değildir.",us_a_v:"{n}: O zaman kiraya KDV genelde mümkün değildir (§ 9 Abs. 2 UStG). Mali müşavirine danış.",us_a_st:"Vergi numaran veya KDV numaran eksik. Onsuz işyeri kiracın KDV'yi geri alamaz (§ 14 UStG).",mv_ust:"Kiraya %19 KDV eklenir"});
 const T=(k,p)=>{if(KZK.has(k)&&KZP())k+="z";let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -1402,7 +1416,7 @@ const vzTxt=(p,P)=>{const full=p.a===P.a&&p.b===P.b&&!P.kurz,z={vz:eur(p.vz,2),n
 function tmTxt(x,p){const P=x.per,g=P.b-P.a,n=p.b-p.a,K=(k,f)=>p.lines.some(l=>l.key===k&&(!f||f(l))),L=[];if(etw())L.push(T("ew_tm",{v:eur(x.umlTot,2)}));
   if(n<g){L.push(T(etw()?"ew_ta":"tm_a",{r:rng(p.a,p.b),n,g})+(p.wo&&K("wfl")&&!etw()?" "+T("tm_x",{fl:f2(p.fl),n,g,w:f2(p.fl*n/g)}):""));
     if(p.zw&&!etw())L.push(T("tm_z"));else{if(K("verbr",l=>GRP[l.it.art]==="gas"))L.push(T("tm_g",{p:f2(monSum(p.a,p.b,GTZ)),q:f2(monSum(P.a,P.b,GTZ))}));if(!etw()&&K("verbr",l=>GRP[l.it.art]!=="gas"))L.push(T("tm_w"));}}
-  if(K("pers")&&x.E.some(e=>e.wo&&e.f<1))L.push(T("tm_p"));const ct=coTxt(x,p);if(ct)L.push(ct);[...new Set(p.lines.filter(l=>l.it.md).map(l=>l.it))].forEach(it=>L.push(T("md_tm",{n:itName(it)})));return L.join(" ");}
+  if(K("pers")&&x.E.some(e=>e.wo&&e.f<1))L.push(T("tm_p"));const ct=coTxt(x,p);if(ct)L.push(ct);if(p.ust){if(ct)L.push(T("us_tmc"));L.push(T("us_tm"));if(String(O().stnr||"").trim())L.push(T("us_tmr"));}[...new Set(p.lines.filter(l=>l.it.md).map(l=>l.it))].forEach(it=>L.push(T("md_tm",{n:itName(it)})));return L.join(" ");}
 // ---------- v44: Monatsletzter. Endet ein Zeitraum am 30. eines Monats mit 31 Tagen (oder 28.02. im Schaltjahr), ist der Monatsletzte gemeint. y.bx=1: Tag bewusst behalten ----------
 const mEnd=n=>{const d=new Date(n*DAY);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)/DAY;},mDay=n=>+dIso(n).slice(8),fast=n=>{const e=mEnd(n);return e-n===1&&(mDay(e)===31||mDay(e)===29);},
   mName=(n,o={})=>new Intl.DateTimeFormat(LOC(),{month:"long",timeZone:"UTC",...o}).format(new Date(n*DAY)),mTxt=n=>({m:mName(n),t:mDay(mEnd(n)),d:dDe(mEnd(n))}),PERK=new WeakMap();
@@ -1421,6 +1435,19 @@ function etwRes(it,E,o,per,co){const b0=N(it.b),ek=ekOf(it),gas=GRP[it.art]==="g
   if(!L&&N((it.co||{}).vn)&&b0>0)co.push({it,L:0,etw:1,b:b0,vn:N(it.co.vn)});
   if(L){co.push({it,L,etw:1,b:b0});out.push({it,b:L,uml:true,key:"co2",note:"",wo:false,rest:0});}
   return out;}
+// ---------- v51: Umsatzsteuer bei Gewerbe. Vertrag im Jahr: d.ust=1, d.ub="b" wenn Beträge schon mit USt eingetragen sind, d.rnr Rechnungsnummer. Kosten: it.us Satz, it.ub enthaltene USt in €. o.stnr Steuernummer ----------
+const USTS=19,UV={wasser:7,heizkosten:19,strom:19,wartung_heiz:19,schornstein:19,aufzug:19,reinigung:19,ungeziefer:19,garten:19,hauswart:19},usR=it=>has(it.us)?N(it.us):UV[it.art]||0;
+const ustOn=s=>!!(s&&s.m==="own"&&s.sd.ust&&s.u.art!=="Wohnung"),usG=v=>c2(N(v)*(1+USTS/100)),usN=v=>c2(N(v)/(1+USTS/100));
+// Anteil der Umsatzsteuer an den Bruttokosten B
+const usF=(it,B)=>has(it.ub)&&B>0?Math.min(.5,Math.max(0,N(it.ub))/B):usR(it)/(100+usR(it));
+const usNr=(o,p)=>{const s=String(o.strasse||o.name||""),i=o.units.findIndex(u=>u.id===p.u.id)+1,j=segsOf(o,Y(),p.u).findIndex(s=>s.id===p.id),k=s.replace(/[^A-Za-zÄÖÜäöü]/g,"").slice(0,3).toUpperCase()+(s.match(/\d+\s?[a-z]?\s*$/i)||[""])[0].replace(/\s/g,"").toUpperCase();return String(p.rnr||"").trim()||["NK",yLab(o).replace(/[^\d]+/g,"-"),k,String(i).padStart(2,"0")+(j>0?"ABCDEFGHIJ"[j]||j:"")].filter(Boolean).join("-");};
+const usInfo=(o,p)=>p.ust?[["Rechnungsnr.",usNr(o,p)],...(String(o.stnr||"").trim()?[[/^\s*DE/i.test(o.stnr)?"USt-IdNr.":"Steuernr.",String(o.stnr).trim()]]:[])]:[];
+// Schlusszeilen der Aufstellung mit Umsatzsteuer: [Text, Betrag, Art]
+const usRows=(x,p)=>{const i=v=>T("us_dar",{v:eur(usV(v),2)}).replace(/ /g,"\u00A0");return[[T("us_net"),p.net,"b"],[T("us_add"),p.usE,""],[T("us_sum"),p.fo,"b"],[vzTxt(p,x.per)+(p.vzJ?" ("+i(p.vzJ)+")":""),p.vzJ,""]];};
+const usV=v=>c2(Math.abs(v)-Math.abs(v)/(1+USTS/100)),salTxt=p=>(p.saldo>=0?T("cred"):T("due"))+(p.ust&&Math.abs(p.saldo)>.004?" ("+T("us_dar",{v:eur(usV(p.saldo),2)}).replace(/ /g,"\u00A0")+")":"");
+// Zeilen „bisher / ab nächstem Monat“
+const mRows=(p,m)=>p.ust?[[kmL(p)+" netto",usN(m.km),usN(m.km)],["Nebenkostenvorauszahlung netto",usN(p.vz),usN(m.nv)],[`zuzüglich ${USTS} % Umsatzsteuer`,m.alt-usN(m.km)-usN(p.vz),m.neu-usN(m.km)-usN(m.nv)]]:[[kmL(p),m.km,m.km],["Nebenkostenvorauszahlung",p.vz,m.nv]];
+const uwTxt=(p,m,e)=>`Bitte überweisen Sie ab dem nächsten Monat monatlich ${e(m.neu)} (`+(p.ust?`einschließlich ${USTS} % Umsatzsteuer).`:`${kmL(p)} ${e(m.km)} + Nebenkostenvorauszahlung ${e(m.nv)}).`);
 migAll();
 // ---------- Berechnung ----------
 function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b-per.a,all=pieces(o,y,per),co=[];
@@ -1458,21 +1485,24 @@ function calc(o,y){if(!y)return null;const items=y.items,per=perOf(o,y),PD=per.b
     return[...run(b),...pkR(),...cR];});
   // Verträge bilden: Haupteinheit im Zeitabschnitt plus alles, was dazugehört
   const uq=(L,f)=>sum([...new Map(L.map(q=>[q.u.id,f(q)])).values()]);
+  // Umsatzsteuer: netto eingetragene Miete und Vorauszahlung werden zu Zahlbeträgen
+  const tb=it=>sum(res.filter(r=>r.it===it).map(r=>r.b));E.map(e=>[e,E.find(q=>q.id===e.cid&&q.u===e.h)]).filter(([,h])=>ustOn(h)).forEach(([e,h])=>{if(h.sd.ub!=="b"){e.km=usG(e.km);e.vz=usG(e.vz);}});
   const P=E.filter(e=>e.m==="own"&&e.cid===e.id&&e.h===e.u).map(h=>{const e=[h,...E.filter(q=>q!==h&&q.cid===h.id)],d=h.sd,W=e.filter(q=>q.wo),verz=!!d.verz,L=e.filter(q=>q.b===h.b),vzg=d.vzg===undefined||d.vzg===""?null:N(d.vzg);
-    return{u:h.u,id:h.id,e,n:[...new Set(e.map(q=>q.n))].join(" + "),mieter:h.mieter,adr:d.adr||"",wo:h.wo,a:h.a,b:h.b,mon:h.mon,f:h.f,g:h.g,zw:h.zw,end:h.b<per.b,fl:uq(W,q=>q.fl0),pers:uq(W,q=>q.pers0),vz:sum(L.map(q=>N(q.vz))),km:sum(L.map(q=>N(q.km))),une:e.some(q=>(q.a!==h.a||q.b!==h.b)&&N(q.vz)),
+    return{u:h.u,id:h.id,ust:ustOn(h),ub:d.ub,rnr:d.rnr,e,n:[...new Set(e.map(q=>q.n))].join(" + "),mieter:h.mieter,adr:d.adr||"",wo:h.wo,a:h.a,b:h.b,mon:h.mon,f:h.f,g:h.g,zw:h.zw,end:h.b<per.b,fl:uq(W,q=>q.fl0),pers:uq(W,q=>q.pers0),vz:sum(L.map(q=>N(q.vz))),km:sum(L.map(q=>N(q.km))),une:e.some(q=>(q.a!==h.a||q.b!==h.b)&&N(q.vz)),
       vzS:sum(e.map(q=>N(q.vz)*q.mon)),vzg,verz,vm:verz?Math.min(h.mon,Math.max(0,N(d.vm))):0,vr:verz?N(d.vr):0,uml:sum(e.map(q=>q.uml)),lines:res.flatMap(r=>e.flatMap(q=>q.lines.filter(l=>l.r===r)))};});
   // Mietverzug: ohne eigenes Häkchen folgt ein Stellplatz der Wohnung. Wechselt dort der Mieter, zählt sein eigener Rückstand beim letzten Mieter
   P.forEach(p=>{const h=p.e[0],own=p.e.filter(q=>q!==h&&q.sd.verz&&!E.some(r=>r.sid===q.sid&&r.a>q.a)),R=p.e.filter(q=>!own.includes(q)),L=R.filter(q=>q.b===h.b);
     p.vg=[{id:p.id,n:[...new Set(R.map(q=>q.n))].join(" + "),m:p.vm,km:sum(L.map(q=>N(q.km))),vz:sum(L.map(q=>N(q.vz))),vr:p.vr},...own.map(q=>({id:q.sid,n:q.n,m:Math.min(q.mon,Math.max(0,N(q.sd.vm))),km:N(q.km),vz:N(q.vz),vr:N(q.sd.vr),wer:E.some(r=>r!==q&&r.sid===q.sid)?p.mieter:""}))];
     p.vgo=own.length>0;if(p.vgo){p.verz=true;p.vr=sum(p.vg.map(g=>g.vr));}});
-  P.forEach(p=>{const full=p.a===per.a&&p.b===per.b&&!p.une;p.vzOff=p.vgo?sum(p.vg.map(g=>g.vz*g.m)):p.vz*p.vm;p.vzA=full?p.vgo?p.vz*per.mon-p.vzOff:p.vz*(per.mon-p.vm):Math.round((p.vzS-p.vzOff)*100)/100;p.vzJ=p.vzg===null?p.vzA:p.vzg;p.kmOff=p.vgo?sum(p.vg.map(g=>g.km*g.m)):p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.uml;p.tag=pTag(p,per);p.nt=p.n+p.tag;
+  P.forEach(p=>{p.lines.forEach(l=>l.n=p.ust?l.a*(1-usF(l.it,tb(l.it))):l.a);p.net=p.ust?c2(sum(p.lines.map(l=>l.n))):p.uml;p.usE=p.ust?c2(p.net*USTS/100):0;p.fo=p.net+p.usE;});
+  P.forEach(p=>{const full=p.a===per.a&&p.b===per.b&&!p.une;p.vzOff=p.vgo?sum(p.vg.map(g=>g.vz*g.m)):p.vz*p.vm;p.vzA=full?p.vgo?p.vz*per.mon-p.vzOff:p.vz*(per.mon-p.vm):Math.round((p.vzS-p.vzOff)*100)/100;p.vzJ=p.vzg===null?p.vzA:p.vzg;p.kmOff=p.vgo?sum(p.vg.map(g=>g.km*g.m)):p.km*p.vm;p.rueck=p.kmOff+p.vr;p.saldo=p.vzJ-p.fo;p.tag=pTag(p,per);p.nt=p.n+p.tag;
     // Jahreswert für die neue Vorauszahlung: Heizverbrauch nach Gradtagen, alles andere nach Tagen hochgerechnet
-    p.umlY=full&&!per.kurz?p.uml:sum(p.lines.filter(l=>l.e.b===p.b).map(l=>l.a/(l.it.md||l.key==="verbr"&&GRP[l.it.art]==="gas"?per.kurz?monSum(l.e.a,l.e.b,GTZ)/1000:l.e.g:l.e.f*per.yr)));});
+    p.umlY=full&&!per.kurz?p.fo:(p.ust?1+USTS/100:1)*sum(p.lines.filter(l=>l.e.b===p.b).map(l=>l.n/(l.it.md||l.key==="verbr"&&GRP[l.it.art]==="gas"?per.kurz?monSum(l.e.a,l.e.b,GTZ)/1000:l.e.g:l.e.f*per.yr)));});
   const uml=res.filter(r=>r.uml),umlTot=sum(uml.map(r=>r.b)),verm=sum(res.filter(r=>!r.uml).map(r=>r.b)),wfl=sum(E.filter(e=>e.wo).map(e=>e.fl))||1,own=E.filter(e=>LMOD.includes(e.m));
-  return{E,P,res,per,all,co,umlTot,verm,wfl,own,umlP:sum(P.map(p=>p.uml)),umlV:sum(own.map(e=>e.uml))+sum(co.map(c=>c.L)),rest:uml.filter(r=>Math.abs(r.rest)>.004),m2:sum(uml.filter(r=>r.wo).map(r=>r.b))/wfl/per.mon};}
+  return{E,P,res,per,all,co,tb,umlTot,verm,wfl,own,umlP:sum(P.map(p=>p.uml)),umlV:sum(own.map(e=>e.uml))+sum(co.map(c=>c.L)),rest:uml.filter(r=>Math.abs(r.rest)>.004),m2:sum(uml.filter(r=>r.wo).map(r=>r.b))/wfl/per.mon};}
 // Zeilen eines Briefs: alles, was diesen Vertrag betrifft
 const detRows=(x,p)=>x.res.filter(r=>r.uml).flatMap(r=>{const L=p.lines.filter(l=>l.r===r);return L.length?L.map(l=>({r,l})):p.wo&&r.wo&&!r.it.fuer&&(r.gw===undefined||r.gw===(p.u.art==="Gewerbe"))?[{r,l:null}]:[];});
-const rSh=r=>r.sh??r.b,gkSum=(x,p)=>sum([...new Set(detRows(x,p).map(q=>q.r))].map(rSh).map(v=>isFinite(v)?v:0));
+const rSh=r=>r.sh??r.b,gkSum=(x,p)=>sum([...new Set(detRows(x,p).map(q=>q.r))].map(r=>rSh(r)*(p.ust?1-usF(r.it,x.tb(r.it)):1)).map(v=>isFinite(v)?v:0));
 const kl=(r,l)=>r.etw&&r.key==="dir"?T("ew_dir"):r.it.md&&r.key==="dir"?T("md_key"):kn(l?l.key:r.key);
 const rowName=(r,l,p)=>itName(r.it)+(l&&p.e.length>1&&l.e.id!==p.id?(r.sub&&r.sub.k?subTxt({sub:{...r.sub,w:""}}):"")+" – "+l.e.n:subTxt(r));
 const ibw=(it,x)=>sum(x.res.filter(r=>r.it===it&&r.wo).map(r=>r.b));
@@ -1628,9 +1658,10 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
      if(c.t==="mea")return `<td>${fm(sum(x.P.map(p=>N(p.u.mea))))}</td>`;return `<td>${eur(ib(c.it,x),2)}</td>`;}).join("")}`;}
   // Verteilung
   tbl("tDist",([T("c_unit"),hu(T("c_tenant"),T("u_name")),hu(T("c_area"),"m²"),hu(T("c_pers"),T("u_count")),hu(T("c_uml"),T("u_eurY")),hu(T("c_vz"),T("u_eurY")),hu(T("c_res"),T("u_res")),hu(T("c_nv"),T("u_eurM"))]),
-    x.P.map(p=>({c:([`<span class="ri">${ic(UIC(p.u.art))}</span>${esc(p.n)}`,(p.tag?`<span>${esc(p.mieter||"–")}<small>${rngK(p.a,p.b)}</small></span>`:esc(p.mieter||"–")),p.wo?f2(p.fl):"–",p.wo?f2(p.pers):"–",eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo).replace('<span class="','<span class="pill '),p.end?"–":eur(vzNeu(p),0)])}))
+    x.P.map(p=>({c:([`<span class="ri">${ic(UIC(p.u.art))}</span>${esc(p.n)}`,(p.tag?`<span>${esc(p.mieter||"–")}<small>${rngK(p.a,p.b)}</small></span>`:esc(p.mieter||"–")),p.wo?f2(p.fl):"–",p.wo?f2(p.pers):"–",p.ust?`<span class="usi">${eur(p.fo,2)}<small>${T("us_inc")}</small></span>`:eur(p.uml,2),eur(p.vzJ,2),sgn(p.saldo).replace('<span class="','<span class="pill '),p.end?"–":eur(vzNeu(p),p.ust?2:0)])}))
     .concat(x.own.map(e=>({cls:"own",c:[`<span class="ri">${ic(UIC(e.u.art))}</span>${esc(e.n)}`,`<span>${esc(T("vt_row",{m:T("vt_"+e.m)}))}${e.f<1?`<small>${rngK(e.a,e.b)}</small>`:""}</span>`,e.wo?f2(e.fl0):"–",e.wo?f2(e.pers0):"–",eur(e.uml,2),"–","–","–"]})))
     .concat(x.co.filter(c=>Math.abs(c.L)>.004).map(c=>({cls:"own",c:[`<span class="ri">${ic(gIco(c.it.g))}</span>${esc(itLab(c.it))}`,esc(T(c.s==="5"&&c.w5?"co_own5":"co_own")),"–","–",eur(c.L,2),"–","–","–"]})))
+    .concat(x.P.some(p=>p.ust)?[{cls:"own",c:[esc(T("us_diff")),"","–","–",eur(sum(x.P.map(p=>p.uml-p.fo)),2),"–","–","–"]}]:[])
     .concat([{cls:"b h",c:([T("sum"),"",f2(sum(x.E.map(p=>p.fl))),f2(sum(x.E.map(p=>p.pers))),eur(x.umlP+x.umlV,2),eur(sum(x.P.map(p=>p.vzJ)),2),sgn(sald),eur(sum(x.P.filter(p=>!p.end).map(vzNeu)),0)])}]));
   kpis("aKpis",[[T("c_gk"),eur(x.umlTot,2),T("k_perYear"),"coins","blue"],[T("k_vz"),eur(sum(x.P.map(p=>p.vzJ)),2),T("k_perYear"),"bld","green"],[T("k_res"),sgn(sald,2),sald>=0?T("k_cred"):T("k_due"),"scale",sald>=0?"green":"red"],[T("k_fl"),fmt(sum(x.E.map(p=>p.fl)))+" m²","","home","purple"],...(x.umlV?[[T("k_own"),eur(x.umlV,2),T("k_ownS"),"user","orange"]]:[])]);
   renderInInfo();updMd(x);
@@ -1638,18 +1669,18 @@ function recalc(){const o=O(),y=Y();if(!y)return;const x=calc(o,y);X=x;
   {const C=inCols(),s1=!!String(o.name||"").trim()&&o.units.length>0,s2=y.items.some(it=>ib(it,x)>0),zz=k=>sum(x.E.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k])));
    const s3=s2&&C.every(c=>c.t==="z"?Math.abs(zz(c.k)-100)<=0.5:c.t==="dir"?ib(c.it,x)>0:true)&&mdItems().every(it=>ib(it,x)>0),D={objekt:s1,kosten:s2,angaben:s3,abr:s1&&s2&&s3,ausw:s1&&s2&&s3};
    document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.classList.toggle("done",!!D[b.dataset.tab]));}
-  renderVt(x);renderEw(x);renderBel();renderMv();renderRc(x);renderAl(x);
+  renderVt(x);renderEw(x);renderBel();renderMv();renderRc(x);renderAl(x);renderUs(x);
   // Einzelabrechnung
   const ds=$("detSel"),cur=ds.value;ds.innerHTML=x.P.map(p=>`<option value="${p.id}">${esc(p.nt)}${p.mieter?" – "+esc(p.mieter):""}</option>`).join("");if(cur&&x.P.some(p=>p.id===cur))ds.value=cur;
   fitDet();const p=x.P.find(q=>q.id===ds.value)||x.P[0];
   $("tDet").innerHTML=p?detHtml(x,p):"";["bPrev","bPdfAll","bPdfOne"].forEach(k=>$(k).disabled=!p);
   dash(x);vorjahr(x);}
-function detHtml(x,p){const rows=detRows(x,p).map(({r,l})=>{
-    return `<tr><td><span class="dnw"><span class="ri">${ic(gIco(r.it.g))}</span><span>${esc(rowName(r,l,p)).replace(/ %/g,"\u00A0%")}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</span></span></td><td>${eur(rSh(r),2)}</td><td>${kl(r,l)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.a,2):"–"}</td></tr>`;}).join("");
-  return `<thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_gk"),T("u_eurY"))}</th><th>${T("c_key")}</th><th>${hu(T("c_ga"),T("u_basis"))}</th><th>${hu(T("c_ant"),T("u_ofunit"))}</th><th>${hu(T("c_betrag"),T("u_eurY"))}</th></tr></thead><tbody>${rows}
+function detHtml(x,p){const nf=r=>p.ust?1-usF(r.it,x.tb(r.it)):1,U=p.ust?T("us_u"):T("u_eurY"),rows=detRows(x,p).map(({r,l})=>{
+    return `<tr><td><span class="dnw"><span class="ri">${ic(gIco(r.it.g))}</span><span>${esc(rowName(r,l,p)).replace(/ %/g,"\u00A0%")}${r.note&&l?`<span class="hu" style="color:var(--mut);font-size:11px">${noteTxt(r)}</span>`:""}</span></span></td><td>${eur(rSh(r)*nf(r),2)}</td><td>${kl(r,l)}</td><td>${l&&l.key!=="dir"?fmtV(l.tot,l.key):"–"}</td><td>${l&&l.key!=="dir"?fmtV(l.bs,l.key):"–"}</td><td>${l?eur(l.n,2):"–"}</td></tr>`;}).join("");
+  return `<thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_gk"),U)}</th><th>${T("c_key")}</th><th>${hu(T("c_ga"),T("u_basis"))}</th><th>${hu(T("c_ant"),T("u_ofunit"))}</th><th>${hu(T("c_betrag"),U)}</th></tr></thead><tbody>${rows}${p.ust?usRows(x,p).map(([t,v,b],i)=>`<tr${b?` class="b${i?"":" h"}"`:""}><td>${t}</td><td>${i?"":eur(gkSum(x,p),2)}</td><td></td><td></td><td></td><td>${eur(v,2)}</td></tr>`).join(""):`
     <tr class="b h"><td>${T("d_sumU")}</td><td>${eur(gkSum(x,p),2)}</td><td></td><td></td><td></td><td>${eur(p.uml,2)}</td></tr>
-    <tr><td>${vzTxt(p,x.per)}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>
-    <tr class="b"><td>${p.saldo>=0?T("cred"):T("due")}</td><td></td><td></td><td></td><td></td><td>${sgn(p.saldo)}</td></tr>${tmTxt(x,p)?`<tr class="dtm"><td colspan="6">${esc(tmTxt(x,p))}</td></tr>`:""}</tbody>`;}
+    <tr><td>${vzTxt(p,x.per)}</td><td></td><td></td><td></td><td></td><td>${eur(p.vzJ,2)}</td></tr>`}
+    <tr class="b"><td>${salTxt(p)}</td><td></td><td></td><td></td><td></td><td>${sgn(p.saldo)}</td></tr>${tmTxt(x,p)?`<tr class="dtm"><td colspan="6">${esc(tmTxt(x,p))}</td></tr>`:""}</tbody>`;}
 function donut(items){const tot=sum(items.map(i=>i.v));if(!tot)return`<p class="note">${T("noCosts")}</p>`;const cx=110,cy=110,R=95,r=55;let a0=-Math.PI/2,g="";
   items.forEach((it,k)=>{if(it.v<=0)return;const a1=a0+2*Math.PI*it.v/tot,L=a1-a0>Math.PI?1:0,pp=(a,rr)=>[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr],e=Math.min(a1,a0+2*Math.PI-1e-4);
     const[x0,y0]=pp(a0,R),[x1,y1]=pp(e,R),[x2,y2]=pp(e,r),[x3,y3]=pp(a0,r);g+=`<path d="M${x0},${y0} A${R},${R} 0 ${L} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${L} 0 ${x3},${y3} Z" fill="${it.c}"><title>${esc(it.n)}: ${eur(it.v)}</title></path>`;a0=a1;});
@@ -1677,14 +1708,14 @@ function dash(x){const U=Object.values(x.res.filter(r=>r.uml).reduce((m,r)=>{(m[
   {const rows=U.slice().sort((a,b)=>b.b-a.b),mx=Math.max(...rows.map(r=>r.b),1);
    $("dB").innerHTML=rows.length?`<div class="hbars">${rows.map(r=>`<div class="hb"><span class="hbl">${esc(itLab(r.it))}</span><span class="ht"><i style="width:max(4px,calc((100% - 150px) * ${(r.b/mx).toFixed(4)}));background:${GC[gk(r)]}"></i><b>${eur(r.b)} – ${pct(r.b/tot*100,1)}</b></span></div>`).join("")}</div>${LEG}`:`<p class="note">${T("noCosts")}</p>`;}
   if(MOB()){const P=x.P,W=360,mx=Math.max(...P.map(p=>Math.max(p.uml,p.vzJ)),1),Xs=v=>(W-4)*v/mx;let y=2,g="";
-    P.forEach(p=>{let xx=0;g+=`<text x="0" y="${y+15}" font-size="${Math.min(14,Math.max(9,400/Math.max(1,p.nt.length))).toFixed(1)}">${esc(p.nt)}</text><text x="${W}" y="${y+15}" font-size="13" text-anchor="end"><tspan font-weight="700">${eur(p.uml)}</tspan> <tspan style="fill:var(--${p.saldo>=0?"pos":"neg"})">${p.saldo>=0?"+":"−"}${eur(Math.abs(p.saldo))}</tspan></text>`;
+    P.forEach(p=>{let xx=0;g+=`<text x="0" y="${y+15}" font-size="${Math.min(14,Math.max(9,400/Math.max(1,p.nt.length))).toFixed(1)}">${esc(p.nt)}</text><text x="${W}" y="${y+15}" font-size="13" text-anchor="end"><tspan font-weight="700">${eur(p.fo)}</tspan> <tspan style="fill:var(--${p.saldo>=0?"pos":"neg"})">${p.saldo>=0?"+":"−"}${eur(Math.abs(p.saldo))}</tspan></text>`;
       G.forEach(gr=>{const v=sum(p.lines.filter(l=>l.it.g===gr.k).map(l=>l.a));if(v>0){const w=Xs(v);g+=`<rect x="${xx}" y="${y+22}" width="${w}" height="12" fill="${gr.c}"/>`;xx+=w;}});
       const vx=Xs(p.vzJ);g+=`<line x1="${vx}" x2="${vx}" y1="${y+19}" y2="${y+37}" stroke="#D64545" stroke-width="2.5"/>`;y+=48;});
     $("dC").innerHTML=`<svg viewBox="0 0 ${W} ${y}" width="100%">${g}</svg><div class="legend">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join("")}<span><i style="background:#D64545;width:3px"></i>${T("c_vz")}</span></div>`;}
   else {const P=x.P,W=820,lw=Math.min(330,Math.max(170,...P.map(p=>p.nt.length*6.4+14))),rh=30,mx=Math.max(...P.map(p=>Math.max(p.uml,p.vzJ)),1),Xs=v=>(W-lw-130)*v/mx;let y=4,g="";
    P.forEach(p=>{let xx=lw;g+=`<text x="${lw-10}" y="${y+19}" font-size="12" text-anchor="end">${esc(p.nt)}</text>`;
      G.forEach(gr=>{const v=sum(p.lines.filter(l=>l.it.g===gr.k).map(l=>l.a));if(v>0){const w=Xs(v);g+=`<rect x="${xx}" y="${y+6}" width="${w}" height="${rh-12}" fill="${gr.c}"><title>${gr.n}: ${eur(v,2)}</title></rect>`;xx+=w;}});
-     const vx=lw+Xs(p.vzJ);g+=`<line x1="${vx}" x2="${vx}" y1="${y+2}" y2="${y+rh-2}" stroke="#D64545" stroke-width="2.5"/><text x="${Math.max(xx,vx)+8}" y="${y+19}" font-size="11.5"><tspan font-weight="700">${eur(p.uml)}</tspan> <tspan style="fill:var(--${p.saldo>=0?"pos":"neg"})">${p.saldo>=0?"+":"−"}${eur(Math.abs(p.saldo))}</tspan></text>`;y+=rh;});
+     const vx=lw+Xs(p.vzJ);g+=`<line x1="${vx}" x2="${vx}" y1="${y+2}" y2="${y+rh-2}" stroke="#D64545" stroke-width="2.5"/><text x="${Math.max(xx,vx)+8}" y="${y+19}" font-size="11.5"><tspan font-weight="700">${eur(p.fo)}</tspan> <tspan style="fill:var(--${p.saldo>=0?"pos":"neg"})">${p.saldo>=0?"+":"−"}${eur(Math.abs(p.saldo))}</tspan></text>`;y+=rh;});
    $("dC").innerHTML=`<svg viewBox="0 0 ${W} ${y+4}" width="100%" style="max-width:${W}px">${g}</svg><div class="legend">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join("")}<span><i style="background:#D64545;width:3px"></i>${T("c_vz")}</span></div>`;}
   {const big=U.slice().sort((a,b)=>b.b-a.b)[0],wo=x.P.filter(p=>p.wo),gr=G.slice().sort((a,b)=>b.v-a.v)[0],sald=sum(x.P.map(p=>p.saldo));
    kpis("dD",[[T("k_umlTot"),eur(x.umlTot),eur(x.umlTot/x.per.mon,2)+" "+T("perM"),"coins","teal"],[T("k_m2w"),eur(x.m2,2)+" "+T("perM"),eur(x.m2*x.per.mon,2)+" "+T("perY"),"home","blue"],
@@ -1702,10 +1733,10 @@ function vorjahr(x){const o=O(),pj=String(N(o.curYear)-1),py=o.years[pj];
 
 // ---------- Druck ----------
 const heroSub=(p,V)=>V?"Nebenkosten und offene Mietzahlungen verrechnet":p.saldo>=0?"Wird Ihnen erstattet":"Bitte innerhalb von 30 Tagen überweisen";
-const infoRows=(p,dt,y)=>[["Datum",dt],["Abrechnungsjahr",yLab(O())],...(p.a!==X.per.a||p.end?[["Mietzeit",rng(p.a,p.b)]]:[]),["Einheit",p.e[0].n],...(p.e.length>1?[["Dazu",[...new Set(p.e.slice(1).map(q=>q.n))].join(", ")]]:[]),...(isGarU(p.u)?[]:[[p.u.art==="Wohnung"?"Wohnfläche":"Fläche",f2(p.fl)+" m²"]]),...(p.u.art==="Wohnung"?[["Personen",f2(p.pers)]]:[])];
+const infoRows=(p,dt,y)=>[["Datum",dt],...usInfo(O(),p),["Abrechnungsjahr",yLab(O())],...(p.a!==X.per.a||p.end?[["Mietzeit",rng(p.a,p.b)]]:[]),["Einheit",p.e[0].n],...(p.e.length>1?[["Dazu",[...new Set(p.e.slice(1).map(q=>q.n))].join(", ")]]:[]),...(isGarU(p.u)?[]:[[p.u.art==="Wohnung"?"Wohnfläche":"Fläche",f2(p.fl)+" m²"]]),...(p.u.art==="Wohnung"?[["Personen",f2(p.pers)]]:[])];
 const kmL=p=>isGarU(p.u)?"Miete":p.e.some(q=>!q.wo&&N(q.km))?"Kaltmiete mit Stellplatz":"Kaltmiete",wmL=p=>isGarU(p.u)?"Gesamt – Ihr Überweisungsbetrag":"Warmmiete – Ihr Überweisungsbetrag";
 const retLine=o=>[o.vermieter,o.vermAdr].map(v=>(v||"").trim()).filter(Boolean).join(" · ");
-const closeTxt=(o,p,V,m)=>((V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank.replace(/ /g,"\u00A0"):"")+"."))+(p.end?"":m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${eur(m.nv,0)} (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer ${kmL(p)}.`)).trim();
+const closeTxt=(o,p,V,m)=>((V?"":(p.saldo>=0?"Das Guthaben wird Ihnen erstattet.":"Bitte überweisen Sie den Betrag innerhalb von 30 Tagen"+(o.bank?" auf folgendes Konto: "+o.bank.replace(/ /g,"\u00A0"):"")+"."))+(p.end?"":m.ok?" Ab dem nächsten Monat ändert sich Ihre monatliche Zahlung wie folgt:":` Ihre monatliche Vorauszahlung beträgt ab dem nächsten Monat ${eur(m.nv,p.ust?2:0)}${p.ust?` einschließlich ${USTS} % Umsatzsteuer`:""} (bisher ${eur(p.vz,2)}). Bitte überweisen Sie ab dann diesen Betrag zuzüglich Ihrer ${kmL(p)}.`)).trim();
 // Brief nach DIN 5008 (Form B, Fensterkuvert): Briefkopf mit Logo, Anschrift, Infoblock, Ergebnis vorn, Fußzeile
 function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toLocaleDateString("de-DE"),ret=retLine(o);
   const foot=[ret,o.bank?"Bankverbindung: "+o.bank:""].filter(Boolean).map(esc).join("<br>");
@@ -1719,14 +1750,14 @@ function buildPages(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().
     <h3 class="lt-s">Kostenaufstellung</h3><table class="fix lt-tb">${detHtml(x,p)}</table>
     ${V?`<h3 class="lt-s">Offene Mietzahlungen und Verrechnung</h3><table class="lt-tb lt-2"><tbody>${V.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}<tr class="b h"><td>${V.last[0]}</td><td>${V.last[1]}</td></tr></tbody></table>${V.note?`<p class="lt-note">${esc(V.note)}</p>`:""}<p class="lt-p"><b>${V.sent}</b></p>`:""}
     <p class="lt-p">${esc(closeTxt(o,p,V,m))}</p>
-    ${m.ok?`<table class="lt-tb lt-2 lt-3"><thead><tr><th></th><th>bisher</th><th>ab nächstem Monat</th></tr></thead><tbody><tr><td>${kmL(p)}</td><td>${eur(m.km,2)}</td><td>${eur(m.km,2)}</td></tr><tr><td>Nebenkostenvorauszahlung</td><td>${eur(p.vz,2)}</td><td>${eur(m.nv,2)}</td></tr><tr class="b h"><td>${wmL(p)}</td><td>${eur(m.alt,2)}</td><td>${eur(m.neu,2)}</td></tr></tbody></table>
-    <p class="lt-p">Bitte überweisen Sie ab dem nächsten Monat monatlich <b>${eur(m.neu,2)}</b> (${kmL(p)} ${eur(m.km,2)} + Nebenkostenvorauszahlung ${eur(m.nv,2)}).</p>`:""}
+    ${m.ok?`<table class="lt-tb lt-2 lt-3"><thead><tr><th></th><th>bisher</th><th>ab nächstem Monat</th></tr></thead><tbody>${mRows(p,m).map(r=>`<tr><td>${r[0]}</td><td>${eur(r[1],2)}</td><td>${eur(r[2],2)}</td></tr>`).join("")}<tr class="b h"><td>${wmL(p)}</td><td>${eur(m.alt,2)}</td><td>${eur(m.neu,2)}</td></tr></tbody></table>
+    <p class="lt-p">${uwTxt(p,m,v=>v===m.neu?`<b>${eur(v,2)}</b>`:eur(v,2))}</p>`:""}
     ${(G=>G.length?`<h3 class="lt-s">${AL_H}</h3><table class="lt-tb lt-2 lt-al"><thead><tr>${alK().map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${G.map(g=>g.L.map(r=>`<tr><td>${esc(itLab(r.it))}</td><td>${eur(r.g,2)}</td><td>${eur(r.a,2)}</td></tr>`).join("")+`<tr class="b h"><td>${g.n}</td><td>${eur(sum(g.L.map(r=>r.g)),2)}</td><td>${eur(sum(g.L.map(r=>r.a)),2)}</td></tr>`).join("")}</tbody></table><p class="lt-note">${alN()}</p>`:"")(alGrp(x,p))}
     <p class="lt-p">${belTxt(p)}</p>
     <p class="lt-p lt-gr">Mit freundlichen Grüßen<br><br>${esc(o.vermieter||"")}</p>
     <div class="lt-f">${foot}</div></div>`;}).join("");}
 // neue Vorauszahlung: Monatsanteil immer auf den nächsten vollen 10-€-Betrag aufrunden (122 € → 130 €)
-const vzNeu=p=>Math.ceil(Math.round(p.umlY/12*100)/100/10)*10;
+const vzNeu=p=>{const f=p.ust&&p.ub!=="b"?1+USTS/100:1;return c2(Math.ceil(Math.round(p.umlY/12/f*100)/100/10)*10*f);};
 const mieteNeu=p=>{const km=p.km,nv=vzNeu(p);return{km,nv,alt:km+p.vz,neu:km+nv,ok:km>0&&!p.end};};
 const verzInfo=(o,p,E)=>{if(!p.verz||!(p.rueck>0||p.vzOff>0))return null;const S=v=>(v>=0?"+":"−")+fmt(Math.abs(v),2)+" €",tot=p.saldo-p.rueck;
   const rows=[[`Nebenkostenabrechnung – ${p.saldo>=0?"Guthaben":"Nachzahlung"}`,S(p.saldo)]];
@@ -1772,15 +1803,16 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
     doc.setFont("helvetica","bold");doc.setFontSize(18-2*k1);doc.setTextColor(...FG);doc.text(e2(Math.abs(tot)),R-6,hy+hh*.64,{align:"right"});
     // Kostenaufstellung
     const sy=hy+hh+9*gp;doc.setFontSize(10.5-.8*k);doc.setTextColor(...NAV);doc.text("Kostenaufstellung",L,sy);
-    const body=detRows(x,p).map(({r,l})=>{const dr=l&&l.key==="dir";return[t(rowName(r,l,p)),e2(rSh(r)),kl(r,l),l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.a):"–"];});
+    const body=detRows(x,p).map(({r,l})=>{const dr=l&&l.key==="dir";return[t(rowName(r,l,p)),e2(rSh(r)*(p.ust?1-usF(r.it,x.tb(r.it)):1)),kl(r,l),l&&!dr?fmtV(l.tot,l.key):"–",l&&!dr?fmtV(l.bs,l.key):"–",l?e2(l.n):"–"];});
     const SR=(txt,val,st)=>[{content:txt,colSpan:5,styles:{...st,fontStyle:"bold",halign:"left"}},{content:val,styles:{...st,fontStyle:"bold"}}];
-    {const b=TOP({fontStyle:"bold"});body.push([{content:"Summe umlagefähige Kosten",styles:{...b,halign:"left"}},{content:e2(gkSum(x,p)),styles:b},{content:"",colSpan:3,styles:b},{content:e2(p.uml),styles:b}]);}
-    body.push([{content:t(vzTxt(p,x.per)),colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);
-    body.push(SR(p.saldo>=0?"Guthaben":"Nachzahlung",(p.saldo>=0?"+":"-")+e2(Math.abs(p.saldo)),{lineColor:NAV,lineWidth:{top:0.35,bottom:0.35}}));
-    doc.autoTable({startY:sy+3,head:[["Kostenart","Gesamtkosten\n"+T("u_eurY"),"Verteilerschlüssel","Gesamt-Anteile\nBasis","Anteil\nder Einheit","Betrag\n"+T("u_eurY")]],body,theme:"plain",
+    if(p.ust)usRows(x,p).forEach(([a,v,f],i)=>{const b=f?TOP({fontStyle:"bold"}):{};body.push(i?[{content:t(a),colSpan:5,styles:{...b,halign:"left"}},{content:e2(v),styles:b}]:[{content:t(a),styles:{...b,halign:"left"}},{content:e2(gkSum(x,p)),styles:b},{content:"",colSpan:3,styles:b},{content:e2(v),styles:b}]);});
+    else{const b=TOP({fontStyle:"bold"});body.push([{content:"Summe umlagefähige Kosten",styles:{...b,halign:"left"}},{content:e2(gkSum(x,p)),styles:b},{content:"",colSpan:3,styles:b},{content:e2(p.uml),styles:b}]);
+    body.push([{content:t(vzTxt(p,x.per)),colSpan:5,styles:{halign:"left"}},e2(p.vzJ)]);}
+    body.push(SR(t(salTxt(p)),(p.saldo>=0?"+":"-")+e2(Math.abs(p.saldo)),{lineColor:NAV,lineWidth:{top:0.35,bottom:0.35}}));
+    doc.autoTable({startY:sy+3,head:[["Kostenart","Gesamtkosten\n"+T(p.ust?"us_u":"u_eurY"),"Verteilerschlüssel","Gesamt-Anteile\nBasis","Anteil\nder Einheit","Betrag\n"+T(p.ust?"us_u":"u_eurY")]],body,theme:"plain",
       headStyles:{...HSk,halign:"center"},styles:{...BSk,halign:"center"},columnStyles:{0:{halign:"left",cellWidth:52}},margin:MG});
     let yy=doc.lastAutoTable.finalY+Math.max(4.5,8*gp);doc.setFont("helvetica","normal");doc.setFontSize(bf);
-    const m=mieteNeu(p),lines=doc.splitTextToSize(t(closeTxt(o,p,V,m)),W),pl=m.ok?doc.splitTextToSize(t(`Bitte überweisen Sie ab dem nächsten Monat monatlich ${e2(m.neu)} (${kmL(p)} ${e2(m.km)} + Nebenkostenvorauszahlung ${e2(m.nv)}).`),W):[],nf=8.5-.8*k;
+    const m=mieteNeu(p),lines=doc.splitTextToSize(t(closeTxt(o,p,V,m)),W),pl=m.ok?doc.splitTextToSize(t(uwTxt(p,m,e2)),W):[],nf=8.5-.8*k;
     // Seite bis unten nutzen: Text läuft Zeile für Zeile weiter, nur kleine Tabellen (mit Überschrift) und der Gruß bleiben zusammen
     const flow=(ls,h)=>{ls.forEach(l=>{yy=need(yy,h);doc.text(l,L,yy);yy+=h;});};
     {const tm=tmTxt(x,p);if(tm){doc.setFontSize(nf);doc.setTextColor(...GRY);flow(doc.splitTextToSize(t(tm),W),nf*.447);yy+=3*gp;doc.setFontSize(bf);doc.setTextColor(...INK);}}
@@ -1791,9 +1823,9 @@ function makePdf(ids){const o=O(),x=X,y=o.curYear,dt=o.printDate||new Date().toL
       if(V.note){doc.setFontSize(nf);doc.setTextColor(...GRY);flow(doc.splitTextToSize(t(V.note),W),nf*.447);yy+=2;doc.setTextColor(...INK);}
       doc.setFont("helvetica","bold");doc.setFontSize(bf);flow(doc.splitTextToSize(t(V.sent),W),lh);yy+=3*gp;doc.setFont("helvetica","normal");}
     // der Satz „… wie folgt:“ bleibt bei seiner Tabelle
-    doc.setFontSize(bf);doc.setTextColor(...INK);if(m.ok&&lines.length){flow(lines.slice(0,-1),lh);yy=need(yy,lh+1+4*rowH+2);flow(lines.slice(-1),lh);}else flow(lines,lh);
-    if(m.ok){yy=need(yy,1+4*rowH+2);doc.autoTable({startY:yy+1,head:[["","bisher","ab nächstem Monat"]],
-        body:[[kmL(p),e2(m.km),e2(m.km)],["Nebenkostenvorauszahlung",e2(p.vz),e2(m.nv)],[{content:wmL(p),styles:TOP({fontStyle:"bold"})},{content:e2(m.alt),styles:TOP({fontStyle:"bold"})},{content:e2(m.neu),styles:TOP({fontStyle:"bold"})}]],theme:"plain",pageBreak:"avoid",
+    doc.setFontSize(bf);doc.setTextColor(...INK);if(m.ok&&lines.length){flow(lines.slice(0,-1),lh);yy=need(yy,lh+1+(p.ust?5:4)*rowH+2);flow(lines.slice(-1),lh);}else flow(lines,lh);
+    if(m.ok){yy=need(yy,1+(p.ust?5:4)*rowH+2);doc.autoTable({startY:yy+1,head:[["","bisher","ab nächstem Monat"]],
+        body:[...mRows(p,m).map(r=>[t(r[0]),e2(r[1]),e2(r[2])]),[{content:wmL(p),styles:TOP({fontStyle:"bold"})},{content:e2(m.alt),styles:TOP({fontStyle:"bold"})},{content:e2(m.neu),styles:TOP({fontStyle:"bold"})}]],theme:"plain",pageBreak:"avoid",
         headStyles:{...HSk,halign:"right"},styles:{...BSk,fontSize:bf,halign:"right"},columnStyles:{0:{halign:"left",cellWidth:90}},margin:MG});
       yy=doc.lastAutoTable.finalY+Math.max(4,7*gp);doc.setFont("helvetica","normal");doc.setFontSize(bf);doc.setTextColor(...INK);
       flow(pl,lh);}
@@ -1893,10 +1925,10 @@ $("bRen").onclick=()=>{const n=prompt(T("q_ren"),O().name);if(!n)return;O().name
 $("bDel").onclick=()=>{if(Object.keys(DB.objs).length<2){alert(T("e_lastObj"));return;}if(!confirm(T("q_delObj",{n:O().name})))return;delete DB.objs[DB.cur];DB.cur=Object.keys(DB.objs)[0];save();load();};
 $("bYear").onclick=()=>{const o=O(),ys=Object.keys(o.years).map(Number),def=ys.length?Math.max(...ys)+1:YNOW-1;const y=prompt(T("q_year"),def);if(!y||!/^\d{4}$/.test(y))return;
   if(o.years[y]){alert(T("e_yearEx"));return;}const src=o.years[String(Math.max(...ys.filter(v=>v<+y),0))]||o.years[o.curYear];
-  o.years[y]={items:src?src.items.map(it=>({...it,id:uid(),...(it.mt!==undefined?{mt:undefined}:{}),...(it.al!==undefined?{al:undefined}:{}),...(it.co?{co:{s:it.co.s||"",...(it.co.off?{off:1}:{}),...(it.co.ab?{ab:it.co.ab}:{})},coR:undefined}:{})})):[],groups:src&&src.groups?src.groups.map(g=>({...g})):undefined,u:{}};
+  o.years[y]={items:src?src.items.map(it=>({...it,id:uid(),...(it.mt!==undefined?{mt:undefined}:{}),...(it.al!==undefined?{al:undefined}:{}),...(it.ub!==undefined?{ub:undefined}:{}),...(it.co?{co:{s:it.co.s||"",...(it.co.off?{off:1}:{}),...(it.co.ab?{ab:it.co.ab}:{})},coR:undefined}:{})})):[],groups:src&&src.groups?src.groups.map(g=>({...g})):undefined,u:{}};
   const d0={},map={};if(src)src.items.forEach((it,k)=>map[it.id]=o.years[y].items[k].id);
   o.units.forEach(u=>{const d=src&&src.u[u.id],l=src&&segsOf(o,src,u).pop(),nx=l&&!l.base;if(d&&d.zw){const q=JSON.parse(JSON.stringify(d));mwMerge(q,q.mw||[]);d0[u.id]=q.dz;}
-    o.years[y].u[u.id]={vt:nx?l.vt:vtOf(u,src),pers:nx?l.pers:d?d.pers:u.pers,vz:nx?l.vz:d?d.vz:u.vz,mieter:l?l.mieter??"":u.mieter??"",km:l?l.km??"":u.km??"",zm:{},zs:d?{...d.zs}:{},dz:d&&(d0[u.id]||d.dz)?Object.fromEntries(Object.entries(d0[u.id]||d.dz).map(([k,v])=>[map[k]||k,v])):{}};});
+    o.years[y].u[u.id]={...(l&&l.d.ust?{ust:1,...(l.d.ub?{ub:l.d.ub}:{})}:{}),vt:nx?l.vt:vtOf(u,src),pers:nx?l.pers:d?d.pers:u.pers,vz:nx?l.vz:d?d.vz:u.vz,mieter:l?l.mieter??"":u.mieter??"",km:l?l.km??"":u.km??"",zm:{},zs:d?{...d.zs}:{},dz:d&&(d0[u.id]||d.dz)?Object.fromEntries(Object.entries(d0[u.id]||d.dz).map(([k,v])=>[map[k]||k,v])):{}};});
   mvYear(o,y);o.curYear=String(y);save();load();alert(T("i_yearNew",{y}));};
 $("bYearDel").onclick=()=>{const o=O();if(Object.keys(o.years).length<2){alert(T("e_lastYear"));return;}if(!confirm(T("q_delYear",{y:o.curYear})))return;delete o.years[o.curYear];o.curYear=Object.keys(o.years).sort().pop();save();load();};
 function copyBank(b){const v=String(O().bank||"").trim();if(!v)return;const ok=()=>{b.innerHTML=ic("check");b.title=T("copied");setTimeout(()=>{b.innerHTML=ic("copy");b.title=T("copy");},1500);};
@@ -2255,6 +2287,7 @@ function mvParse(text,fn){
   const km=geld(gar?/miete?\b|mietzins|mietpreis|garage|stellplatz/:/grundmiete|kalt-?miete|miete (ohne|ausschl\S*|exkl\S*) .{0,20}(betriebs|neben)kosten|monatliche (netto)?miete|mietzins|mietpreis/,new RegExp(nb.source+"|gesamtmiete|brutto"));if(km)R.km=km;
   let bk=geld(/(betriebs|neben)kosten-?\s?(voraus|vorschuss|abschlag|akonto)|(voraus|vorschuss|abschlag)\S* .{0,45}(betriebs|neben)kosten|(betriebs|neben)kosten.{0,70}(voraus|vorschuss|abschlag)/,new RegExp(nb.source+"|^\\W*heiz|heiz- und"));if(!bk){const i=F.findIndex((f,i)=>/vorauszahlung in hohe von/.test(f)&&!F.slice(Math.max(0,i-2),i+1).some(s=>/heiz/.test(s)));if(i>=0)bk=mvEur(L[i])[0]||(/^\W*[\d.,-]+\s*(€|euro?)\W*$/i.test(L[i-1]||"")?mvEur(L[i-1])[0]:0)||0;}
   const pa=geld(/(betriebs|neben)kosten-?\s?pauschale/,nb);if(!bk&&!pa)bk=geld(/^\W*(betriebs|neben)kosten\b/,nb);const hv=geld(HZ,nb);if(bk||hv)R.vz=c2(N(bk)+(hv&&hv!==bk?hv:0));else if(pa)R.pa=pa;
+  if(R.art==="Gewerbe"&&/(zzgl|zuzuglich|nebst|plus)[^§]{0,70}(umsatzsteuer|mehrwertsteuer|mwst|\bust\b)/.test(all.replace(/\n/g," ")))R.ust=1;
   if(F.some((f,i)=>/selbstzahler/.test(f)&&/heiz/.test([F[i-1],f,F[i+1]].join(" "))))R.gas=1;
   if(!gar){const g=geld(/garage|stellplatz/,/kaution|%/);if(g)R.gar=g;}
   // Beginn
@@ -2283,7 +2316,7 @@ function mvTake(r,oid,uid0){const f=r.f,src=Object.values(DB.objs).find(o=>(o.mv
   [["strasse",f.str],["ort",f.ort],["vermieter",f.verm],["vermAdr",f.vermAdr],["bank",f.iban&&"IBAN "+f.iban]].forEach(([k,v])=>{if(v&&!String(o[k]||"").trim())o[k]=v;});
   if(f.str&&(!String(o.name||"").trim()||Object.values(I18N).some(l=>l.newObj===o.name)))o.name=f.str;
   let u=o.units.find(x=>x.id===uid0);const neu=!u;if(neu){u={id:uid(),art:f.art||"Wohnung",n:"",mieter:"",fl:"",pers:"",km:"",vz:"",vt:"own"};o.units.push(u);}
-  const pl=mvPlan(f,o,neu?null:u),W={mieter:f.mieter||"",km:f.km??"",vz:f.vz??"",pers:g?"":f.pers??""},vt=f.pa&&!has(f.vz)?"pausch":"own",kk=["mieter","km","vz","pers"],D=k=>{const y=o.years[k];y.u=y.u||{};return y.u[u.id]=y.u[u.id]||{zm:{},zs:{}};};
+  const pl=mvPlan(f,o,neu?null:u),W={mieter:f.mieter||"",km:f.km??"",vz:f.vz??"",pers:g?"":f.pers??"",...(f.ust&&f.art!=="Wohnung"?{ust:1}:{ust:undefined})},vt=f.pa&&!has(f.vz)?"pausch":"own",kk=["mieter","km","vz","pers"],D=k=>{const y=o.years[k];y.u=y.u||{};return y.u[u.id]=y.u[u.id]||{zm:{},zs:{}};};
   if(f.n)u.n=f.n;else if(!u.n&&g)u.n=mvGn(o,f.art);if(has(f.fl)&&!g)u.fl=f.fl;if(neu)u.art=f.art||"Wohnung";
   // bisherige Angaben in jedem Jahr festhalten, bevor die Einheit den neuen Mieter bekommt
   if(!neu)Object.keys(o.years).forEach(k=>{const d=D(k);kk.forEach(q=>{if(d[q]===undefined&&u[q]!==undefined)d[q]=u[q];});if(d.vt===undefined&&u.vt!==undefined)d.vt=u.vt;});
@@ -2299,7 +2332,7 @@ function mvTake(r,oid,uid0){const f=r.f,src=Object.values(DB.objs).find(o=>(o.mv
   DB.cur=oid;return pl;}
 
 // Neues Abrechnungsjahr: schon hochgeladene Verträge mit Beginn in diesem Jahr gleich eintragen
-function mvYear(o,k){const y=o.years[k],P=perOf(o,y);(o.mv||[]).filter(r=>r.done&&r.f.ab).sort((a,b)=>a.f.ab<b.f.ab?-1:1).forEach(r=>{const f=r.f,ab=dn(f.ab),u=o.units.find(u=>u.id===r.u);if(!u||ab===null||ab<P.a||ab>=P.b)return;const d=y.u[u.id]=y.u[u.id]||{zm:{},zs:{}},g=isGarU(u),W={mieter:f.mieter||"",km:f.km??"",vz:f.vz??"",pers:g?"":f.pers??"",vt:f.pa&&!has(f.vz)?"pausch":"own"};
+function mvYear(o,k){const y=o.years[k],P=perOf(o,y);(o.mv||[]).filter(r=>r.done&&r.f.ab).sort((a,b)=>a.f.ab<b.f.ab?-1:1).forEach(r=>{const f=r.f,ab=dn(f.ab),u=o.units.find(u=>u.id===r.u);if(!u||ab===null||ab<P.a||ab>=P.b)return;const d=y.u[u.id]=y.u[u.id]||{zm:{},zs:{}},g=isGarU(u),W={mieter:f.mieter||"",km:f.km??"",vz:f.vz??"",pers:g?"":f.pers??"",...(f.ust&&u.art!=="Wohnung"?{ust:1}:{ust:undefined}),vt:f.pa&&!has(f.vz)?"pausch":"own"};
   if(mvSame(d.mieter,f.mieter)||(d.mw||[]).some(s=>s.ab===f.ab))return;if(ab===P.a)Object.assign(d,W);else(d.mw=d.mw||[]).push({id:uid(),ab:f.ab,...W});});}
 const BL={pdf:null,ocr:null,busy:[],q:Promise.resolve(),dlg:null,run:0};
 async function belPdf(blob){if(!BL.pdf)BL.pdf=import(LIBU("pdf.min.mjs")).then(m=>{m.GlobalWorkerOptions.workerSrc=LIBU("pdf.worker.min.mjs");return m;}).catch(e=>{BL.pdf=null;throw e;});
@@ -2759,7 +2792,7 @@ function rcBuild(x){const o=O(),y=Y(),A=o.rc||{},Q=[],H=[],U=y.items.filter(it=>
     if((M.length||V.length)&&q("f","rc_q_f")==="n")add("y","rc_a_f");}
   // Angaben
   const zz=ZS.filter(([k])=>activeZ(k)&&(s=>s>0&&Math.abs(s-100)>.5)(sum(x.E.filter(p=>p.wo&&!(k==="gas"&&p.zs[k])).map(p=>N(p.zm[k]))))).map(([k])=>T("z_"+k));if(zz.length)add("y","rc_a_sum",{n:zz.join(", ")},"t:angaben");
-  if(x.rest.length)add("r","rc_a_rest",{},"t:kosten");if(!String(o.vermieter||"").trim()||!String(o.vermAdr||"").trim())add("y","rc_a_abs",{},"t:objekt");
+  usRc(x,q,add);if(x.rest.length)add("r","rc_a_rest",{},"t:kosten");if(!String(o.vermieter||"").trim()||!String(o.vermAdr||"").trim())add("y","rc_a_abs",{},"t:objekt");
   const mi=x.P.filter(p=>!String(p.mieter||"").trim());if(mi.length)add("y","rc_a_mi",{n:mi.map(p=>esc(p.nt)).join(", ")},"t:objekt");
   return{Q,H,F:fw};}
 let RCO=false;
@@ -2906,7 +2939,7 @@ function mvForm(){const D=MV.dlg,f=D.f,o=DB.objs[D.o],g=isGarU(f),esS=(v,t,s)=>`
     <h3>${T("c_unit")}</h3><div class="bd-g"><label><span>${T("c_unit")}</span><select data-mv="u">${D.r.done?"":esS("",T("mv_newu"),!D.u)}${(o?o.units:[]).filter(u=>!D.r.done||u.id===D.u).map(u=>esS(u.id,uName(u)+(mOf(u,o.years[o.curYear])?" – "+mOf(u,o.years[o.curYear]):""),u.id===D.u)).join("")}</select></label>
       <label><span>${T("c_art")}</span><select data-mv="art">${["Wohnung","Gewerbe","Garage","Stellplatz","TG"].map(a=>esS(a,T("a_"+a),a===f.art)).join("")}</select></label><label class="${ms.has("n")?"ms":""}"><span>${T("u_pos")}</span><select data-mv="n">${esS("",T("choose"),!f.n)}${lg.map(p=>esS(p,p,p===f.n)).join("")}</select><small>${ms.has("n")?T("mv_miss"):""}</small></label></div>
     <h3>${T("mv_h3")}</h3><div class="bd-g">${inp("mieter","c_tenant",{w:1})}${g?"":inp("fl","mv_fl",{t:"number"})+inp("pers","mv_pers",{t:"number",h:f.pq?T("mv_pq"):""})}${inp("km","mv_km",{t:"number"})}${g?"":inp("vz","mv_vz",{t:"number"})}${inp("ab","mv_ab",{t:"date"})}</div>
-    ${g?"":`<label class="uchk"><input type="checkbox" data-mv="gas"${f.gas?" checked":""}>${T("mv_gas")}</label>`}`;mvInfo();}
+    ${g?"":`${f.art==="Gewerbe"?`<label class="uchk"><input type="checkbox" data-mv="ust"${f.ust?" checked":""}>${T("mv_ust")}</label>`:""}<label class="uchk"><input type="checkbox" data-mv="gas"${f.gas?" checked":""}>${T("mv_gas")}</label>`}`;mvInfo();}
 function mvInfo(){const D=MV.dlg,f=D.f,o=DB.objs[D.o],u=o&&o.units.find(x=>x.id===D.u),H=[],P=[],p=(w,t)=>`<p class="bh${w===2?" ok":w?" warn":""}">${ic(w===2?"check":w?"alert":"info")}<span>${t}</span></p>`,ms=mvMiss(f).filter(k=>k!=="str"||!o||!String(o.strasse||"").trim());
   if(D.r.no)H.push(p(1,T("mv_no")));H.push(ms.length?p(1,T("mv_m",{n:ms.map(k=>T({str:"f_str",mieter:"c_tenant",n:"u_pos",fl:"mv_fl",pers:"mv_pers",km:"mv_km",vz:"mv_vz",ab:"mv_ab"}[k])).join(", ")})):p(2,T("mv_all")));if(D.r.ocr)H.push(p(0,T("mv_ocr")));
   if(!D.r.done){const q=mvPlan(f,o,u),d=q.ab!=null?dDe(q.ab):"",e=q.ab!=null?dDe(q.ab-1):"",A=esc(q.alt||""),N1=esc(f.mieter||"–");if(q.k==="wechsel")P.push(p(0,T("mv_p_w",{a:A,e,n:N1,d})));else if(q.k==="leer")P.push(p(1,T("mv_p_l",{d})));else if(q.k==="later")P.push(p(1,T("mv_p_s",{d,y:esc(o.curYear)})));else if(q.k==="ersetzt")P.push(p(1,T("mv_p_e",{a:A,n:N1})));}
@@ -2925,6 +2958,28 @@ $("mvIn").onchange=e=>{mvAdd([...e.target.files]);e.target.value="";};$("mvDlg")
 document.addEventListener("dragover",e=>{const on=e.dataTransfer&&[...e.dataTransfer.types].includes("Files")&&!!e.target.closest&&!!e.target.closest("#tab-objekt");if(on)e.dataTransfer.dropEffect="copy";$("mvPan").classList.toggle("over",!!on);});
 document.addEventListener("drop",e=>{$("mvPan").classList.remove("over");if(e.target.closest&&e.target.closest("#tab-objekt")&&e.dataTransfer&&e.dataTransfer.files.length)mvAdd([...e.dataTransfer.files]);});
 document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches("#lUnits input[type=text]"))fitLU();});
+// v51: Umsatzsteuer, Eingabe unter „Angaben je Einheit“
+const usC=x=>x.E.some(e=>e.u.art==="Gewerbe"&&e.m==="own")?x.E.filter(e=>e.m==="own"&&e.cid===e.id&&e.h===e.u&&e.u.art!=="Wohnung"):[];
+const usP=(x,id)=>x.P.find(p=>p.id===id),usL=(x,p)=>p&&p.ust?T("us_calc",{k:eur(usN(p.km),2),v:eur(usN(p.vz),2),s:eur(p.km+p.vz,2)}):"";
+const usI=x=>[...new Map(x.P.filter(p=>p.ust).flatMap(p=>p.lines).map(l=>[l.it.id,l.it])).values()];
+function renderUs(x){const e=$("usBox");if(!e)return;const C=usC(x),o=O();if(!C.length){e.innerHTML="";return;}
+  const A=document.activeElement,upd=()=>{C.forEach(c=>{const q=$("usl-"+c.id);if(q)q.textContent=usL(x,usP(x,c.id));});let s=0;usI(x).forEach(it=>{const b=ib(it,x)+sum(x.co.filter(c=>c.it===it).map(()=>0)),v=b*usF(it,x.tb(it)),i=e.querySelector(`[data-usb="${it.id}"]`);s+=v;if(i)i.placeholder=fmt(x.tb(it)*usR(it)/(100+usR(it)),2);});const q=$("usSum");if(q)q.textContent=eur(s,2);};
+  if(A&&e.contains(A)&&A.matches("input:not([type=checkbox])")){upd();return;}
+  const on=C.some(ustOn),I=usI(x);
+  e.innerHTML=`<div class="panel" id="usPan"><div class="ph"><span class="pi">${ic("shop")}</span><div class="pt"><h2>${T("us_h")}</h2><div class="ps">${T("us_ps")}</div></div></div>
+    ${C.map(c=>{const t=ustOn(c),n=esc(c.n+(c.mieter?" – "+c.mieter:""))+(c.a>x.per.a||c.b<x.per.b?` <small>${rngK(c.a,c.b)}</small>`:"");return`<div class="usc"><label class="uchk"><input type="checkbox" data-us="ust" data-id="${c.id}"${t?" checked":""}><span>${n}</span></label>${t?`<div class="usg"><label><span>${T("us_ein")}</span><select data-us="ub" data-id="${c.id}"><option value="">${T("us_n")}</option><option value="b"${c.sd.ub==="b"?" selected":""}>${T("us_b")}</option></select></label><label><span>${T("us_rnr")}</span><input type="text" data-us="rnr" data-id="${c.id}" value="${esc(c.sd.rnr||"")}" placeholder="${esc(usNr(o,{...usP(x,c.id),rnr:""}))}"></label></div><p class="subs" id="usl-${c.id}"></p>`:""}</div>`;}).join("")}
+    ${on?`<div class="usg us1"><label><span>${T("us_st")}</span><input type="text" data-us="stnr" value="${esc(o.stnr||"")}"></label></div>
+    <h3>${T("us_h3")}</h3><table id="tUs"><thead><tr><th>${T("c_cost")}</th><th>${hu(T("c_costs"),T("u_eurY"))}</th><th>${hu(T("us_r"),"%")}</th><th>${hu(T("us_v"),T("u_eurY"))}</th></tr></thead><tbody>${I.map(it=>`<tr><td>${esc(itLab(it))}</td><td>${eur(x.tb(it),2)}</td><td><select data-usr="${it.id}" aria-label="${esc(T("us_r"))} ${esc(itLab(it))}">${[19,7,0].map(r=>`<option value="${r}"${usR(it)===r?" selected":""}>${r} %</option>`).join("")}</select></td><td><input type="number" data-usb="${it.id}" value="${it.ub??""}" step="any" min="0" aria-label="${esc(T("us_v"))} ${esc(itLab(it))}"></td></tr>`).join("")}<tr class="b h"><td>${T("sum")}</td><td>${eur(sum(I.map(it=>x.tb(it))),2)}</td><td></td><td id="usSum"></td></tr></tbody></table><p class="note info">${T("us_note")}</p>`:""}</div>`;upd();}
+document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{},y=Y();if(!d.us&&!d.usr&&!d.usb)return;const key=d.us?`[data-us="${d.us}"]${d.id?`[data-id="${d.id}"]`:""}`:`[data-usr="${d.usr}"]`;
+  if(d.us==="stnr"){if(el.value.trim())O().stnr=el.value;else delete O().stnr;}
+  else if(d.us){const s=sgFind(d.id);if(!s)return;const v=d.us==="ust"?(el.checked?1:0):el.value;if(v)s.d[d.us]=v;else delete s.d[d.us];}
+  else{const it=itById(d.usr||d.usb);if(!it)return;if(d.usr){it.us=+el.value;delete it.ub;}else if(el.value==="")delete it.ub;else it.ub=parseFloat(el.value);}
+  save();recalc();if(d.usr||d.us==="ust"||d.us==="ub"){const n=document.querySelector("#usBox "+key);if(n)n.focus({preventScroll:true});}});
+document.addEventListener("change",e=>{const d=e.target.dataset||{};if(d.usb||d.us==="rnr"||d.us==="stnr")recalc();});
+// Fragen und Hinweise im Rechts-Check
+function usRc(x,q,add){const G=usC(x).filter(c=>c.u.art==="Gewerbe"),n=c=>`<b>${esc(c.n+(c.mieter?" ("+c.mieter+")":""))}</b>`;
+  G.forEach(c=>{if(ustOn(c)){if(q("uv:"+c.id,"us_q_v",{n:n(c)})==="n")add("r","us_a_v",{n:n(c)},"t:angaben");}else if(q("ut:"+c.id,"us_q_t",{n:n(c)})==="j")add("r","us_a_t",{n:n(c)},"t:angaben");});
+  if(x.P.some(p=>p.ust)&&!String(O().stnr||"").trim())add("r","us_a_st",{},"t:angaben");}
 const hgName=p=>p.nm||T("hg_new"),hgTo=p=>{if(p.nu)return T("ew_"+p.nu);const it=posIt(p),n=it?itLab(it):p.a==="eigen"?p.nm:p.a?catName(p.a):"";return n?(fold(n)===fold(p.nm||"")?"":n+" · ")+kn(p.ek||"mea"):T("hg_none");};
 function hgOpts(p){const I=Y().items,cur=posIt(p),v=p.nu?"n:"+p.nu:cur?"i:"+cur.id:p.a?"a:"+p.a:"",hs=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`,own=p.nm&&!I.some(i=>i.art==="eigen"&&fold(i.name||"").trim()===fold(p.nm));
   return op("",T("hg_none"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itLab(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${own?op("a:eigen",p.nm):""}${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!hs.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup><optgroup label="${T("ew_p")}">${NU.map(k=>op("n:"+k,T("ew_"+k))).join("")}</optgroup>`;}
