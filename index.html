@@ -678,6 +678,14 @@
   .usg{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:12px;margin-top:10px} .us1{margin-top:14px} .usg label>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px} .usg :is(input,select){width:100%;height:38px;text-align:left}
   #usPan h3{margin:20px 0 8px;font-size:15px} #tUs{width:auto;min-width:min(860px,100%)} #tUs :is(th,td):first-child{text-align:left} #tUs input{width:120px;height:36px} #tUs select{width:92px;height:36px} .usi small,#tDist .usi small{display:block;color:var(--mut);font-size:12px;font-weight:400}
   @media (max-width:760px){.usg{grid-template-columns:1fr} .usg :is(input,select),#tUs :is(input,select){height:46px;font-size:16px} .usg label>span{font-size:14px} .usc .uchk{font-size:16px} .usc .subs{font-size:15px} #tUs{width:100%}}
+  /* v52: Kontoauszug */
+  #ktDlg{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--txt);width:min(780px,calc(100vw - 40px));height:min(860px,calc(100dvh - 40px));max-width:none;max-height:none;box-shadow:0 24px 80px rgba(0,0,0,.35)} #ktDlg::backdrop{background:rgba(10,16,28,.5)} #ktDlg[open]{display:flex;flex-direction:column} #ktDlg:focus{outline:none}
+  #ktX{width:36px;height:36px;padding:0;border-radius:18px;border:0;background:var(--fill2);color:var(--txt);display:grid;place-items:center;flex:0 0 auto} #ktX svg{width:18px;height:18px}
+  #ktBody{flex:1;min-height:0;overflow:auto;padding:16px 18px} #ktBody h3{margin:22px 0 4px;font-size:15px;color:var(--txt)} #ktDlg select{width:100%;height:40px;border-radius:10px;border:1px solid var(--bd);font-size:14px;padding:4px 10px;background-color:var(--input-bg);color:var(--txt)}
+  #ktDlg .uchk{display:flex;gap:8px;font-size:14px;margin-top:8px} #ktDlg .uchk input{width:18px;height:18px;margin:0;flex:none} #ktDlg [hidden]{display:none!important} #ktDlg .dvn .g{color:var(--okfg);font-weight:600} #ktDlg .dvg .dvn:empty{display:none}
+  #ktSum{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--bd);font-size:14px} #ktSum b{white-space:nowrap} #ktOk{margin-left:auto;padding:0 20px}
+  .dvbar span.t small{display:block;font-size:12.5px} #ktList .bh{margin-top:12px} @media (min-width:761px){#ktAdd,#dvAdd{min-width:204px;justify-content:center}}
+  @media (max-width:760px){.dvbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px 8px} .dvbar span.t{grid-column:1/-1} .dvbar .ghost{font-size:14px;padding:0 4px} .dvbar .ghost .ic{width:16px;height:16px;flex:none} #ktDlg{width:100vw;height:100dvh;border-radius:0} #ktBody{padding:14px} #ktDlg select{height:46px;font-size:16px} #ktDlg .uchk{font-size:15px} #ktDlg .uchk input{width:22px;height:22px} #ktSum{padding:10px 14px;font-size:15px} .dvbar span.t small{font-size:14px}}
 </style>
 </head>
 <body>
@@ -752,7 +760,8 @@
     <div class="ewh"><label><span data-i18n="ew_h"></span><input type="number" id="ewH" step="any" placeholder="–"></label><span class="subs" id="ewChk"></span></div></div>
   <div class="panel" id="alPanel"><div class="ph"><span class="pi"><i data-ic="euro"></i></span><div class="pt"><h2 data-i18n="al_h"></h2><div class="ps" id="alPs"></div></div><div class="pr"><button type="button" class="ghost" id="alBtn" aria-controls="alBox"></button></div></div><div id="alBox"></div></div>
   <div class="panel" id="blPanel"><div class="ph"><span class="pi"><i data-ic="doc"></i></span><div class="pt"><h2 data-i18n="bl_h">Belege</h2><div class="ps" data-i18n="bl_ps"></div></div><div class="pr"><button type="button" class="ghost" id="blAll" hidden><i data-ic="check"></i><span></span></button></div></div>
-    <button type="button" id="blDrop"><i data-ic="up"></i><span data-i18n="bl_drop"></span><small data-i18n="bl_drop2"></small></button><input type="file" id="blFile" accept="application/pdf,.csv,image/jpeg,image/png,image/webp" multiple hidden>
+    <button type="button" id="blDrop"><i data-ic="up"></i><span data-i18n="bl_drop"></span><small data-i18n="bl_drop2"></small></button><input type="file" id="blFile" accept="application/pdf,.csv,.txt,.xml,.zip,.sta,.mt940,.940,image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="dvbar"><span class="t"><span data-i18n="kt_ps"></span><small data-i18n="kt_ps2"></small></span><button type="button" class="ghost" id="ktAdd"><i data-ic="up"></i><span data-i18n="kt_add"></span></button><button type="button" class="ghost" id="ktDemo"><i data-ic="doc"></i><span data-i18n="dv_demo"></span></button></div><input type="file" id="ktFile" accept="application/pdf,.csv,.txt,.xml,.zip,.sta,.mt940,.940,image/jpeg,image/png,image/webp" multiple hidden>
     <div class="dvbar"><span class="t" data-i18n="dv_ps"></span><button type="button" class="ghost" id="dvAdd"><i data-ic="up"></i><span data-i18n="dv_add"></span></button><button type="button" class="ghost" id="dvDemo"><i data-ic="doc"></i><span data-i18n="dv_demo"></span></button></div><input type="file" id="dvFile" accept=".csv,.txt,text/csv" hidden>
     <p class="note" id="blMsg" role="status" hidden></p><div id="blList"></div>
     <p class="note info" data-i18n="bl_note"></p></div>
@@ -809,6 +818,11 @@
   <div class="bd-h"><h2 id="dvT"></h2><button type="button" id="dvX" data-i18n-a="t_close" data-i18n-t="t_close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="dvBody"><div id="dvMeta"></div><div id="dvList"></div></div><div id="dvSum"></div>
   <div class="bd-b"><button type="button" class="ghost" id="dvDl"><span></span></button><button type="button" class="prim" id="dvOk" data-i18n="bl_take"></button></div>
+</dialog>
+<dialog id="ktDlg" aria-labelledby="ktT">
+  <div class="bd-h"><h2 id="ktT"></h2><button type="button" id="ktX" data-i18n-a="t_close" data-i18n-t="t_close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="ktBody"><div id="ktMeta"></div><div id="ktList"></div></div><div id="ktSum"></div>
+  <div class="bd-b"><button type="button" class="ghost" id="ktDl" data-i18n="bl_dl"></button><button type="button" class="prim" id="ktOk" data-i18n="kt_ok"></button></div>
 </dialog>
 <dialog id="mwDlg" aria-labelledby="mwT">
   <div class="bd-h"><h2 id="mwT" data-i18n="mw_h"></h2><button type="button" id="mwX" data-i18n-a="t_close" data-i18n-t="t_close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -1228,6 +1242,40 @@ Object.assign(I18N.en,{us_h:"VAT for commercial units",us_ps:"Tick this if the c
 Object.assign(I18N.tr,{us_h:"İşyerinde KDV",us_ps:"Sözleşmede kiraya KDV ekleniyorsa işaretle.",us_ein:"Kira ve avans nasıl girildi",us_n:"KDV hariç (net)",us_b:"KDV dahil (brüt)",us_rnr:"Fatura numarası",us_st:"Vergi numaran veya KDV numaran",us_h3:"Giderlerindeki KDV",us_r:"Vergi oranı",us_v:"İçindeki KDV",us_calc:"Kira {k} + avans {v} + %19 KDV = aylık {s}",us_note:"Vergi oranları öneridir. Faturalarınla karşılaştır. Faturada başka bir tutar varsa onu gir. İşyeri kiracısı giderleri bu KDV olmadan öder, toplama %19 eklenir. Daireler için bir şey değişmez.",
  us_u:"€ net",us_net:"Net toplam",us_add:"artı %19 KDV",us_sum:"KDV dahil toplam",us_dar:"içinde %19 KDV: {v}",us_inc:"KDV dahil",us_diff:"KDV farkı",us_tm:"Tüm giderler KDV hariç gösterilir, toplama %19 KDV eklenir.",us_tmr:"Bu hesap aynı zamanda faturadır (§ 14 UStG).",us_tmc:"CO₂ tutarları KDV dahildir.",
  us_q_t:"{n} sözleşmesinde kiraya KDV eklendiği yazıyor mu?",us_a_t:"{n}: KDV kutusunu işaretle. Uygulama net hesaplar ve vergiyi gösterir.",us_q_v:"{n} neredeyse yalnızca KDV'li iş mi yapıyor? Doktorlar, sigortalar ve bankalarda genelde böyle değildir.",us_a_v:"{n}: O zaman kiraya KDV genelde mümkün değildir (§ 9 Abs. 2 UStG). Mali müşavirine danış.",us_a_st:"Vergi numaran veya KDV numaran eksik. Onsuz işyeri kiracın KDV'yi geri alamaz (§ 14 UStG).",mv_ust:"Kiraya %19 KDV eklenir"});
+// v52: Kontoauszug
+Object.assign(I18N.de,{kt_h:"Kontoauszug",kt_add:"Kontoauszug hochladen",kt_ps:"Kontoauszug von der Bank: Mieten und Rechnungen automatisch zuordnen",kt_ps2:"PDF, CSV, CAMT oder MT940 · mehrere auf einmal · bleibt auf deinem Gerät",kt_demo_t:"Kontoauszug-Beispiel",kt_demo_f:"Beispieldatei",kt_files:"{n} Dateien",kt_mon:"{n} Monate",
+ kt_in:"Mieteingänge",kt_out:"Kosten: wird übernommen",kt_skip:"Ausgaben: wird nicht übernommen",kt_oth:"Andere Eingänge",kt_soll:"vereinbart {v}",kt_who:"Mieter zuordnen",kt_rent:"Miete von {n}",
+ kt_take_vz:"Gezahlte Vorauszahlungen übernehmen",kt_take_arr:"Fehlbetrag als Mietverzug übernehmen",
+ kt_n_ok:"Vollständig bezahlt.",kt_n_miss:"Nicht bezahlt: {m}. Es fehlen {v}.",kt_n_less:"Es fehlen {v}. Gab es eine Mieterhöhung oder Mietminderung?",kt_n_over:"{v} mehr als vereinbart. Stimmen Miete und Vorauszahlung im Reiter „Objekt“?",kt_n_vz:"Vorauszahlungen gezahlt: {v} von {s}",kt_n_none:"Keine Buchung ausgewählt.",kt_n_soll:"Miete und Vorauszahlung sind noch nicht eingetragen.",
+ kt_n_heiz:"Bei Heizkosten zählt der Verbrauch im Zeitraum, nicht die Abschläge. Lade dafür besser die Jahresrechnung hoch.",kt_mix:"Achtung: {v} sind für diese Kostenart schon eingetragen und werden addiert. Bitte nicht doppelt übernehmen.",
+ kt_w_bel:"{a}: {v} sind schon über Belege eingetragen. Deshalb nicht noch einmal übernommen.",kt_w_hg:"Hausgeld: Lade dafür die Hausgeldabrechnung als Beleg hoch.",kt_w_obj:"Gehört zu {n}.",kt_w_own:"Eigene Umbuchung.",
+ kt_r_q:"Bitte prüfen: Name oder Betrag passt nicht genau.",kt_r_out:"Außerhalb des Abrechnungszeitraums",kt_r_ausz:"Zahlung an den Mieter",kt_r_sonst:"Keine laufende Miete",kt_r_gut:"Erstattung, mindert die Kosten",kt_r_jan:"Zählt als Miete für den ersten Monat",kt_r_next:"Zählt als Miete für das nächste Jahr",kt_r_obj:"Gehört zu {n}",kt_dup:"Schon bei {n} übernommen",
+ kt_nomi:"Trage im Reiter „Objekt“ zuerst Mieter, Miete und Vorauszahlung ein. Dann ordnet die App die Zahlungen zu.",kt_nopay:"Keine Zahlung gefunden von: {n}. Hier ändert sich nichts.",
+ kt_h_demo:"Alle Buchungen hier sind erfunden. Es wird nichts gespeichert, deine Abrechnung bleibt unverändert.",kt_h_year:"Keine Buchung liegt im Abrechnungszeitraum {y}. Der Auszug reicht von {r}.",kt_h_gap:"Kein Kontoauszug für: {m}. Diese Monate gelten als bezahlt wie vereinbart.",kt_h_chk:"Die Buchungen passen nicht zum Anfangs- und Endsaldo oder das Vorzeichen war nicht lesbar: {n}. Bitte Beträge prüfen.",kt_h_ok:"Geprüft: Alle Buchungen passen zum Anfangs- und Endsaldo.",kt_h_ocr:"Aus einem Scan gelesen. Bitte Beträge mit dem Original vergleichen.",kt_h_out:"{n} Buchungen außerhalb des Abrechnungszeitraums sind ausgeblendet.",kt_h_out1:"1 Buchung außerhalb des Abrechnungszeitraums ist ausgeblendet.",
+ kt_s_k:"Kosten ({n}):",kt_s_m:"Vorauszahlungen ({n} Mieter):",kt_s_m1:"Vorauszahlungen (1 Mieter):",kt_done:"Kontoauszug übernommen: {n} Ausgaben, zusammen {v}. Mieter mit Zahlungen: {m}.",kt_ok:"Übernehmen",kt_bad:"„{n}“: Keine Buchungen erkannt. Am besten den Kontoauszug als CSV- oder CAMT-Datei bei der Bank herunterladen.",
+ bl_type:"„{n}“: Bitte PDF, Foto (JPG, PNG, WebP) oder eine Bankdatei (CSV, XML, MT940) verwenden."});
+Object.assign(I18N.en,{kt_h:"Bank statement",kt_add:"Upload bank statement",kt_ps:"Bank statement: assign rent and bills automatically",kt_ps2:"PDF, CSV, CAMT or MT940 · several at once · stays on your device",kt_demo_t:"Bank statement example",kt_demo_f:"Example file",kt_files:"{n} files",kt_mon:"{n} months",
+ kt_in:"Rent received",kt_out:"Costs: will be applied",kt_skip:"Expenses: will not be applied",kt_oth:"Other payments received",kt_soll:"agreed {v}",kt_who:"Assign tenant",kt_rent:"Rent from {n}",
+ kt_take_vz:"Apply advance payments made",kt_take_arr:"Apply shortfall as rent arrears",
+ kt_n_ok:"Paid in full.",kt_n_miss:"Not paid: {m}. {v} is missing.",kt_n_less:"{v} is missing. Was there a rent increase or reduction?",kt_n_over:"{v} more than agreed. Are rent and advance payment correct in the “Property” tab?",kt_n_vz:"Advance payments made: {v} of {s}",kt_n_none:"No payment selected.",kt_n_soll:"Rent and advance payment have not been entered yet.",
+ kt_n_heiz:"For heating costs, consumption in the period counts, not the instalments. Better upload the annual bill.",kt_mix:"Note: {v} is already entered for this cost type and will be added. Please do not apply it twice.",
+ kt_w_bel:"{a}: {v} is already entered from receipts, so it is not applied again.",kt_w_hg:"Service charge: please upload the owners’ association statement as a receipt.",kt_w_obj:"Belongs to {n}.",kt_w_own:"Your own transfer.",
+ kt_r_q:"Please check: name or amount does not match exactly.",kt_r_out:"Outside the billing period",kt_r_ausz:"Payment to the tenant",kt_r_sonst:"Not regular rent",kt_r_gut:"Refund, reduces the costs",kt_r_jan:"Counts as rent for the first month",kt_r_next:"Counts as rent for next year",kt_r_obj:"Belongs to {n}",kt_dup:"Already applied for {n}",
+ kt_nomi:"First enter tenants, rent and advance payment in the “Property” tab. Then the app assigns the payments.",kt_nopay:"No payment found from: {n}. Nothing changes here.",
+ kt_h_demo:"All entries here are made up. Nothing is saved and your statement stays unchanged.",kt_h_year:"No entry falls within the billing period {y}. The statement covers {r}.",kt_h_gap:"No bank statement for: {m}. These months count as paid as agreed.",kt_h_chk:"The entries do not match the opening and closing balance, or the sign was not readable: {n}. Please check the amounts.",kt_h_ok:"Checked: all entries match the opening and closing balance.",kt_h_ocr:"Read from a scan. Please compare the amounts with the original.",kt_h_out:"{n} entries outside the billing period are hidden.",kt_h_out1:"1 entry outside the billing period is hidden.",
+ kt_s_k:"Costs ({n}):",kt_s_m:"Advance payments ({n} tenants):",kt_s_m1:"Advance payments (1 tenant):",kt_done:"Bank statement applied: {n} expenses, {v} in total. Tenants with payments: {m}.",kt_ok:"Apply",kt_bad:"“{n}”: no entries recognised. Best download the statement as a CSV or CAMT file from your bank.",
+ bl_type:"“{n}”: please use a PDF, photo (JPG, PNG, WebP) or bank file (CSV, XML, MT940)."});
+Object.assign(I18N.tr,{kt_h:"Hesap ekstresi",kt_add:"Hesap ekstresi yükle",kt_ps:"Banka ekstresi: kiraları ve faturaları otomatik eşleştir",kt_ps2:"PDF, CSV, CAMT veya MT940 · birden fazla · cihazında kalır",kt_demo_t:"Ekstre örneği",kt_demo_f:"Örnek dosya",kt_files:"{n} dosya",kt_mon:"{n} ay",
+ kt_in:"Gelen kiralar",kt_out:"Giderler: aktarılacak",kt_skip:"Ödemeler: aktarılmayacak",kt_oth:"Diğer gelen ödemeler",kt_soll:"kararlaştırılan {v}",kt_who:"Kiracı seç",kt_rent:"{n} kirası",
+ kt_take_vz:"Ödenen avansları aktar",kt_take_arr:"Eksik tutarı kira borcu olarak aktar",
+ kt_n_ok:"Tamamı ödendi.",kt_n_miss:"Ödenmedi: {m}. Eksik: {v}.",kt_n_less:"{v} eksik. Kira artışı veya indirimi oldu mu?",kt_n_over:"Kararlaştırılandan {v} fazla. „Mülk“ sekmesindeki kira ve avans doğru mu?",kt_n_vz:"Ödenen avanslar: {v} / {s}",kt_n_none:"Hiçbir kayıt seçilmedi.",kt_n_soll:"Kira ve avans henüz girilmedi.",
+ kt_n_heiz:"Isınmada taksitler değil, dönemdeki tüketim geçerlidir. Yıllık faturayı yüklemen daha iyi.",kt_mix:"Dikkat: Bu gider türü için {v} zaten girilmiş ve üzerine eklenecek. Lütfen iki kez aktarma.",
+ kt_w_bel:"{a}: {v} belgelerle zaten girilmiş, bu yüzden tekrar aktarılmıyor.",kt_w_hg:"Aidat: Bunun için yönetim hesabını belge olarak yükle.",kt_w_obj:"{n} mülküne ait.",kt_w_own:"Kendi transferin.",
+ kt_r_q:"Lütfen kontrol et: Ad veya tutar tam uymuyor.",kt_r_out:"Hesap dönemi dışında",kt_r_ausz:"Kiracıya ödeme",kt_r_sonst:"Düzenli kira değil",kt_r_gut:"İade, gideri azaltır",kt_r_jan:"İlk ayın kirası sayılır",kt_r_next:"Gelecek yılın kirası sayılır",kt_r_obj:"{n} mülküne ait",kt_dup:"{n} için zaten aktarılmış",
+ kt_nomi:"Önce „Mülk“ sekmesinde kiracı, kira ve avansı gir. Sonra uygulama ödemeleri eşleştirir.",kt_nopay:"Ödeme bulunamadı: {n}. Burada bir şey değişmez.",
+ kt_h_demo:"Buradaki tüm kayıtlar uydurmadır. Hiçbir şey kaydedilmez, hesabın değişmez.",kt_h_year:"{y} hesap döneminde kayıt yok. Ekstre: {r}.",kt_h_gap:"Ekstre eksik: {m}. Bu aylar kararlaştırıldığı gibi ödenmiş sayılır.",kt_h_chk:"Kayıtlar açılış ve kapanış bakiyesine uymuyor veya işaret okunamadı: {n}. Lütfen tutarları kontrol et.",kt_h_ok:"Kontrol edildi: Tüm kayıtlar açılış ve kapanış bakiyesine uyuyor.",kt_h_ocr:"Taramadan okundu. Lütfen tutarları asıl belgeyle karşılaştır.",kt_h_out:"Hesap dönemi dışındaki {n} kayıt gizlendi.",kt_h_out1:"Hesap dönemi dışındaki 1 kayıt gizlendi.",
+ kt_s_k:"Giderler ({n}):",kt_s_m:"Avanslar ({n} kiracı):",kt_s_m1:"Avanslar (1 kiracı):",kt_done:"Ekstre aktarıldı: {n} gider, toplam {v}. Ödeme yapan kiracı: {m}.",kt_ok:"Aktar",kt_bad:"„{n}“: Kayıt bulunamadı. Ekstreyi bankandan CSV veya CAMT dosyası olarak indirmen en iyisi.",
+ bl_type:"„{n}“: Lütfen PDF, fotoğraf (JPG, PNG, WebP) veya banka dosyası (CSV, XML, MT940) kullan."});
 const T=(k,p)=>{if(KZK.has(k)&&KZP())k+="z";let s=I18N[LANG][k];if(s===undefined)s=I18N.de[k];if(s===undefined)s=k;return p?s.replace(/\{(\w+)\}/g,(_,n)=>p[n]??""):s;};
 const LOC=()=>({de:"de-DE",en:"en-GB",tr:"tr-TR"})[LANG]||"de-DE";
 // Abrechnungen für Mieter (Druck, PDF) immer auf Deutsch
@@ -2015,7 +2063,7 @@ const BMAX=25*1024*1024,BTYP={"application/pdf":"pdf","image/jpeg":"jpg","image/
 const BDB={db:null,open(){return BDB.db||(BDB.db=new Promise((ok,no)=>{const r=indexedDB.open("nk-belege",1);r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>{BDB.db=null;no(r.error);};}));},
   async tx(mode,f){const d=await BDB.open();return new Promise((ok,no)=>{const t=d.transaction("files",mode),q=f(t.objectStore("files"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error("Speicher"));});},
   put:r=>BDB.tx("readwrite",s=>s.put(r)),get:id=>BDB.tx("readonly",s=>s.get(id)),all:()=>BDB.tx("readonly",s=>s.getAll()),del:id=>BDB.tx("readwrite",s=>s.delete(id))};
-const allBel=()=>Object.values(DB.objs).flatMap(o=>[...Object.values(o.years||{}).flatMap(y=>y.belege||[]),...(o.mv||[])]);
+const allBel=()=>Object.values(DB.objs).flatMap(o=>[...Object.values(o.years||{}).flatMap(y=>(y.belege||[]).flatMap(b=>b.kt?b.kt.f:[b])),...(o.mv||[])]);
 // Gelöschte Belege bleiben 30 Tage liegen, damit „Rückgängig“ das Original wiederfindet
 async function belClean(){try{const used=new Set(allBel().map(b=>b.id)),now=Date.now();for(const f of await BDB.all()){
   if(used.has(f.id)){if(f.del){delete f.del;await BDB.put(f);}}else if(!f.del){f.del=now;await BDB.put(f);}else if(now-f.del>30*864e5)await BDB.del(f.id);}}catch(e){}}
@@ -2356,18 +2404,23 @@ async function belText(blob,type,note,enough){if(type!=="application/pdf"){note(
   const d=await belPdf(blob);try{let t="",o=false;const n=Math.min(d.numPages,20);for(let i=1;i<=n;i++){const p=await d.getPage(i);let s=await pageText(p);if(s.replace(/\s/g,"").length<40&&i<=6){if(o&&enough&&enough(t))break;note("ocr",n>1?i+"/"+n:"");s=await ocr(await pageCanvas(p,1900));o=true;}t+=s+"\n";p.cleanup();}return{t,ocr:o};}finally{d.loadingTask.destroy();}}
 const sha=async b=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return"";}};
 const bMsg=s=>{const e=$("blMsg");if(e){e.textContent=s||"";e.hidden=!s;}};
-function belAdd(files){const oid=DB.cur,yr=O().curYear,sc="main";bMsg("");const bad=[];
-  [...files].forEach(f=>{const type=/\.(csv|txt)$/i.test(f.name)?"text/csv":BTYP[f.type]?f.type:/\.pdf$/i.test(f.name)?"application/pdf":"";if(!type||f.size>BMAX||!f.size){bad.push(T(type?"bl_big":"bl_type",{n:f.name}));return;}
-    const j={id:uid(),n:f.name,oid,yr,sc,s:"wait"};BL.busy.push(j);BL.q=BL.q.then(()=>belRead(f,type,j)).catch(()=>{});});
+function belAdd(files,kt){const ZP=f=>/\.zip$/i.test(f.name);if([...files].some(ZP)){(async()=>{const L=[],no=[];for(const f of files)if(!ZP(f))L.push(f);else try{const z=await ktZip(f);if(!z.length)throw 0;L.push(...z);}catch(e){no.push(T("kt_bad",{n:f.name}));}belAdd(L,kt);if(no.length)bMsg([$("blMsg").textContent,...no].filter(Boolean).join(" "));})();return;}
+  const oid=DB.cur,yr=O().curYear,sc="main";bMsg("");const bad=[];
+  [...files].forEach(f=>{const type=/\.(csv|txt|xml|sta|mt940|940)$/i.test(f.name)?"text/csv":BTYP[f.type]?f.type:/\.pdf$/i.test(f.name)?"application/pdf":"";if(!type||f.size>BMAX||!f.size){bad.push(T(type?"bl_big":"bl_type",{n:f.name}));return;}
+    const j={id:uid(),n:f.name,oid,yr,sc,s:"wait",kt};BL.busy.push(j);BL.q=BL.q.then(()=>belRead(f,type,j)).catch(()=>{});});
   if(bad.length)bMsg(bad.join(" "));renderBel();{const r=$("blPanel").getBoundingClientRect();if(r.top>innerHeight-260||r.bottom<120)$("blPanel").scrollIntoView({behavior:"smooth",block:"start"});}
-  BL.q=BL.q.then(async()=>{if(!BL.busy.length&&BL.ocr){const w=BL.ocr;BL.ocr=null;(await w).terminate();}}).catch(()=>{});}
+  BL.q=BL.q.then(async()=>{if(!BL.busy.length&&BL.ocr){const w=BL.ocr;BL.ocr=null;(await w).terminate();}const n=KT.neu;if(n&&!BL.busy.length){KT.neu=null;if(DB.cur===oid&&O().curYear===yr&&curBel().includes(n)&&!document.querySelector("dialog[open]"))await ktOpen(n);}}).catch(()=>{});}
+const belEn=(t,j,n)=>{if(hgIs(t))return false;if(hzIs(t)){const z=hzParse(t);return z.l!==undefined&&z.tot>0;}const q=belParse(t,DB.objs[j.oid]||{},j.yr,n);return q.ok&&q.pos.every(p=>p.a);};
 async function belRead(f,type,j){const msg=s=>bMsg([$("blMsg").textContent,s].filter(Boolean).join(" "));
   const step=(s,p)=>{j.s=s;j.p=p||"";renderBel();};step("read");
   try{const blob=new Blob([await f.arrayBuffer()],{type}),hash=await sha(blob),Y0=()=>{const o=DB.objs[j.oid];return o&&o.years[j.yr];};
-    if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash)){msg(T("bl_dup",{n:f.name}));return;}
+    if(hash&&Y0()&&(Y0().belege||[]).some(b=>b.hash===hash||b.kt&&b.kt.f.some(f=>f.hash===hash))){msg(T("bl_dup",{n:f.name}));return;}
     const rec={id:"b"+uid()+uid(),fn:f.name,type,size:f.size,hash,sc:j.sc,at:new Date().toISOString().slice(0,10),sup:"",nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false};
+    const put=async K=>{const y=Y0();if(!y)return;try{KT.neu=await ktPut(K,f.name,hash,y);}catch(e){msg(T("bl_store",{n:f.name}));return;}HK=null;save();};
+    if(type==="text/csv"){const txt=await dvText(blob),q=dvParse(txt,j.yr);if(q.err){const K=ktText(txt);if(K){await put(K);return;}if(q.err!=="dv_kat"){msg(T("kt_bad",{n:f.name}));return;}}}
+    let T0=null;if(type!=="text/csv"){try{const scan=type!=="application/pdf";if(!j.kt||scan)T0=await belText(blob,type,step,t=>!ktIs(t)&&belEn(t,j,f.name));if(j.kt||ktIs(T0.t)){const q=scan?{P:[T0.t.split("\n").filter(s=>s.trim()).map(s=>({s}))],ocr:true}:await ktPdf(blob,step),K=ktLines(q.P,j.yr);if(K){K.ocr=q.ocr;await put(K);return;}}}catch(e){console.warn("Beleg",e);T0=j.kt?null:{err:e};}if(j.kt){msg(T("kt_bad",{n:f.name}));return;}}
     if(type==="text/csv"){const y0=Y0();if(!y0)return;rec.yr=j.yr;const er=await dvRead(blob,f.name,rec,y0,j.sc,DB.objs[j.oid]);if(er){msg(er);return;}}
-    else try{const r=await belText(blob,type,step,t=>{if(hgIs(t))return false;if(hzIs(t)){const z=hzParse(t);return z.l!==undefined&&z.tot>0;}const q=belParse(t,DB.objs[j.oid]||{},j.yr,f.name);return q.ok&&q.pos.every(p=>p.a);});if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));rec.co=coParse(r.t,rec.yrs);const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&y0.items)||[],r.t+"\n"+f.name);hgRec(rec,r.t,j.yr);hzRec(rec,r.t);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
+    else try{if(T0.err)throw T0.err;const r=T0;if(r.t.replace(/\s/g,"").length<15)rec.h=["empty"];else{Object.assign(rec,belParse(r.t,DB.objs[j.oid]||{},j.yr,f.name));rec.co=coParse(r.t,rec.yrs);const y0=Y0();rec.pos=belTarget(rec.pos,(y0&&y0.items)||[],r.t+"\n"+f.name);hgRec(rec,r.t,j.yr);hzRec(rec,r.t);if(r.ocr)rec.h.push("ocr");}}catch(e){console.warn("Beleg",e);rec.h=["fail"];}
     try{await BDB.put({id:rec.id,name:f.name,type,blob});}catch(e){msg(T("bl_store",{n:f.name}));return;}
     const y=Y0();if(!y)return;(y.belege=y.belege||[]).push(rec);HK=null;save();if(rec.dv&&DB.cur===j.oid&&O().curYear===j.yr&&!document.querySelector("dialog[open]"))dvOpen(rec).catch(()=>{});
   }finally{BL.busy=BL.busy.filter(x=>x!==j);renderBel();}}
@@ -2427,18 +2480,18 @@ const posIt=p=>p.nu?null:p.it&&itById(p.it)||(p.a==="eigen"&&p.nm?Y().items.find
 const itBel=id=>curBel().filter(b=>b.pos.some(p=>p.on&&p.it===id));
 const itCnt=id=>sum(curBel().map(b=>b.pos.filter(p=>p.on&&p.it===id).length));
 const belOk=b=>!!b.old||b.done&&b.pos.every(p=>!p.on||p.nu||itById(p.it))&&b.pos.every(p=>p.on||(!p.a&&!p.it&&!p.nu));
-function belUndo(b){coUndo(b);hzUndo(b);hgUndo(b);b.pos.forEach(p=>{if(!p.on)return;const it=itById(p.it);p.on=false;if(!it)return;if(itCnt(it.id))it.b=c2(N(it.b)-N(p.ab));else{it.b=it.rb0??0;delete it.rb0;}});b.done=false;}
+function belUndo(b){ktUndo(b);coUndo(b);hzUndo(b);hgUndo(b);b.pos.forEach(p=>{if(!p.on)return;const it=itById(p.it);p.on=false;if(!it)return;if(itCnt(it.id))it.b=c2(N(it.b)-N(p.ab));else{it.b=it.rb0??0;delete it.rb0;}});b.done=false;}
 function belApply(b){belUndo(b);const y=Y();b.pos.forEach(p=>{if(!p.a&&!p.it)return;let it=posIt(p);
     if(!it){if(!p.a||p.a==="eigen"&&!p.nm)return;const g=y.groups.find(g=>g.id===cat(p.a)[5])||y.groups.find(g=>g.n===NK_GRPN[cat(p.a)[5]])||y.groups[y.groups.length-1];it={...item(p.a,0),key:dk(p.a),g:g.id,rnew:1,...(p.a==="eigen"?{name:p.nm}:{})};y.items.push(it);normItems();}
     if(itCnt(it.id))it.b=c2(N(it.b)+N(p.b));else{it.rb0=it.b;it.b=c2(N(p.b));}
-    p.it=it.id;p.a=it.art;p.ab=c2(N(p.b));p.on=true;});coApply(b);hgApply(b);hzApply(b);b.done=true;belTidy();}
+    p.it=it.id;p.a=it.art;p.ab=c2(N(p.b));p.on=true;});coApply(b);hgApply(b);hzApply(b);ktApply(b);b.done=true;belTidy();}
 // Kostenarten, die nur durch einen Beleg entstanden sind, verschwinden mit ihm wieder
 function belTidy(){const y=Y();y.items=y.items.filter(it=>!(it.rnew&&!itCnt(it.id)&&!N(it.b)));}
-const belSave=()=>{HK=null;save();renderList("itemsU");renderIn();recalc();};
+const belSave=()=>{HK=null;save();if(KT.re){KT.re=0;renderList("units");}renderList("itemsU");renderIn();recalc();};
 
 // Ohne Einzelprüfung übernehmbar: Summe eindeutig, kein Scan, richtiges Jahr, keine Reparatur, nichts „Direkt je Einheit“
-const inDv=p=>{const it=posIt(p);return it&&curBel().some(x=>x.dv&&x.pos.some(q=>q.on&&q.it===it.id));};
-const belSure=b=>b.ok&&!b.dv&&!b.hg&&!b.hz&&!(b.co&&coPos(b)&&(has(b.co.k)&&coPer(b)||(b.co.w||[]).some(k=>!/^(no|multi|net\d+)$/.test(k))))&&!b.pos.some(p=>(posIt(p)||{}).key==="dir"||inDv(p))&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
+const inDv=p=>{const it=posIt(p);return it&&curBel().some(x=>(x.dv||x.kt)&&x.pos.some(q=>q.on&&q.it===it.id));};
+const belSure=b=>b.ok&&!b.dv&&!b.kt&&!b.hg&&!b.hz&&!(b.co&&coPos(b)&&(has(b.co.k)&&coPer(b)||(b.co.w||[]).some(k=>!/^(no|multi|net\d+)$/.test(k))))&&!b.pos.some(p=>(posIt(p)||{}).key==="dir"||inDv(p))&&!b.h.some(k=>/^(rep|year|ocr|max|sum|no|art|mon|aend)$/.test(k));
 // CO2-Angaben des Belegs in die Heizkosten übernehmen und wieder herausnehmen
 const coPos=b=>b.hg||hzOn(b)?null:b.pos.find(p=>{const it=posIt(p),a=it?it.art:p.a;return a==="heizkosten"&&(it?coOk(it,Y()):perOf(O(),Y()).a>=dn("2023-01-01"));});
 const coOth=(b,id)=>curBel().filter(x=>x.id!==b.id&&x.co&&x.co.on===id);
@@ -2462,9 +2515,9 @@ document.addEventListener("input",e=>{const el=e.target,D=BL.dlg;if(!D)return;if
 const posName=p=>{if(p.nu)return T("ew_"+p.nu);const it=posIt(p);return it?itLab(it):p.a?catName(p.a):T("bl_only");};
 function renderBel(){const e=$("blList");if(!e)return;const B=curBel(),J=BL.busy.filter(j=>j.oid===DB.cur&&j.yr===O().curYear),open=B.filter(b=>!belOk(b));
   e.innerHTML=J.map(j=>`<div class="blr busy"><span class="ri big"><i class="spin"></i></span><div class="bln"><b>${esc(j.n)}</b><small>${T("bl_s_"+j.s)}${j.p?" · "+T("bl_page",{p:j.p}):""}</small></div></div>`).join("")+
-    B.map(b=>{const ok=belOk(b),n=b.pos.length,st=!ok?["warn","alert","bl_open"]:b.pos.some(p=>p.on)?["ok","check","bl_done"]:["fil","doc","bl_filed"];
+    B.map(b=>{const ok=belOk(b),n=b.pos.length,st=!ok?["warn","alert","bl_open"]:b.pos.some(p=>p.on)||b.kt?["ok","check","bl_done"]:["fil","doc","bl_filed"];
       return `<div class="blr"><span class="ri big">${ic("doc")}</span><button type="button" class="bln" data-blo="${b.id}"><b>${esc(b.sup||b.fn)}</b><small>${esc([b.date,b.nr&&T("bl_no",{n:b.nr})].filter(Boolean).join(" · ")||b.fn)}</small></button>
-        <div class="blk">${esc(n>2?T("bl_multi",{n:new Set(b.pos.map(posName)).size}):b.pos.map(posName).join(", "))}</div><div class="bla">${eur(sum(b.pos.map(p=>N(p.b))),2)}</div>
+        <div class="blk">${esc(b.kt&&b.done&&!b.pos.some(p=>p.on)?T("kt_in"):n>2?T("bl_multi",{n:new Set(b.pos.map(posName)).size}):b.pos.map(posName).join(", "))}</div><div class="bla">${eur(sum(b.pos.map(p=>N(p.b))),2)}</div>
         <button type="button" class="bls ${st[0]}" data-blo="${b.id}">${ic(st[1])}<span>${T(st[2])}</span></button><button type="button" class="bdel" data-bld="${b.id}" title="${T("remove")}" aria-label="${T("remove")}">${TRASH}</button></div>`;}).join("");
   const ready=open.filter(belSure);$("blAll").hidden=ready.length<2;$("blAll").querySelector("span").textContent=T("bl_all",{n:ready.length});
   document.querySelectorAll("#lU tr[data-it]").forEach(tr=>{const n=itBel(tr.dataset.it).length,i=tr.querySelector('[data-f="b"],[id$="-b"].calc');let c=tr.querySelector(".clip");if(!n||!i){if(c)c.remove();return;}
@@ -2476,11 +2529,11 @@ function belPosHtml(){const d=BL.dlg.d;if(d.hg)return hgHtml();$("blOk").textCon
     <div class="bpn" id="bpn-${i}"></div>${p.src?`<div class="bps">${T("bl_src")}<br>${esc(p.src).replace(/\n/g,"<br>")}</div>`:""}</div>`).join("");belInfo();}
 // Zeigt je Zeile, was mit dem bisherigen Betrag passiert
 function posNote(p,d,seen){const it=posIt(p);if(!p.a&&!p.it)return[T("bl_n_only"),0];if(!it)return[T("bl_n_new"),0];if(it.key==="dir"&&!etw())return[T("bl_n_dir"),1];
-  const O1=curBel().filter(b=>b.id!==d.id&&b.pos.some(q=>q.on&&q.it===it.id)),s1=l=>sum(l.flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),mix=O1.filter(b=>!b.dv!==!d.dv),more=O1.length>0,oth=s1(O1),own=d.pos.some(q=>q.on&&q.it===it.id),bef=own&&!more?N(it.rb0):N(it.b);
-  const o=mix.length?[T(d.dv?"bl_n_mix1":"bl_n_mix2",{v:eur(s1(mix),2)}),1]:more||(seen[it.id]&&!d.dv)?[T("bl_n_add",{v:eur(more?oth:seen[it.id],2)}),0]:bef?[T("bl_n_rep",{v:eur(bef,2)}),0]:[T("bl_n_set"),0];seen[it.id]=(seen[it.id]||0)+N(p.b);return o;}
+  const O1=curBel().filter(b=>b.id!==d.id&&b.pos.some(q=>q.on&&q.it===it.id)),s1=l=>sum(l.flatMap(b=>b.pos.filter(q=>q.on&&q.it===it.id).map(q=>N(q.ab)))),ki=b=>b.kt?2:b.dv?1:0,mix=O1.filter(b=>ki(b)!==ki(d)),more=O1.length>0,oth=s1(O1),own=d.pos.some(q=>q.on&&q.it===it.id),bef=own&&!more?N(it.rb0):N(it.b);
+  const o=mix.length?[T(d.kt||mix.some(b=>b.kt)?"kt_mix":d.dv?"bl_n_mix1":"bl_n_mix2",{v:eur(s1(mix),2)}),1]:more||(seen[it.id]&&!d.dv&&!d.kt)?[T("bl_n_add",{v:eur(more?oth:seen[it.id],2)}),0]:bef?[T("bl_n_rep",{v:eur(bef,2)}),0]:[T("bl_n_set"),0];seen[it.id]=(seen[it.id]||0)+N(p.b);return o;}
 function belInfo(){const d=BL.dlg.d,seen={};d.pos.forEach((p,i)=>{const[t,w]=posNote(p,d,seen),e=$("bpn-"+i);e.textContent=t;e.classList.toggle("w",!!w);});
   coDlg();$("blSum").textContent=T("bl_sum",{v:eur(sum(d.pos.map(p=>N(p.b))),2)});}
-async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;if(b.dv)return dvOpen(b);const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};hzPos(D.d);const run=++BL.run;
+async function belOpen(id){const b=curBel().find(x=>x.id===id);if(!b)return;if(b.kt)return ktOpen(b);if(b.dv)return dvOpen(b);const D=BL.dlg={d:JSON.parse(JSON.stringify(b)),url:""};hzPos(D.d);const run=++BL.run;
   $("blT").textContent=b.fn;["sup","date","nr"].forEach(k=>$("bf-"+k).value=b[k]||"");
   const hs=[...b.h];$("blHints").innerHTML=(D.d.ok&&!hs.includes("year")?`<p class="bh ok">${ic("check")}<span>${T(b.hg?"bl_h_hg_ok":b.pos.length>1?"bl_h_ok2":"bl_h_ok")}</span></p>`:"")+hs.map(k=>`<p class="bh${/^(abs|ocr|hgA)$/.test(k)?"":" warn"}">${ic(/^(abs|ocr|hgA)$/.test(k)?"info":"alert")}<span>${T("bl_h_"+k,{y:(b.yrs||[]).join(", "),c:O().curYear})}</span></p>`).join("")+(b.per?`<p class="bh">${ic("cal")}<span>${T("bl_per",{p:b.per})}</span></p>`:"");
   belPosHtml();const v=$("blView");v.innerHTML=`<p class="note">${T("bl_load")}</p>`;$("blDl").disabled=$("blOrig").disabled=true;const dl=$("blDlg");cbClose();if(!dl.open)dl.showModal();dl.focus();$("blBody").scrollTop=0;document.querySelector("#blBody .bd-f").scrollTop=0;
@@ -2523,6 +2576,114 @@ async function belExport(){const s=JSON.stringify(DB),used=new Set(allBel().map(
   parts.push("]}");return new Blob(n?parts:[JSON.stringify(DB,null,1)],{type:"application/json"});}
 async function belImport(files){let bad=0;for(const f of Array.isArray(files)?files:[]){try{if(!f||!BTYP[f.type]||typeof f.id!=="string")continue;if(await BDB.get(f.id))continue;
     const s=atob(f.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await BDB.put({id:f.id,name:String(f.name||"Beleg"),type:f.type,blob:new Blob([u],{type:f.type})});}catch(e){bad++;}}if(bad)alert(T("bl_impbad",{n:bad}));}
+// ---------- v52: Kontoauszug lesen (CSV, CAMT-XML, MT940, PDF). Ergebnis {rows:[{d,u,n,t}],acc,von,bis,chk,bad} oder null ----------
+// Ein Datensatz je Jahr: b.kt={f:[Dateien],sel,ov,tk,s:[übernommene Buchungen],m:{Vertrag:Werte},r:{Vertrag:vorherige Werte}}. Die Buchungen selbst liegen nur in der Gerätedatenbank.
+const KT={d:null,re:0};
+const kf=s=>fold(String(s||"")).replace(/([aou])e/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
+const ktH=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36);};
+const ktNum=s=>{let t=String(s||"").replace(/eur|[€\s\u00a0]/gi,"").replace(/[−–]/g,"-");const g=/^-|-$|\dS$/i.test(t)?-1:1;t=t.replace(/[^\d.,]/g,"");if(!/\d/.test(t))return NaN;const c=t.lastIndexOf(","),d=t.lastIndexOf(".");if(c>d)t=t.replace(/\./g,"").replace(",",".");else if(d>c)t=c>=0||/\.\d{1,2}$/.test(t)?t.replace(/,/g,""):t.replace(/\./g,"");return g*parseFloat(t);};
+const ktIso=(y,m,d)=>{y=+y<100?2000+ +y:+y;const s=y+"-"+String(+m).padStart(2,"0")+"-"+String(+d).padStart(2,"0"),n=dn(s);return n!==null&&dIso(n)===s?s:"";};
+const ktDat=s=>{let m=/^\s*(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b/.exec(s||"");if(m)return ktIso(m[3],m[2],m[1]);m=/^\s*(\d{4})-(\d\d)-(\d\d)/.exec(s||"");return m?ktIso(m[1],m[2],m[3]):"";};
+const ktOut=(rows,x={})=>{if(!rows.length)return null;const D=rows.map(r=>r.d).sort();return{rows,acc:"",bad:0,chk:null,...x,von:[x.von,D[0]].filter(Boolean).sort()[0],bis:[x.bis,D[D.length-1]].filter(Boolean).sort().pop()};};
+const ktAcc=s=>{const m=String(s||"").replace(/\s/g,"").match(/[A-Z]{2}\d{20}|\d{6,12}/);return m?ktH(m[0].slice(-10)):"";};
+function ktCsv(text){for(const sep of[";","\t",","]){const R=dvCsv(text,sep),H=s=>fold(s).replace(/["*]/g,"").trim(),DT=[/^buchungs(tag|datum)|^buchung$/,/^(umsatz)?datum|^date$|booking date/,/^valuta|^wertstellung|value date|started date/];
+  const am=h=>h.findIndex(x=>/^(betrag|umsatz(?!art|typ|dat|zeit|kat|text)|amount|summe)/.test(x)&&!/fremd|ursprung|original|wahrung$/.test(x)),so=h=>h.findIndex(x=>/^(soll|belastung|ausgang|ausgaben|abbuchung)(?! ?\/)/.test(x)),ha=h=>h.findIndex(x=>/^(haben|gutschrift|eingang|einnahmen)/.test(x));
+  const hi=R.findIndex((r,i)=>{if(i>40||r.length<3)return false;const h=r.map(H);return DT.some(re=>h.some(x=>re.test(x)))&&(am(h)>=0||so(h)>=0&&ha(h)>=0);});if(hi<0)continue;
+  const h=R[hi].map(H),col=re=>h.map((x,i)=>re.test(x)&&!/iban|\bbic\b|glaubiger|kontonummer|blz|bankleit|^konto$|mandat/.test(x)?i:-1).filter(i=>i>=0),di=DT.map(re=>h.findIndex(x=>re.test(x))).filter(i=>i>=0),A=am(h),S=so(h),Hb=ha(h),sh=h.findIndex(x=>/soll ?\/ ?haben|^s\/h|^kennzeichen/.test(x)),cu=h.findIndex(x=>/^wahrung|^currency/.test(x));
+  const both=col(/\/|name|partner|gegenpartei|zahlungsbeteiligt|counterparty|payee/).filter(i=>/name|partner|gegenpartei|zahlungsbeteiligt|counterparty|payee|auftraggeber|beguns|empfang|zahlungspfl/.test(h[i])&&!/auftragskonto/.test(h[i])),von=col(/^(auftraggeber|zahlungspflichtig|absender)/).filter(i=>!both.includes(i)),an=col(/^(zahlungs)?empfang|^beguns/).filter(i=>!both.includes(i)),tx=col(/verwendungszweck|buchungstext|beschreibung|vorgang|umsatztyp|umsatzart|^reference|payment reference|description|buchungsdetail|bemerkung|^typ$|^type$|^texte?$|^info|^details?$|^notiz/),ac=h.findIndex(x=>/auftragskonto|^eigenes konto/.test(x)&&!/bezeichnung|bic|name/.test(x));
+  let bad=0,acc="";const rows=[];R.slice(hi+1).forEach(r=>{const v=i=>i<0?"":String(r[i]??"").trim();if(r.some(x=>/vorgemerkt|^pending$/i.test(x)))return;const d=di.map(i=>ktDat(v(i))).find(Boolean);let u;
+    if(A>=0){u=ktNum(v(A));if(sh>=0&&/^(s|soll|d)$/i.test(v(sh)))u=-Math.abs(u);}else{const s=ktNum(v(S)),g=ktNum(v(Hb));u=(isFinite(g)?Math.abs(g):0)-(isFinite(s)?Math.abs(s):0);if(!isFinite(g)&&!isFinite(s))u=NaN;}
+    if(!d||!isFinite(u)||cu>=0&&v(cu)&&!/^(eur|€)$/i.test(v(cu))){if(r.filter(x=>x.trim()).length>2&&!/saldo|kontostand/i.test(r.join()))bad++;return;}if(!u)return;
+    const own=(u<0?an:von).map(v).filter(Boolean),oth=(u<0?von:an).map(v).filter(Boolean);let n=both.map(v).filter(Boolean)[0]||own[0]||(von.length&&an.length?"":oth[0])||"",t=[...new Set(tx.map(v).filter(Boolean))].join(" · ");
+    if(!n&&!t)t=r.filter(x=>/[a-zäöü]{3}/i.test(x)).join(" · ");
+    if(!n){const m=t.match(/(?:auftraggeber|empfänger|zahlungspflichtiger|begünstigter): ?(.+?)(?= (?:buchungstext|kto\/iban|iban|verwendungszweck|ref)\b|$)/i);if(m)n=m[1];}
+    if(!acc&&ac>=0)acc=ktAcc(v(ac));rows.push({d,u:c2(u),n,t});});
+  if(!acc)acc=ktAcc((R.slice(0,hi).map(r=>r.join(" ")).join(" ").match(/DE\d{2}[\d ]{18,24}/)||[""])[0]);const o=ktOut(rows,{acc,bad});if(o)return o;}return null;}
+function ktXml(text){let X;try{X=new DOMParser().parseFromString(text,"application/xml");}catch(e){return null;}const all=(e,n)=>[...e.getElementsByTagNameNS("*",n)],kid=(e,n)=>e&&[...e.children].find(c=>c.localName===n),tx=e=>e?e.textContent.trim():"",dt=e=>tx(e).slice(0,10);
+  if(!all(X,"Ntry").length)return null;let bad=0,von="",bis="",sumB=0,bal=true;const rows=[];
+  [...all(X,"Stmt"),...all(X,"Rpt"),...all(X,"Ntfctn")].forEach(S=>{const f=all(S,"FrToDt")[0];if(f){const a=dt(all(f,"FrDtTm")[0]||all(f,"FrDt")[0]),b=dt(all(f,"ToDtTm")[0]||all(f,"ToDt")[0]);if(dn(a)!==null)von=[von,a].filter(Boolean).sort()[0];if(dn(b)!==null)bis=[bis,b].sort().pop();}
+    const B=c=>{const b=all(S,"Bal").find(b=>c.includes(tx(all(b,"Cd")[0])));return b?parseFloat(tx(kid(b,"Amt")))*(tx(kid(b,"CdtDbtInd"))==="DBIT"?-1:1):null;},o=B(["OPBD","PRCD"]),c=B(["CLBD"]);let s=0;
+    [...S.children].filter(e=>e.localName==="Ntry").forEach(N1=>{if(/PDNG/.test(tx(kid(N1,"Sts"))))return;const a=kid(N1,"Amt"),d=dt(kid(N1,"BookgDt")||kid(N1,"ValDt")),sg=tx(kid(N1,"CdtDbtInd"))==="DBIT"?-1:1,v=parseFloat(tx(a));if(!isFinite(v)||dn(d)===null||a.getAttribute("Ccy")&&a.getAttribute("Ccy")!=="EUR"){bad++;return;}s+=sg*v;
+      const T1=all(N1,"TxDtls"),am=t=>{const i=kid(t,"Amt")||all(t,"TxAmt")[0]&&kid(all(t,"TxAmt")[0],"Amt");return i?parseFloat(tx(i)):NaN;},split=T1.length>1&&Math.abs(sum(T1.map(am))-v)<.01,nm=t=>{const p=all(t,sg<0?"Cdtr":"Dbtr")[0];return p?tx(all(p,"Nm")[0]):"";},us=t=>all(t,"Ustrd").map(tx).join(" ");
+      (split?T1:[T1[0]||N1]).forEach(t=>rows.push({d,u:c2(sg*(split?am(t):v)),n:nm(t),t:[us(t),tx(kid(N1,"AddtlNtryInf"))].filter(Boolean).join(" · ")}));});
+    if(o===null||c===null)bal=null;else if(bal!==null&&Math.abs(o+s-c)>.011)bal=false;});
+  const ac=all(X,"Acct")[0];return ktOut(rows,{acc:ac?ktAcc(tx(all(ac,"IBAN")[0]||all(ac,"Id")[0])):"",bad,von,bis,chk:bal});}
+function ktMt(text){const rows=[];let acc="",cur=null,op=null,cl=null,ok=null;const F=text.replace(/\r/g,"").split(/\n(?=:\d\d[A-Z]?:|-\n|-$)/);
+  const bal=s=>{const m=/^([CD])(\d{6})([A-Z]{3})([\d,]+)/.exec(s);return m?(m[1]==="D"?-1:1)*ktNum(m[4]):null;};let s=0;
+  F.forEach(b=>{const m=/^\s*:(\d\d[A-Z]?):([\s\S]*)$/.exec(b);if(!m)return;const k=m[1],v=m[2].trim();if(k==="25")acc=acc||ktAcc(v.split("/").pop());else if(/^60/.test(k)){op=bal(v);s=0;}else if(/^62/.test(k)){cl=bal(v);if(op!==null&&cl!==null&&ok!==false)ok=Math.abs(op+s-cl)<.011;}
+    else if(k==="61"){const q=/^(\d\d)(\d\d)(\d\d)(\d{4})?(R?[CD])[A-Z]?(\d[\d,.]*)/.exec(v);if(!q){cur=null;return;}let d=ktIso(q[1],q[2],q[3]);if(q[4]){const y=+q[1]+(q[4].slice(0,2)==="12"&&q[2]==="01"?-1:q[4].slice(0,2)==="01"&&q[2]==="12"?1:0);d=ktIso(y,q[4].slice(0,2),q[4].slice(2))||d;}
+      const u=ktNum(q[6])*(q[5]==="D"||q[5]==="RC"?-1:1);if(!d||!isFinite(u)){cur=null;return;}s+=u;rows.push(cur={d,u:c2(u),n:"",t:""});}
+    else if(k==="86"&&cur){const t=v.replace(/\n/g,""),g={};if(/\?\d\d/.test(t))t.split("?").slice(1).forEach(p=>g[p.slice(0,2)]=p.slice(2));const P=(a,b)=>Object.keys(g).filter(k=>+k>=a&&+k<=b).sort().map(k=>g[k]).join("");cur.n=P(32,33).trim();cur.t=Object.keys(g).length?[(P(20,29)+P(60,63)).trim(),g["00"]||""].filter(Boolean).join(" · "):t;const i=cur.t.match(/SVWZ\+(.*?)(?=[A-Z]{4}\+|$)/);if(i)cur.t=i[1].trim()+(g["00"]?" · "+g["00"]:"");cur=null;}});
+  return ktOut(rows,{acc,chk:ok});}
+const ktText=t=>/^\s*(\ufeff)?<\??(xml|document)/i.test(t)||/<\/?\w*:?Ntry>/.test(t.slice(0,2e5))?ktXml(t):/(^|\n):61:/.test(t)?ktMt(t):ktCsv(t);
+// ----- PDF: Zeilen mit Position, damit Soll- und Haben-Spalten erkannt werden -----
+const KTA="(?<![\\d.,])(?:([+\\-−–]) ?)?(\\d{1,3}(?:[. ]\\d{3})+,\\d\\d|\\d+,\\d\\d)(?:\\s?(?:€|EUR))?(?: ?([+\\-−–]|[SH](?![A-Za-zäöü])))?(?![\\d,])",KTB=/^((sepa|basis|online|echtzeit|euro|folge|erst|einmal|termin|dauer|last|sammel|bargeld)[- ]?)*(lastschrift(einzug)?|dauerauftrag(s?gutschrift)?|überweisungs?(gutschrift|auftrag)?|überweisung|gutschrift|gutschr\.?|überw\.?|auftrag|entgelt(abschluss)?|abschluss|kartenzahlung|zahlungseingang|zahlungsausgang|eingang|einzug|lohn|gehalt|rente|miete(?=\s{2})|dauerauftr\.?|lastschr\.?|abbuchung)[\s:·/-]*/i;
+const KTS=/saldo|kontostand|(alter|neuer|anfangs|end)[- ]?stand/;
+const ktIs=t=>{const f=fold(t),L=f.split("\n"),n=L.filter(s=>/^\s*\d{1,2}\.\d{1,2}\./.test(s)&&/\d,\d\d\s*(€|eur)?\s*([+\-−–]|[sh])?\s*$/.test(s)).length;return n>0&&!hgIs(t)&&!hzIs(t)&&(/kontoauszug|umsatz(ubersicht|anzeige|liste)|kontoumsatz|finanzreport|auszugsnummer/.test(f)?1:0)+(KTS.test(f)?1:0)+(n>3&&/\biban\b|buchungstag|valuta|wertstellung/.test(f)?1:0)>1;};
+// Zeilen: {s:Text, it:[{x,w,s}]} je Seite; x fehlt bei Fotos
+function ktLines(pages,year){const all=pages.flat(),f=all.map(l=>fold(l.s)),am=s=>[...s.matchAll(new RegExp(KTA,"g"))].map(m=>({i:m.index,e:m.index+m[0].length,g:/[-−–]/.test((m[1]||"")+(m[3]||""))||m[3]==="S"?-1:m[1]==="+"||m[3]==="+"||m[3]==="H"?1:0,v:ktNum(m[2].replace(/ /g,""))}));
+  // Stichtag des Auszugs: liefert das Jahr für Daten ohne Jahreszahl
+  let E="";all.forEach((l,i)=>{if(i<40||KTS.test(f[i])||/auszug|zeitraum/.test(f[i]))for(const m of l.s.matchAll(/\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/g)){const d=ktIso(m[3],m[2],m[1]);if(d>E&&(/auszug|saldo|kontostand|zeitraum|erstellt|\bbis\b|\bvom\b|datum|stand/.test(f[i])||!E))E=d;}});
+  if(!E){const m=f.join("\n").match(/auszug\D{0,20}\d{1,3} ?\/ ?(20\d\d)/)||f.join("\n").match(/\b(?:0?[1-9]|1[0-2])\/(20\d\d)\b/);E=(m?m[1]:year)+"-12-31";}
+  const dat=(d,m,y)=>{if(y)return ktIso(y,m,d);const Y0=+E.slice(0,4),a=ktIso(Y0,m,d);return a&&dn(a)>dn(E)+40?ktIso(Y0-1,m,d):a;};
+  const rows=[],bal=[];let cols=null,sal=false;
+  pages.forEach(L=>{let cur=null,k=0;L.forEach(l=>{const g=fold(l.s),A=am(l.s);
+    // Kopfzeile mit getrennten Spalten
+    if(!A.length&&l.it&&/(soll|belastung|ausgang|ausgaben|lastschrift)/.test(g)&&/(haben|gutschrift|eingang|einnahmen)/.test(g)&&!/^\s*\d/.test(g)){const p=re=>{const i=l.it.find(i=>re.test(fold(i.s)));return i?i.x+i.w:null;},a=p(/soll|belastung|ausgang|ausgaben|lastschrift/),b=p(/haben|gutschrift|eingang|einnahmen/);if(a!==null&&b!==null&&Math.abs(a-b)>20)cols={a,b};}
+    if(!A.length&&/(buchung|datum|valuta|wert|betrag)/.test(g)&&/betrag|umsatz|soll/.test(g)){sal=/saldo|kontostand/.test(g);if(!/soll|belast|ausg/.test(g))cols=null;}
+    if(/ubertrag/.test(g)){cur=null;return;}if(KTS.test(g)&&A.length){const a=A[A.length-1];bal.push((a.g||1)*a.v);cur=null;return;}
+    const m=/^\s*(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d|\.))?(?:\s*(?:\d{1,2})\.(?:\d{1,2})\.(?:\d{4}|\d{2}(?!\d|\.))?)?\s*(.*)$/.exec(l.s),tail=A.filter((a,i)=>/^\s*([+\-−–SH]|€|EUR|[\d.,\s]|[+\-−–])*$/.test(l.s.slice(a.e))||i===A.length-1);
+    if(m){const d=dat(m[1],m[2],m[3]);if(!d){cur=null;return;}if(!A.length){cur={d,u:null,g:0,n:"",t:m[4],L:[m[4]]};k=0;return;}
+      const a=sal&&tail.length>1?tail[tail.length-2]:A[A.length-1];cur={d,u:a.v,g:a.g,n:"",L:[l.s.slice(l.s.length-m[4].length,a.i).trim()]};if(!a.g&&cols&&l.it)cur.g=ktSide(l,a,cols);rows.push(cur);k=0;return;}
+    if(!cur)return;if(cur.u===null){if(A.length){const a=sal&&tail.length>1?tail[tail.length-2]:A[A.length-1];cur.u=a.v;cur.g=a.g||(cols&&l.it?ktSide(l,a,cols):0);cur.L.push(l.s.slice(0,a.i).trim());rows.push(cur);}else if(++k<4)cur.L.push(l.s.trim());else cur=null;return;}
+    if(/seite \d|blatt \d|bitte beachten|\bbic\b.*\biban\b.*bank|einlagensicher|vorstand|handelsregister|kontoauszug/.test(g)||++k>6){cur=null;return;}cur.L.push(l.s.trim());});});
+  rows.forEach(r=>{const l=r.L.map(s=>s.replace(/\s{2,}/g,"  ").trim()).filter(Boolean);r.h=0;let a=l[0]||"",b=a.replace(KTB,"");if(b!==a)b=b.replace(KTB,"");r.ty=a.slice(0,a.length-b.length).trim();b=b.trim();
+    r.n=(b?b.split(/ {2,}/)[0]:l[1]||r.ty||"").slice(0,70);r.t=[...(b?[b.split(/ {2,}/).slice(1).join(" ")]:[]),...l.slice(b?1:2),r.ty].filter(Boolean).join(" ").slice(0,300);
+    if(!r.g){r.h=1;const q=fold(a+" "+r.t);r.g=/gutschr|zahlungseing|\beingang|haben|\blohn|\bgehalt|einzahlung/.test(q)?1:-1;}});
+  const op=bal[0],cl=bal[bal.length-1],two=bal.length>1,S=()=>sum(rows.map(r=>r.g*r.u));let chk=two?Math.abs(op+S()-cl)<.011:null;
+  // Vorzeichen nicht gedruckt: über Anfangs- und Endsaldo bestimmen
+  if(chk===false){const Q=rows.filter(r=>r.h);if(Q.length&&Q.length<=14){const di=cl-op-S(),hit=[];for(let m=1;m<1<<Q.length&&hit.length<2;m++){let x=0;for(let i=0;i<Q.length;i++)if(m>>i&1)x+=-2*Q[i].g*Q[i].u;if(Math.abs(x-di)<.011)hit.push(m);}if(hit.length===1){Q.forEach((r,i)=>{if(hit[0]>>i&1)r.g*=-1;});chk=true;}}}
+  const unk=chk!==true&&rows.some(r=>r.h);return ktOut(rows.filter(r=>r.u).map(r=>({d:r.d,u:c2(r.g*r.u),n:r.n,t:r.t})),{acc:ktAcc((all.map(l=>l.s).join(" ").match(/DE\d{2}(?: ?\d){18}/)||[""])[0]),chk:chk===null&&unk?false:chk});}
+// Auf welcher Seite steht der Betrag: Soll oder Haben? Verglichen wird der rechte Rand
+function ktSide(l,a,c){let p=0;for(const i of l.it){const q=l.s.indexOf(i.s,p);if(q<0)continue;p=q+i.s.length;if(p>=a.e-3&&/\d,\d\d/.test(i.s)){const x=i.x+i.w;return Math.abs(x-c.a)<Math.abs(x-c.b)?-1:1;}}return 0;}
+async function ktPdf(blob,note){const d=await belPdf(blob),P=[];let o=false;try{const n=Math.min(d.numPages,150);for(let i=1;i<=n;i++){const p=await d.getPage(i),c=await p.getTextContent(),R=[];
+    c.items.forEach(i=>{if(!i.str.trim())return;const x=i.transform[4],y=i.transform[5],hh=Math.abs(i.height||i.transform[3])||9;let r=R.find(r=>Math.abs(r.y-y)<Math.min(r.h,hh)*.5);if(!r)R.push(r={y,h:hh,it:[]});r.it.push({x,w:i.width,s:i.str,h:hh});});
+    if(sum(R.flatMap(r=>r.it.map(i=>i.s.length)))<40){note("ocr",n>1?i+"/"+n:"");o=true;P.push((await ocr(await pageCanvas(p,1900))).split("\n").filter(s=>s.trim()).map(s=>({s})));}
+    else P.push(R.sort((a,b)=>b.y-a.y).map(r=>{let e=null,s="";r.it.sort((a,b)=>a.x-b.x).forEach(i=>{if(e!==null){const g=i.x-e;s+=g>i.h*1.2?"   ":g>i.h*.15?" ":"";}s+=i.s;e=i.x+i.w;});return{s,it:r.it};}));p.cleanup();}
+  }finally{d.loadingTask.destroy();}return{P,ocr:o};}
+// ZIP (Banken liefern CAMT-Dateien oft gepackt)
+async function ktZip(blob){const u=new Uint8Array(await blob.arrayBuffer()),v=new DataView(u.buffer),out=[];let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;let p=v.getUint32(e+16,true);
+  for(let i=Math.min(400,v.getUint16(e+10,true));i>0;i--){if(v.getUint32(p,true)!==0x02014b50)break;const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),n=new TextDecoder().decode(u.slice(p+46,p+46+nl)),o=v.getUint32(p+42,true);p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+    if(!/\.(xml|csv|txt|sta|mt940|940|pdf)$/i.test(n)||/__MACOSX/.test(n)||us>BMAX)continue;const s=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),d=u.slice(s,s+cs),b=m===8?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob():new Blob([d]);out.push(new File([b],n.split("/").pop(),{type:/pdf$/i.test(n)?"application/pdf":"text/csv"}));}return out;}
+// ----- Ablage: eine eigene, einheitliche CSV je Datei in der Gerätedatenbank -----
+const ktEnc=R=>new Blob(["Buchungstag;Betrag;Name;Verwendungszweck\r\n"+R.map(r=>[r.d.split("-").reverse().join("."),r.u.toFixed(2).replace(".",","),r.n,r.t].map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(";")).join("\r\n")+"\r\n"],{type:"text/csv"});
+async function ktPut(K,name,hash,y){let b=(y.belege||[]).find(x=>x.kt);const f={id:"k"+uid()+uid(),n:name,hash,von:K.von,bis:K.bis,acc:K.acc,c:K.rows.length,...(K.chk===null?{}:{chk:K.chk?1:0}),...(K.bad?{bad:K.bad}:{}),...(K.ocr?{ocr:1}:{})};
+  await BDB.put({id:f.id,name,type:"text/csv",blob:ktEnc(K.rows)});if(!b)(y.belege=y.belege||[]).push(b={id:"b"+uid()+uid(),fn:name,type:"text/csv",size:0,hash:"",sc:"main",at:new Date().toISOString().slice(0,10),sup:T("kt_h"),nr:"",date:"",pos:[{a:"",b:0,src:""}],h:[],done:false,kt:{f:[],sel:{},ov:{},tk:{},s:[]}});
+  b.kt.f.push(f);b.fn=b.kt.f.length===1?name:T("kt_files",{n:b.kt.f.length});b.done=false;return b;}
+// Dateien zusammenführen; überlappende Auszüge desselben Kontos zählen nur einmal
+function ktMerge(F){const M=[],W=r=>new Set(kf(r.n+" "+r.t).split(" ").filter(w=>w.length>3));F.forEach(({f,rows},fi)=>{const used=new Set();rows.forEach(r=>{const w=W(r),i=M.findIndex((m,i)=>m.fi!==fi&&!used.has(i)&&m.r.d===r.d&&Math.abs(m.r.u-r.u)<.005&&(f.acc&&m.acc?f.acc===m.acc:!w.size||!m.w.size||[...w].some(x=>m.w.has(x))));if(i>=0){used.add(i);return;}M.push({r,w,fi,acc:f.acc});});});
+  const C={};return M.map(m=>m.r).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(r=>{const h=ktH([r.d,r.u,kf(r.n).split(" ").slice(0,3).join(" ")].join("|")),n=C[h]=(C[h]||0)+1;return{...r,id:h+(n>1?"."+n:""),x:dn(r.d)};});}
+// Werte am Vertrag setzen und beim Löschen oder erneuten Prüfen zurücknehmen
+function ktUndo(b){const k=b.kt;if(!k||!k.r)return;Object.entries(k.r).forEach(([id,r])=>{const q=sgFind(id);if(q)Object.entries(r).forEach(([f,v])=>{if(JSON.stringify(q.d[f]??null)!==JSON.stringify((k.m[id]||{})[f]??null))return;if(v===null)delete q.d[f];else q.d[f]=v;});});delete k.r;KT.re=1;}
+function ktApply(b){const k=b.kt;if(!k||!k.m)return;k.r={};Object.entries(k.m).forEach(([id,m])=>{const q=sgFind(id);if(!q)return;const r=k.r[id]={};Object.entries(m).forEach(([f,v])=>{r[f]=q.d[f]??null;if(v===null)delete q.d[f];else q.d[f]=v;});});KT.re=1;}
+// ----- Mieteingänge je Mieter: Monat für Monat; eine Teilzahlung deckt zuerst die Vorauszahlung, dann die Kaltmiete (§ 366 Abs. 2 BGB) -----
+const ktMon=(a,b)=>{const L=[];let c=a;while(c<b){const d=new Date(c*DAY),y=d.getUTCFullYear(),m=d.getUTCMonth(),n=Date.UTC(y,m+1,1)/DAY,s=Date.UTC(y,m,1)/DAY;L.push({y,m,a:s,b:n,k:y*12+m});c=n;}return L;};
+function ktPay(Ps,rows,cov){const M=ktMon(Math.min(...Ps.map(p=>p.a)),Math.max(...Ps.map(p=>p.b))),B=M.map(m=>({m,cov:cov(m.k),L:Ps.map(p=>{let km=0,vz=0;p.e.forEach(q=>{const w=Math.max(0,Math.min(q.b,m.b)-Math.max(q.a,m.a))/(m.b-m.a);km+=N(q.km)*w;vz+=N(q.vz)*w;});return{p,km:c2(km),vz:c2(vz),k0:c2(km),v0:c2(vz)};})}));
+  const soll=c2(sum(B.filter(b=>b.cov).flatMap(b=>b.L.map(l=>l.km+l.vz)))),one=Ps.map(p=>c2(p.km+p.vz));let pool=0;const R=rows.map(r=>({...r}));
+  // Rückgabe gegen die passende Zahlung aufrechnen
+  R.filter(r=>r.u<0).forEach(r=>{const g=R.filter(q=>q.u>0&&!q.z&&Math.abs(q.u+r.u)<.005&&q.x<=r.x).pop();if(g)g.z=r.z=1;else{pool+=r.u;r.z=1;}});
+  const pay=(v,b,o)=>{["vz","km"].forEach(f=>o.forEach(i=>{const l=b.L[i],t=Math.min(v,l[f]);l[f]=c2(l[f]-t);v=c2(v-t);}));return v;},A=Ps.map((_,i)=>i);
+  R.filter(r=>!r.z).forEach(r=>{const d=new Date(r.x*DAY),k=d.getUTCFullYear()*12+d.getUTCMonth(),b=B[Math.min(B.length-1,Math.max(0,k-B[0].m.k))],i=Ps.length>1?one.findIndex(v=>Math.abs(v-r.u)<.005):-1;pool+=pay(i<0?r.u:pay(r.u,b,[i]),b,A);});
+  pool=c2(pool);B.forEach(b=>{if(b.cov&&pool>0)pool=pay(pool,b,A);});
+  // Monate ohne Kontoauszug gelten als bezahlt wie vereinbart
+  B.forEach(b=>{if(!b.cov)b.L.forEach(l=>l.km=l.vz=0);});
+  const C=B.filter(b=>b.cov),rest=c2(sum(C.flatMap(b=>b.L.map(l=>l.km+l.vz)))),miss=C.filter(b=>{const s=sum(b.L.map(l=>l.k0+l.v0));return s>0&&sum(b.L.map(l=>l.km+l.vz))>=s-.005;}).map(b=>b.m);
+  return{soll,rest,miss,over:pool>0?c2(pool):0,ist:c2(sum(rows.map(r=>r.u))),all:C.length===B.length,P:Ps.map((p,i)=>{const L=C.map(b=>b.L[i]),full=C.filter(b=>{const l=b.L[i];return l.k0+l.v0>0&&l.km+l.vz>=l.k0+l.v0-.005&&p.a<=b.m.a&&p.b>=b.m.b;}).length,vf=c2(sum(L.map(l=>l.vz))),kf0=c2(sum(L.map(l=>l.km))),vz=c2(p.vzS-vf);
+    return{p,full,vf,kf:kf0,vz};})};}
+// Werte, die in den Vertrag geschrieben werden
+function ktVals(q,arr,all){const p=q.p,m={};if(q.vf<.01&&q.kf<.01){if(all)m[p.id]={vzg:null,verz:null,vm:null,vr:null};}
+  else if(arr){const r=c2(q.kf-q.full*p.km),auto=c2(p.vzS-q.full*p.vz);m[p.id]={verz:true,vm:q.full||null,vr:r>.005?r:null,vzg:Math.abs(auto-q.vz)>.01?q.vz:null};}else m[p.id]={verz:null,vm:null,vr:null,vzg:q.vf>.005?q.vz:null};
+  if(m[p.id]&&"verz" in m[p.id])p.e.forEach(e=>{if(e.sid!==p.id&&e.sd.verz)m[e.sid]={verz:null};});return m;}
 // ---------- v36: DATEV-Buchungsstapel (EXTF/DTVF, Kategorie 21) importieren ----------
 const dvNum=s=>{const t=String(s||"").trim();return t?parseFloat(/,/.test(t)?t.replace(/\./g,"").replace(",","."):t):NaN;};
 // Übliche Konten: Kostenart, "-" = nicht umlagefähig, "" = nur Name
@@ -2530,7 +2691,7 @@ const DVK={"03":{2100:["-","Zinsen"],2375:["grundsteuer","Grundsteuer"],4230:["h
   "04":{6220:["-","Abschreibungen"],6300:["","Sonstige Aufwendungen"],6320:["heizkosten","Heizung"],6325:["","Gas, Strom, Wasser"],6330:["reinigung","Reinigung"],6335:["-","Instandhaltung"],6345:["","Sonstige Raumkosten"],6400:["versicherung","Versicherungen"],6430:["","Sonstige Abgaben"],6825:["-","Rechts- und Beratungskosten"],6827:["-","Abschlusskosten"],6830:["-","Buchführungskosten"],6855:["-","Kosten des Geldverkehrs"],7310:["-","Zinsen"],7320:["-","Zinsen"],7680:["grundsteuer","Grundsteuer"]}};
 const DVX={"03":/^(4|2[0-4])/,"04":/^([56]|7[3-6])/},DVREP=/reparatur|instandsetz|instandhalt|austausch|erneuer|ersatzteil|sanierung|modernisier/,DVNU=/rechtsanw|anwalt|steuerber|buchfuhr|kontofuhr|bankgebuhr|zinsen|darlehen|tilgung|abschreib|\bafa\b|(haus|miet|weg-?|objekt)verwalt|verwalterg|verwalterv|\bkfz|maklerprov/;
 async function dvText(blob){const u=await blob.arrayBuffer();try{return new TextDecoder("utf-8",{fatal:true}).decode(u);}catch(e){return new TextDecoder("windows-1252").decode(u);}}
-function dvCsv(t){const R=[];let r=[],s="",q=false;t=t.replace(/^\ufeff/,"");for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){s+='"';i++;}else q=false;}else s+=c;}else if(c==='"'&&!s)q=true;else if(c===";"){r.push(s);s="";}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(s);s="";if(r.length>1||r[0])R.push(r);r=[];}else s+=c;}
+function dvCsv(t,S=";"){const R=[];let r=[],s="",q=false;t=t.replace(/^\ufeff/,"");for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){s+='"';i++;}else q=false;}else s+=c;}else if(c==='"'&&!s)q=true;else if(c===S){r.push(s);s="";}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(s);s="";if(r.length>1||r[0])R.push(r);r=[];}else s+=c;}
   r.push(s);if(r.length>1||r[0])R.push(r);return R;}
 // Liefert {rows,...} oder {err}
 function dvParse(text,year){const R=dvCsv(text),H=R[0]||[],hd=/^(EXTF|DTVF)$/.test(H[0]);if(hd&&+H[2]!==21)return{err:"dv_kat",n:H[3]||H[2]};
@@ -2662,7 +2823,7 @@ const vzRow=(id,d,nc,seg)=>`<tr class="vzrow"><td colspan="${nc}"><div class="vz
       <span class="vzs" id="vzs-${id}"></span></div></td></tr>`;
 // Zusatzzeile je Vertrag: Zeitraum, tatsächlich gezahlte Vorauszahlung, neue Anschrift nach dem Auszug
 const mwInfo=(s,P,nc)=>s.vt!=="own"?"":`<tr class="mwr"><td colspan="${nc}"><div class="subb"><span class="subt">${rngK(s.a,s.b)}</span><label>${T("mw_vzg")} <input type="number" id="vzg-${s.id}" ${sgIn(s.id,"vzg",s.d.vzg,'step="any" min="0"')}></label>${s.b<P.b?`<label class="mwa">${T("mw_adr")} <input type="text" ${sgIn(s.id,"adr",s.d.adr,`placeholder="${T("mw_adrp")}"`)}></label>`:""}</div></td></tr>`;
-function mwRows(u,nc,cols){const o=O(),y=Y();if(!y||!hasMw(u,y))return"";const P=perOf(o,y),S=segsOf(o,y,u,P),g=isGarU(u),d=y.u[u.id],b=S.find(s=>s.base);let h=b?mwInfo(b,P,nc):"";
+function mwRows(u,nc,cols){const o=O(),y=Y();if(!y)return"";const P=perOf(o,y),S=segsOf(o,y,u,P);if(!hasMw(u,y))return S[0]&&has((y.u[u.id]||{}).vzg)?mwInfo(S[0],P,nc):"";const g=isGarU(u),d=y.u[u.id],b=S.find(s=>s.base);let h=b?mwInfo(b,P,nc):"";
   [...d.mw].sort((a,b)=>String(a.ab).localeCompare(String(b.ab))).forEach(s=>{const vt=s.vt??"own",li=vt.startsWith("w:"),hu=li&&o.units.find(q=>q.id===vt.slice(2)),nov=["leer","selbst","aus"].includes(vt),seg=S.find(q=>q.id===s.id),bad=!seg||dn(s.ab)<=P.a,num=(f,off)=>`<input type="number" ${sgIn(s.id,f,off?"":s[f],`step="any" style="width:90px"${off?' disabled placeholder="–"':f==="pers"&&vt==="leer"?' placeholder="1"':""}`)}>`;
     const C={mieter:()=>`<span class="pic d-only">${ic("user")}</span><input type="text" ${sgIn(s.id,"mieter",li?(hu?mOf(hu,y):""):nov&&vt!=="aus"?"":s.mieter,`style="width:160px"${li||nov?" disabled":""}`)}>`,
       vt:()=>{let g=null,q="";VTO(u,vt).forEach(([k,l,gr])=>{if(gr!==g){if(g!==null)q+="</optgroup>";q+=gr?`<optgroup label="${gr}">`:"<optgroup>";g=gr;}q+=`<option value="${k}"${vt===k?" selected":""}>${l}</option>`;});return`<select data-sg="${s.id}" data-f="vt" style="width:170px">${q}</optgroup></select>`;},
@@ -2980,6 +3141,98 @@ document.addEventListener("change",e=>{const d=e.target.dataset||{};if(d.usb||d.
 function usRc(x,q,add){const G=usC(x).filter(c=>c.u.art==="Gewerbe"),n=c=>`<b>${esc(c.n+(c.mieter?" ("+c.mieter+")":""))}</b>`;
   G.forEach(c=>{if(ustOn(c)){if(q("uv:"+c.id,"us_q_v",{n:n(c)})==="n")add("r","us_a_v",{n:n(c)},"t:angaben");}else if(q("ut:"+c.id,"us_q_t",{n:n(c)})==="j")add("r","us_a_t",{n:n(c)},"t:angaben");});
   if(x.P.some(p=>p.ust)&&!String(O().stnr||"").trim())add("r","us_a_st",{},"t:angaben");}
+// ---------- v52: Kontoauszug zuordnen und prüfen ----------
+const KTNO=/kaution|nachzahl|(?<!voraus)abrechnung|guthaben|schaden|erstattung/,KTRL=/ruckl|retour|ruckgabe|nicht eingel|storno/,KTRE=/\bmiete\b|miet(e|zahlung)|nebenkosten|\bnk\b|pacht|stellplatz|garage|wohnung/,KTPV=/(kranken|lebens|renten|unfall|hausrat|rechtsschutz|berufsunfahig|reise|zahnzusatz|pflege)\s?-?versicherung|privathaftpflicht|private? haftpflicht|tierhalter/,
+  KTST=new Set("herr herrn frau familie fam gmbh und der die das firma dr prof ohg mbh eheleute von van mieter wohnung".split(" "));
+const ktWords=s=>kf(s).split(" ").filter(w=>w.length>2&&!KTST.has(w));
+const ktSum=()=>{const c={};return p=>c[p.id]??(c[p.id]=c2(p.km+p.vz));};
+// Buchungen eines Jahres den Mietern und Kostenarten zuordnen
+function ktBuild(){const D=KT.d,o=O(),y=Y(),P=perOf(o,y),mem=o.konto||{},one=ktSum(),me=ktWords(o.vermieter||"");
+  const cov=new Set();D.b.kt.f.forEach(f=>ktMon(dn(f.von),dn(f.bis)+1).forEach(m=>cov.add(m.k)));D.cov=k=>cov.has(k);D.P=P;
+  // ein Eintrag je Mieter, auch wenn er mehrere Verträge hat
+  const Tn=new Map();X.P.forEach(p=>{const n=ktWords(p.mieter);if(!n.length)return;const k=n.slice().sort().join(" ");if(!Tn.has(k))Tn.set(k,{k,n:p.mieter,w:n,Ps:[],rows:[]});Tn.get(k).Ps.push(p);});const L=[...Tn.values()],uq=w=>L.filter(t=>t.w.includes(w)).length===1;
+  L.forEach(t=>t.one=[c2(sum(t.Ps.filter(p=>p.b>=P.b||t.Ps.length===1).map(one))),...t.Ps.map(one)].filter(v=>v>0));
+  const other=new Map();Object.values(DB.objs).forEach(q=>{if(q!==o)Object.values(q.years||{}).forEach(z=>(z.belege||[]).forEach(b=>b.kt&&b.done&&(b.kt.s||[]).forEach(s=>other.set(s,q.name||""))));});
+  const own=kf(o.strasse||""),str=Object.values(DB.objs).filter(q=>q!==o).map(q=>({n:q.name||q.strasse,s:kf(q.strasse||"").replace(/ str(asse)?\b/,"str"),w:Object.values(q.years||{}).flatMap(z=>Object.values(z.u||{}).map(d=>d.mieter)).concat((q.units||[]).map(u=>u.mieter)).map(ktWords).filter(w=>w.length>1)})).filter(q=>q.s.length>6||q.w.length);
+  const find=r=>{const W=new Set(kf(r.n+" "+r.t).split(" ")),all=L.filter(t=>t.w.every(w=>W.has(w)));if(all.length===1)return{t:all[0]};if(all.length>1)return{t:all.sort((a,b)=>b.w.length-a.w.length)[0]};
+    const f=fold(r.n+" "+r.t),rent=KTRE.test(f)||/jobcenter|sozialamt|wohngeld/.test(f),am=t=>t.one.some(v=>Math.abs(v-Math.abs(r.u))<.005),s=L.filter(t=>t.w.some(w=>w.length>3&&uq(w)&&W.has(w)));if(s.length===1&&(am(s[0])||rent))return{t:s[0],q:!am(s[0])};
+    const a=L.filter(am);return rent&&a.length===1&&r.u>0?{t:a[0],q:1}:null;};
+  const G=new Map(),In=new Map();let out=0;D.noT=0;
+  D.R.forEach(r=>{const inY=r.x>=P.a&&r.x<P.b,f=fold(r.n+" "+r.t),pk=kf(r.n).split(" ").filter(w=>w&&!/\d/.test(w)).slice(0,4).join(" ")||kf(r.t).split(" ").filter(w=>w&&!/\d/.test(w)).slice(0,3).join(" ");r.pk=pk;r.q=r.why="";r.def=0;
+    if(r.x<P.a-10||r.x>=P.b+31){out++;return;}
+    const dup=other.has(r.id)?["kt_dup",{n:other.get(r.id)}]:null,kw=artOf(f);let t=null;
+    const ps=D.sel["p:"+pk]??(mem.p||{})[pk];if(r.u>0&&ps!==undefined)t=ps?{t:L.find(t=>t.k===ps)}:null;else if(!(r.u<0&&kw&&!KTRL.test(f)))t=find(r);
+    const fr=str.find(q=>q.s.length>6&&kf(f).replace(/ str(asse)?\b/,"str").includes(q.s)&&!(own&&kf(f).includes(own)));
+    if(t&&t.t){r.def=!inY||dup||(r.u<0?!KTRL.test(f):KTNO.test(f)&&!t.t.one.some(v=>Math.abs(v-r.u)<.005))?0:1;r.why=dup||(!inY?["kt_r_out"]:!r.def?[r.u<0?"kt_r_ausz":"kt_r_sonst"]:t.q?["kt_r_q"]:"");r.fern=!inY;t.t.rows.push(r);return;}
+    if(!inY){out++;return;}
+    if(r.u>0&&!kw){const k="p:"+pk;if(!In.has(k))In.set(k,{k,pk,n:r.n||r.t,rows:[]});const oth=!ps&&str.find(q=>q.w.some(w=>w.every(x=>kf(f).split(" ").includes(x))));r.why=dup||(oth||fr?["kt_r_obj",{n:(oth||fr).n}]:"");In.get(k).rows.push(r);return;}
+    let a="",why="";if(fr)why="obj";else if(DVREP.test(f))why="rep";else if(/hausgeld|wohngeld|\bweg\b.*(verwalt|konto|gemeinschaft)|eigentumergemeinschaft/.test(f))why="hg";else if(KTPV.test(f)||DVNU.test(f)&&kw!=="grundsteuer")why="nu";else if(kw&&!(me.length&&me.every(w=>kf(r.n).split(" ").includes(w))&&kw!=="grundsteuer"))a=kw;else if(/grundbesitzabgab|grundabgab|abgabenbescheid|stadtkasse|gemeindekasse/.test(f))why="gb";else if(me.length&&me.every(w=>kf(r.n).split(" ").includes(w)))why="own";else why="unk";
+    const tg=a?belTarget([{a,b:0,src:r.n+" "+r.t}],y.items,r.n+" "+r.t)[0]:{a:"",it:""},it=tg.it&&itById(tg.it),key=["k",pk,why||a,it&&it.art==="eigen"?fold(it.name).trim():""].join("|");let g=G.get(key);
+    if(!g){g={key,pk,why,a:tg.a,it:tg.it||"",n:r.n||r.t||r.ty||"",rows:[],abs:0};if(fr)g.obj=fr.n;const s=D.sel[key],m=(mem.k||{})[key],I=y.items;if(s!==undefined){g.it=s.startsWith("i:")&&itById(s.slice(2))?s.slice(2):"";g.a=s.startsWith("a:")?s.slice(2):g.it?itById(g.it).art:"";g.usr=1;if(!s)g.why="off";}
+      else if(m){const mi=m.a==="eigen"?I.find(i=>i.art==="eigen"&&fold(i.name||"")===m.n):null;if(!m.a){g.a=g.it="";g.why="off";}else if(m.a!=="eigen"||mi){g.a=m.a;g.it=mi?mi.id:(I.find(i=>i.art===m.a)||{}).id||"";}}
+      // Für diese Kostenart gibt es schon Belege: nicht doppelt übernehmen
+      if(!g.usr&&(g.a||g.it)){const z=posIt({a:g.a,it:g.it}),O1=z?curBel().filter(x=>!x.kt&&x.pos.some(p=>p.on&&p.it===z.id)):[];if(O1.length){g.had=sum(O1.flatMap(x=>x.pos.filter(p=>p.on&&p.it===z.id).map(p=>N(p.ab))));g.hn=itLab(z);g.a=g.it="";g.why="bel";}}
+      G.set(key,g);}
+    if(/abschlag|vorauszahl|teilbetrag/.test(f))g.abs=1;r.def=dup?0:1;r.why=dup||(r.u>0?["kt_r_gut"]:"");g.rows.push(r);});
+  // Dauerauftrag Ende Dezember für Januar: zählt, wenn im Jahr eine Zahlung fehlt, und entfällt, wenn eine zu viel da ist
+  L.forEach(t=>{t.rows.sort((a,b)=>a.x-b.x);const J=t.rows.filter(r=>r.def&&r.u>0);if(!J.length)return;const q=()=>ktPay(t.Ps,t.rows.filter(ktOn),D.cov),z=q(),e=t.rows.filter(r=>r.fern&&r.x<P.a&&r.u>0).pop(),l=J[J.length-1];
+    if(e&&z.rest>=e.u-.005&&t.one.some(v=>Math.abs(v-e.u)<.005)&&J[0].x-e.x>20){e.def=1;e.why=["kt_r_jan"];}
+    else if(z.over>=l.u-.005&&l.x>=P.b-7&&!t.rows.some(r=>r.fern&&r.def)){l.def=0;l.why=["kt_r_next"];}});
+  D.T=L;D.G=[...G.values()].sort((x,y)=>(x.a||x.it?0:1)-(y.a||y.it?0:1)||(x.why==="bel"?0:1)-(y.why==="bel"?0:1)||Math.abs(sum(y.rows.map(r=>r.u)))-Math.abs(sum(x.rows.map(r=>r.u))));D.In=[...In.values()].sort((a,b)=>sum(b.rows.map(r=>r.u))-sum(a.rows.map(r=>r.u)));D.out=out;
+  L.forEach(t=>{const k=D.tk[t.k]||{},q=t.q=ktPay(t.Ps,t.rows.filter(ktOn),D.cov);t.has=t.rows.some(ktOn);t.on=t.has&&(k.on===undefined?true:!!k.on);t.arr=k.arr===undefined?q.miss.length>0:!!k.arr;});}
+const ktOn=r=>{const v=KT.d.ov[r.id];return v!==undefined?!!v:!!r.def;};
+const ktGs=g=>c2(-sum(g.rows.filter(ktOn).map(r=>r.u)));
+const ktML=L=>{const s=L.map(m=>new Date(Date.UTC(m.y,m.m,1)).toLocaleDateString(LANG==="de"?"de-DE":LANG,{month:"long",timeZone:"UTC"}));return s.length>4?T("kt_mon",{n:s.length}):s.join(", ");};
+const ktPos=()=>KT.d.G.filter(g=>(g.a||g.it)&&g.rows.some(ktOn)).map(g=>{const n=g.rows.filter(ktOn).length;return{a:g.a,it:g.it,b:ktGs(g),src:g.n.slice(0,80)+" · "+T(n===1?"dv_n1":"dv_n",{n})};});
+function ktNotes(){const D=KT.d,seen={},own={id:D.b.id,kt:1,pos:D.b.pos||[]},put=(e,L)=>$(e).innerHTML=L.map(([t,w])=>`<span class="${w===1?"w":w===2?"g":""}">${esc(t)}</span>`).join("");let tot=0,cnt=0,vz=0,mt=0;
+  D.T.forEach((t,i)=>{if(!t.rows.length)return;const q=t.q,L=[];$("ktta-"+i).textContent=eur(q.ist,2);$("ktt-"+i).classList.toggle("off",!t.on);
+    if(t.has){const v=c2(sum(q.P.map(x=>x.vz)));if(t.on){mt++;vz+=v;}if(!q.soll)L.push([T("kt_n_soll"),1]);else if(q.rest<.01)L.push([T("kt_n_ok"),2]);else{L.push([q.miss.length?T("kt_n_miss",{m:ktML(q.miss),v:eur(q.rest,2)}):T("kt_n_less",{v:eur(q.rest,2)}),1]);}
+      if(q.over)L.push([T("kt_n_over",{v:eur(q.over,2)}),1]);L.push([T("kt_n_vz",{v:eur(v,2),s:eur(sum(t.Ps.map(p=>p.vzS)),2)}),0]);}else L.push([T("kt_n_none"),1]);put("kttn-"+i,L);
+    const A=$("ktar-"+i);A.hidden=!(t.has&&q.rest>.009&&t.on);A.querySelector("input").checked=t.arr;const C=$("ktto-"+i);C.checked=t.on;C.disabled=!t.has;});
+  D.G.forEach((g,i)=>{const s=ktGs(g),n=g.rows.filter(ktOn).length,on=(g.a||g.it)&&n>0,L=[];if(on){tot+=s;cnt+=n;}$("ktga-"+i).textContent=eur(s,2);$("ktg-"+i).classList.toggle("off",!on);
+    if(on){const art=g.it?(itById(g.it)||{}).art:g.a;L.push(posNote({a:g.a,it:g.it,b:s},own,seen));if(art==="heizkosten")L.push([T("kt_n_heiz"),1]);else if(g.abs)L.push([T("dv_abs"),1]);}
+    else if(!(g.a||g.it))L.push([T(g.why==="bel"?"kt_w_bel":g.why==="hg"?"kt_w_hg":g.why==="obj"?"kt_w_obj":g.why==="own"?"kt_w_own":"dv_w_"+(g.why||"off"),{v:eur(g.had||0,2),a:g.hn||"",n:g.obj||""}),/^(unk|gb|hg|bel)$/.test(g.why)?1:0]);put("ktgn-"+i,L);});
+  $("ktSum").innerHTML=`<span>${T("kt_s_k",{n:cnt})} <b>${eur(tot,2)}</b></span><span>${T(mt===1?"kt_s_m1":"kt_s_m",{n:mt})} <b>${eur(vz,2)}</b></span>`;$("ktOk").disabled=!!D.demo;}
+const ktRows=R=>`<details><summary>${T(R.length===1?"dv_show1":"dv_show",{n:R.length})}</summary>${R.map(r=>`<label class="dvr"><input type="checkbox" data-ktr="${r.id}"${ktOn(r)?" checked":""}><span class="dvd">${dDe(r.x)}</span><span class="dvt">${esc([r.n,r.t].filter(Boolean).join(" · ")||"–")}${r.why?`<small class="w">${esc(T(...r.why))}</small>`:""}</span><span class="dvb">${eur(r.u,2)}</span></label>`).join("")}</details>`;
+function ktRender(){const D=KT.d,F=D.b.kt.f,P=D.P,y=O().curYear,hs=[],open=new Set([...document.querySelectorAll("#ktDlg details[open]")].map(e=>e.closest(".dvg").dataset.k)),un=ktMon(P.a,P.b).filter(m=>!D.cov(m.k)),von=F.map(f=>f.von).sort()[0],bis=F.map(f=>f.bis).sort().pop();
+  if(D.demo)hs.push(["info","kt_h_demo"]);const inP=D.R.some(r=>r.x>=P.a&&r.x<P.b);if(!inP)hs.push(["warn","kt_h_year",{y,r:dDe(dn(von))+" – "+dDe(dn(bis))}]);else if(un.length)hs.push(["warn","kt_h_gap",{m:ktML(un)}]);
+  const bad=F.filter(f=>f.chk===0),ln=sum(F.map(f=>N(f.bad)));if(bad.length)hs.push(["warn","kt_h_chk",{n:bad.map(f=>f.n).join(", ")}]);else if(F.every(f=>f.chk===1))hs.push(["ok","kt_h_ok"]);if(F.some(f=>f.ocr))hs.push(["warn","kt_h_ocr"]);if(ln)hs.push(["warn","dv_h_bad",{n:ln}]);if(D.out&&inP)hs.push(["info",D.out===1?"kt_h_out1":"kt_h_out",{n:D.out}]);
+  $("ktT").textContent=T(D.demo?"kt_demo_t":"kt_h");
+  $("ktMeta").innerHTML=`<p class="dvi">${esc([F.length===1?F[0].n:T("kt_files",{n:F.length}),dDe(dn(von))+" – "+dDe(dn(bis)),T("dv_n",{n:D.R.length})].filter(Boolean).join(" · "))}</p>`+hs.map(([c,k,p])=>`<p class="bh${c==="info"?"":" "+c}">${ic(c==="warn"?"alert":c==="ok"?"check":"info")}<span>${esc(T(k,p))}</span></p>`).join("");
+  let h=`<h3>${T("kt_in")}</h3>`;const Tn=D.T.filter(t=>t.rows.length),No=D.T.filter(t=>!t.rows.length);
+  h+=D.T.map((t,i)=>{if(!t.rows.length)return"";const u=[...new Set(t.Ps.flatMap(p=>p.e.map(q=>q.n)))].join(" + ");return`<div class="dvg" id="ktt-${i}" data-k="${esc(t.k)}"><div class="dvh"><div><b>${esc(t.n)}</b><small>${esc(u)} · ${T("kt_soll",{v:eur(t.q.soll,2)})}</small></div><span class="dva" id="ktta-${i}"></span></div><div class="dvn" id="kttn-${i}"></div>
+    <label class="uchk"><input type="checkbox" id="ktto-${i}" data-kto="${i}"><span>${T("kt_take_vz")}</span></label><label class="uchk" id="ktar-${i}"><input type="checkbox" data-kta="${i}"><span>${T("kt_take_arr")}</span></label>${ktRows(t.rows)}</div>`;}).join("");
+  if(!D.T.length)h+=`<p class="note">${T("kt_nomi")}</p>`;else if(No.length)h+=`<p class="bh warn">${ic("alert")}<span>${esc(T("kt_nopay",{n:No.map(t=>t.n).join(", ")}))}</span></p>`;
+  let sec="";h+=D.G.map((g,i)=>{const s=g.a||g.it?"kt_out":"kt_skip",hh=s!==sec?`<h3>${T(s)}</h3>`:"";sec=s;return hh+`<div class="dvg" id="ktg-${i}" data-k="${esc(g.key)}"><div class="dvh"><div><b>${esc(g.n||"–")}</b><small>${esc(dvTitle([...new Set(g.rows.map(r=>r.t).filter(Boolean))]))}</small></div><span class="dva" id="ktga-${i}"></span></div>
+      <select data-ktg="${i}" aria-label="${T("c_cost")}">${posOpts({a:g.a,it:g.it},T("dv_no"))}</select><div class="dvn" id="ktgn-${i}"></div>${ktRows(g.rows)}</div>`;}).join("");
+  if(D.In.length)h+=`<h3>${T("kt_oth")}</h3>`+D.In.map((g,i)=>`<div class="dvg off" data-k="${esc(g.k)}"><div class="dvh"><div><b>${esc(g.n||"–")}</b><small>${esc(dvTitle([...new Set(g.rows.map(r=>r.t).filter(Boolean))]))}</small></div><span class="dva">${eur(sum(g.rows.map(r=>r.u)),2)}</span></div>
+      ${D.T.length?`<select data-kti="${i}" aria-label="${T("kt_who")}"><option value="">${T("dv_no")}</option>${D.T.map(t=>`<option value="${esc(t.k)}">${esc(T("kt_rent",{n:t.n}))}</option>`).join("")}</select>`:""}<div class="dvn">${[...new Set(g.rows.filter(r=>r.why).map(r=>T(...r.why)))].map(s=>`<span class="w">${esc(s)}</span>`).join("")}</div>${ktRows(g.rows).replace(/<input type="checkbox"[^>]*>/g,"<span></span>")}</div>`).join("");
+  $("ktList").innerHTML=h;document.querySelectorAll("#ktList .dvg").forEach(e=>{const d=e.querySelector("details");if(d&&open.has(e.dataset.k))d.open=true;});ktNotes();}
+const ktRe=()=>{const s=$("ktBody").scrollTop;ktBuild();ktRender();$("ktBody").scrollTop=s;};
+function ktShow(b,R,demo){const k=b.kt;KT.d={b,R,demo,sel:{...(k.sel||{})},ov:{...(k.ov||{})},tk:JSON.parse(JSON.stringify(k.tk||{}))};const dl=$("ktDlg");$("ktMeta").innerHTML=$("ktList").innerHTML="";ktBuild();ktRender();$("ktOk").hidden=!!demo;cbClose();if(!dl.open)dl.showModal();dl.focus();$("ktBody").scrollTop=0;}
+async function ktLoad(b){const F=[];for(const f of b.kt.f){const g=await BDB.get(f.id).catch(()=>null);if(!g)return null;F.push({f,rows:(ktCsv(await dvText(g.blob))||{rows:[]}).rows});}return ktMerge(F);}
+async function ktOpen(b){const R=await ktLoad(b);if(!R){bMsg(T("bl_gone"));$("blMsg").scrollIntoView({block:"center"});return;}if(curBel().includes(b))ktShow(b,R);}
+function ktClose(){KT.d=null;if($("ktDlg").open)$("ktDlg").close();}
+function ktTake(){const D=KT.d,b=curBel().find(x=>x.id===D.b.id),o=O();if(!b||D.demo)return;const pos=ktPos(),m={},mem={k:{...((o.konto||{}).k||{})},p:{...((o.konto||{}).p||{})}},T1=D.T.filter(t=>t.on);
+  Object.entries(D.sel).forEach(([k,s])=>{if(k.startsWith("p:")){mem.p[k.slice(2)]=s;return;}const it=s.startsWith("i:")?itById(s.slice(2)):null,a=it?it.art:s.slice(2);mem.k[k]=a==="eigen"?{a,n:fold(it.name||"")}:{a};});
+  T1.forEach(t=>t.q.P.forEach(q=>Object.assign(m,ktVals(q,t.arr,t.q.all))));const rows=[...D.G.filter(g=>g.a||g.it).flatMap(g=>g.rows),...T1.flatMap(t=>t.rows)].filter(ktOn),n=ktPos().length?sum(D.G.filter(g=>g.a||g.it).map(g=>g.rows.filter(ktOn).length)):0;
+  belUndo(b);b.pos=pos.length?pos:[{a:"",it:"",b:0,src:""}];Object.assign(b.kt,{sel:D.sel,ov:D.ov,tk:D.tk,s:rows.map(r=>r.id),m});o.konto=mem;belApply(b);belSave();ktClose();bMsg(T("kt_done",{n,v:eur(sum(pos.map(p=>p.b)),2),m:T1.length}));}
+// Erfundene Buchungen für das geöffnete Jahr, mit den Namen der eingetragenen Mieter
+function ktDemo(){const y=O().curYear,P=perOf(O(),Y()),R=[],add=(d,u,n,t)=>R.push({d,u,n,t}),M=ktMon(P.a,P.b),dd=(m,d)=>m.y+"-"+String(m.m+1).padStart(2,"0")+"-"+d,one=ktSum();
+  X.P.filter(p=>p.mieter&&one(p)>0).slice(0,4).forEach((p,i)=>M.forEach((m,j)=>{if(m.a<p.a||m.b>p.b||i===1&&j===2)return;add(dd(m,i%2?"03":"02"),one(p),p.mieter,"Miete "+p.n);}));
+  const q=(a,f)=>M.forEach((m,j)=>{if(a.includes(m.m+1))f(m,j);});q([2,5,8,11],m=>add(dd(m,"15"),-144.11,"Stadtkasse Musterstadt","Grundsteuer "+y));q([3,6,9,12],m=>add(dd(m,"10"),-188.4,"Musterwerke GmbH","Abwasser Abschlag"));M.forEach(m=>add(dd(m,"28"),-85,"Blitzblank Beispiel GmbH","Treppenhausreinigung"));
+  q([5],m=>add(dd(m,"05"),-684.3,"Musterversicherung AG","Gebäudeversicherung"));q([9],m=>add(dd(m,"12"),-74.6,"Kehrbetrieb Beispiel","Schornsteinfeger Kehrarbeiten"));q([10],m=>add(dd(m,"18"),-842.75,"Heizungsbau Beispiel","Reparatur Heizungspumpe"));M.forEach(m=>add(dd(m,"30")>dIso(m.b-1)?dIso(m.b-1):dd(m,"30"),-950,"Beispielbank AG","Darlehen Rate"));q([3,6,9,12],m=>add(dd(m,"27"),-17.7,"Beispielbank AG","Kontoführung"));q([4],m=>add(dd(m,"11"),-46.9,"Supermarkt Beispiel","Kartenzahlung"));q([7],m=>add(dd(m,"21"),120,"Erika Beispiel","Flohmarkt"));
+  return R.sort((a,b)=>a.d<b.d?-1:1);}
+function ktDemoOpen(){const P=perOf(O(),Y());ktShow({id:"demo",pos:[],kt:{f:[{id:"d",n:T("kt_demo_f"),von:dIso(P.a),bis:dIso(P.b-1),acc:"",chk:1}]}},ktMerge([{f:{acc:""},rows:ktDemo()}]),true);}
+$("ktDlg").addEventListener("close",()=>{if(!$("ktDlg").open)KT.d=null;});
+$("ktDlg").addEventListener("change",e=>{const D=KT.d,t=e.target,q=t.dataset;if(!D)return;
+  if(q.ktg!==undefined){const g=D.G[+q.ktg];D.sel[g.key]=t.value;g.it=t.value.startsWith("i:")?t.value.slice(2):"";g.a=t.value.startsWith("a:")?t.value.slice(2):g.it?itById(g.it).art:"";if(!t.value)g.why="off";ktNotes();}
+  else if(q.kti!==undefined){D.sel[D.In[+q.kti].k]=t.value;ktRe();}
+  else if(q.ktr!==undefined){D.ov[q.ktr]=t.checked?1:0;ktRe();const e=document.querySelector(`#ktDlg [data-ktr="${q.ktr}"]`);if(e)e.focus({preventScroll:true});}
+  else if(q.kto!==undefined||q.kta!==undefined){const n=q.kto!==undefined,i=+(n?q.kto:q.kta),x=D.T[i];(D.tk[x.k]=D.tk[x.k]||{})[n?"on":"arr"]=t.checked?1:0;if(n)x.on=t.checked;else x.arr=t.checked;ktNotes();}});
+document.addEventListener("click",async e=>{if(e.target.id==="ktDlg"){ktClose();return;}const b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.id==="ktAdd")$("ktFile").click();else if(b.id==="ktDemo")ktDemoOpen();else if(b.id==="ktX")ktClose();else if(b.id==="ktOk")ktTake();else if(b.id==="ktDl"&&KT.d)deliver(ktEnc(KT.d.R),KT.d.demo?"Kontoauszug_Beispiel.csv":"Kontoauszug_"+O().curYear+".csv");});
+$("ktFile").onchange=e=>{belAdd([...e.target.files],1);e.target.value="";};
 const hgName=p=>p.nm||T("hg_new"),hgTo=p=>{if(p.nu)return T("ew_"+p.nu);const it=posIt(p),n=it?itLab(it):p.a==="eigen"?p.nm:p.a?catName(p.a):"";return n?(fold(n)===fold(p.nm||"")?"":n+" · ")+kn(p.ek||"mea"):T("hg_none");};
 function hgOpts(p){const I=Y().items,cur=posIt(p),v=p.nu?"n:"+p.nu:cur?"i:"+cur.id:p.a?"a:"+p.a:"",hs=new Set(I.map(i=>i.art)),op=(k,l)=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`,own=p.nm&&!I.some(i=>i.art==="eigen"&&fold(i.name||"").trim()===fold(p.nm));
   return op("",T("hg_none"))+`<optgroup label="${T("bl_g1")}">${I.map(i=>op("i:"+i.id,itLab(i))).join("")}</optgroup><optgroup label="${T("bl_g2")}">${own?op("a:eigen",p.nm):""}${NK_CAT.filter(c=>c[2]&&c[0]!=="eigen"&&!hs.has(c[0])).map(c=>op("a:"+c[0],catName(c[0]))).join("")}</optgroup><optgroup label="${T("ew_p")}">${NU.map(k=>op("n:"+k,T("ew_"+k))).join("")}</optgroup>`;}
